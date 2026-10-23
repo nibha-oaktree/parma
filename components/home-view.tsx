@@ -1,5 +1,5 @@
 import { SiteImage } from "@/components/site-image";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { ArrowRight, ArrowUpRight, TreePine } from "lucide-react";
 import { photos } from "@/lib/content";
 import { Reveal, ScrollCue, FAQ } from "@/components/estate-ui";

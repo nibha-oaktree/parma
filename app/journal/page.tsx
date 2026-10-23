@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { PageHero, ContactSection } from "@/components/site-sections";
 import { SiteImage } from "@/components/site-image";
 import { published } from "@/lib/cms-server";

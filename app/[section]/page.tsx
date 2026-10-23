@@ -1,7 +1,7 @@
 import { publicResidences } from "@/lib/public-content";
 import { FacilityCollection, EventCalendar } from "@/components/public-cms";
 import { permanentRedirect } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { pages, inquiryHref } from "@/lib/content";

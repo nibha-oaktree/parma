@@ -3,7 +3,7 @@ import { publicResidences } from "@/lib/public-content";
 import { isStock, settingsDefault } from "@/lib/cms-shared";
 import { SocialLinks } from "@/components/public-cms";
 import { SiteImage } from "@/components/site-image";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { ArrowRight, ArrowUpRight, TreePine } from "lucide-react";
 import { nav, photos, inquiryHref } from "@/lib/content";
 import { Reveal } from "./estate-ui";

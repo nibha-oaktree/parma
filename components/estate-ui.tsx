@@ -1,6 +1,6 @@
 "use client";
 import { SiteImage } from "@/components/site-image";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowDown,

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { requireAdmin } from "@/lib/admin-auth";
 import { records } from "@/lib/cms-server";
 import { resourceName } from "@/lib/cms-actions";

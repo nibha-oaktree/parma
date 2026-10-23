@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { notFound } from "next/navigation";
 import { published } from "@/lib/cms-server";
 import { photos, inquiryHref } from "@/lib/content";
