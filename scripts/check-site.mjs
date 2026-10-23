@@ -1,0 +1,14 @@
+// Read-only HTTP smoke checks. No inquiry is stored and no email is sent.
+import assert from 'node:assert/strict';
+const origin=process.env.TEST_ORIGIN||'http://127.0.0.1:5173';
+const routes=['/','/estate','/stay','/stay/house-1','/stay/house-2','/stay/house-3','/stay/house-4','/stay/house-5','/camp-rv','/wellness','/gather','/create','/gallery','/contact','/privacy','/terms','/accessibility'];
+const titles=new Set();
+for(const path of routes){const response=await fetch(origin+path);assert.equal(response.status,200,path);const html=await response.text();assert.match(html,/<h1[ >]/,`${path}: heading`);assert.match(html,/<main[^>]*id="main"/,`${path}: main landmark`);const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,`${path}: title`);assert.ok(!titles.has(title),`${path}: unique title`);titles.add(title);console.log(`PASS ${path}`)}
+for(const path of ['/sitemap.xml','/robots.txt','/favicon.svg','/opengraph-image.svg']){assert.equal((await fetch(origin+path)).status,200,path);console.log(`PASS ${path}`)}
+assert.equal((await fetch(origin+'/stay/missing-house')).status,404);
+const status=await (await fetch(origin+'/api/inquiries')).json();assert.equal(typeof status.connected,'boolean');
+const post=(data,headers={})=>fetch(origin+'/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,...headers},body:JSON.stringify(data)});
+assert.equal((await post({})).status,400,'server rejects invalid form');
+assert.equal((await post({},{Origin:'https://example.org'})).status,403,'server rejects cross-origin form');
+if(!status.connected){const response=await post({name:'Website QA',email:'qa@example.com',interest:'General Inquiry',message:'Local integration test — no email should be sent.',consent:true,startedAt:Date.now()-5000});assert.equal(response.status,503);assert.match((await response.json()).error,/not been saved or sent/);console.log('PASS disconnected form reports failure, never false success')}
+console.log('All HTTP checks passed.');
