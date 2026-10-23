@@ -1,7 +1,11 @@
+import { published, publishedOne } from "@/lib/cms-server";
+import { publicResidences } from "@/lib/public-content";
+import { isStock, settingsDefault } from "@/lib/cms-shared";
+import { SocialLinks } from "@/components/public-cms";
 import { SiteImage } from "@/components/site-image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, TreePine } from "lucide-react";
-import { nav, site, photos, inquiryHref, residences } from "@/lib/content";
+import { nav, photos, inquiryHref } from "@/lib/content";
 import { Reveal } from "./estate-ui";
 import { InquiryForm } from "./inquiry-form";
 export function Button({
@@ -33,12 +37,16 @@ export function Photo({
     <figure className={`photo ${className}`}>
       <SiteImage
         src={src}
-        alt={`${alt} — temporary stock placeholder, not PARMA`}
+        alt={
+          isStock(src) ? `${alt} — temporary stock placeholder, not PARMA` : alt
+        }
         loading="lazy"
       />
-      <figcaption>
-        ILLUSTRATIVE IMAGE · PROPERTY PHOTOGRAPHY COMING SOON
-      </figcaption>
+      {isStock(src) && (
+        <figcaption>
+          ILLUSTRATIVE IMAGE · PROPERTY PHOTOGRAPHY COMING SOON
+        </figcaption>
+      )}
     </figure>
   );
 }
@@ -58,7 +66,11 @@ export function PageHero({
       <SiteImage
         className="hero-image"
         src={image}
-        alt="Illustrative landscape — temporary stock placeholder"
+        alt={
+          isStock(image)
+            ? "Illustrative landscape — temporary stock placeholder"
+            : title.replaceAll("\n", " ")
+        }
         fetchPriority="high"
       />
       <div className="hero-shade" />
@@ -67,11 +79,14 @@ export function PageHero({
         <h1>{title}</h1>
         <p>{intro}</p>
       </div>
-      <span className="image-disclaimer">ILLUSTRATIVE STOCK PHOTOGRAPHY</span>
+      {isStock(image) && (
+        <span className="image-disclaimer">ILLUSTRATIVE STOCK PHOTOGRAPHY</span>
+      )}
     </section>
   );
 }
-export function ResidenceCards() {
+export async function ResidenceCards() {
+  const residences = await publicResidences();
   return (
     <div className="residence-grid">
       {residences.map((house, i) => (
@@ -80,10 +95,14 @@ export function ResidenceCards() {
             <Link href={`/stay/${house.slug}`} className="residence-photo">
               <SiteImage
                 src={house.image}
-                alt={`${house.name} mood image — stock placeholder`}
+                alt={
+                  isStock(house.image)
+                    ? `${house.name} mood image — stock placeholder`
+                    : house.name
+                }
                 loading="lazy"
               />
-              <span>PLACEHOLDER IMAGE</span>
+              {isStock(house.image) && <span>PLACEHOLDER IMAGE</span>}
               <span className="residence-no">0{i + 1}</span>
             </Link>
             <div className="residence-copy">
@@ -94,7 +113,8 @@ export function ResidenceCards() {
               </h3>
               <p>{house.description}</p>
               <div className="residence-specs">
-                Bedrooms, bathrooms & guest capacity to be confirmed.
+                {house.bedrooms} bedrooms · {house.bathrooms} bathrooms ·{" "}
+                {house.capacity} guests
               </div>
               <div className="residence-links">
                 <Link href={`/stay/${house.slug}`}>
@@ -111,7 +131,8 @@ export function ResidenceCards() {
     </div>
   );
 }
-export function ContactSection({ form = false }: { form?: boolean }) {
+export async function ContactSection({ form = false }: { form?: boolean }) {
+  const settings = (await publishedOne("settings", "site")) || settingsDefault;
   return (
     <section
       className={`contact-section ${form ? "with-form" : ""}`}
@@ -143,31 +164,43 @@ export function ContactSection({ form = false }: { form?: boolean }) {
           )}
           <span className="contact-location">
             <TreePine size={15} />
-            {site.location}
+            {String(settings.location)}
           </span>
           <small>Background: illustrative stock placeholder</small>
         </Reveal>
-        {form && <InquiryForm compact />}
+        {form && (
+          <InquiryForm
+            compact
+            houses={(await publicResidences()).map((h) => h.name)}
+          />
+        )}
       </div>
     </section>
   );
 }
-export function Footer() {
+export async function Footer() {
+  const settings = (await publishedOne("settings", "site")) || settingsDefault;
+  const profiles = await published("social");
   return (
     <footer>
       <div className="footer-top">
         <div>
           <Link className="footer-brand" href="/">
-            PARMA
+            {String(settings.name)}
           </Link>
           <p>
-            A private nature estate in the
+            A living creative sanctuary in the
             <br />
             Sierra Nevada foothills.
           </p>
         </div>
         <nav aria-label="Footer navigation">
-          {nav.map(([name, url]) => (
+          {[
+            ...nav,
+            ["Camp & RV", "/camp-rv"],
+            ["Gallery", "/gallery"],
+            ["Events", "/events"],
+          ].map(([name, url]) => (
             <Link key={url} href={url}>
               {name}
             </Link>
@@ -178,9 +211,20 @@ export function Footer() {
           <p>
             Stay. Create.
             <br />
-            Gather. Restore.
+            Gather. Transform.
           </p>
         </div>
+      </div>
+      <div className="footer-contact">
+        {settings.email && (
+          <a href={`mailto:${settings.email}`}>{String(settings.email)}</a>
+        )}
+        {settings.phone && (
+          <a href={`tel:${String(settings.phone).replace(/[^+0-9]/g, "")}`}>
+            {String(settings.phone)}
+          </a>
+        )}
+        <SocialLinks profiles={profiles} />
       </div>
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} PARMA. All rights reserved.</span>

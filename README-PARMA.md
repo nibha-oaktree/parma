@@ -1,3 +1,7 @@
+# Phase 3 update
+
+The private CMS, owner sign-in, media library, events, journal, social settings, and inquiry inbox are now implemented. Start with [the current owner and deployment guide](ADMIN-GUIDE.md). The notes below describe the original website baseline; where they differ, use ADMIN-GUIDE.md.
+
 # PARMA — Private Nature Estate
 
 A complete responsive estate website with nine main destinations, five residence detail pages, a conceptual interactive map, filtered gallery and lightbox, legal/accessibility pages, and a server-processed inquiry system.

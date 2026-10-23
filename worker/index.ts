@@ -23,7 +23,18 @@ const worker = {
         },
       };
     }
-    return runWithConnectorBinding(binding, () => handler.fetch(request, env, ctx));
+    return runWithConnectorBinding(binding, async () => {
+      const response=await handler.fetch(request,env,ctx);
+      const path=new URL(request.url).pathname;
+      if(path==='/admin'||path.startsWith('/admin/')||path.startsWith('/api/admin/')){
+        const secured=new Response(response.body,response);
+        secured.headers.set('Cache-Control','private, no-store, max-age=0');
+        secured.headers.set('X-Robots-Tag','noindex, nofollow');
+        secured.headers.append('Vary','Cookie');
+        return secured;
+      }
+      return response;
+    });
   },
 };
 

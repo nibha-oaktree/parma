@@ -1,0 +1,572 @@
+import { z } from "zod";
+import { photos, residences, pages } from "./content";
+export const resources = [
+  "homepage",
+  "settings",
+  "residences",
+  "facilities",
+  "events",
+  "journal",
+  "social",
+] as const;
+export type Resource = (typeof resources)[number];
+export type ContentData = Record<string, string | number | boolean | string[]>;
+export type ContentRecord = {
+  id: string;
+  draft: ContentData;
+  published: ContentData | null;
+  state: string;
+  version: number;
+  updatedAt: number;
+};
+export const mediaCategories = [
+  "HOMEPAGE",
+  "ESTATE",
+  "LAKE",
+  "KOI POND",
+  "HOUSES",
+  "CAMPING",
+  "RV",
+  "WELLNESS",
+  "EVENTS",
+  "WORKSHOPS",
+  "COMMUNITY",
+  "NATURE",
+];
+export const eventCategories = [
+  "Wellness Retreats",
+  "Creative Workshops",
+  "Music & Dance",
+  "Private Gatherings",
+  "Weddings",
+  "Community Events",
+  "Artist Residencies",
+];
+export const journalCategories = [
+  "Property Updates",
+  "Creative Projects",
+  "Retreat Announcements",
+  "Event Recaps",
+  "Community Stories",
+  "Artist Features",
+  "Nature Photography",
+];
+export type Field = {
+  key: string;
+  label: string;
+  type?:
+    | "text"
+    | "textarea"
+    | "richtext"
+    | "number"
+    | "date"
+    | "url"
+    | "email"
+    | "checkbox"
+    | "select"
+    | "media"
+    | "gallery"
+    | "sections"
+    | "experiences";
+  options?: string[];
+  hint?: string;
+};
+export const fieldSets: Record<Resource, Field[]> = {
+  homepage: [
+    { key: "headline", label: "Main headline", type: "textarea" },
+    { key: "subtitle", label: "Subtitle" },
+    { key: "positioning", label: "Positioning" },
+    { key: "heroImage", label: "Hero photograph", type: "media" },
+    {
+      key: "heroVideo",
+      label: "Hero video",
+      type: "media",
+      hint: "Choose a video. Keep an image as the loading poster.",
+    },
+    { key: "introTitle", label: "Introduction heading", type: "textarea" },
+    { key: "introText", label: "Introduction text", type: "textarea" },
+    { key: "primaryLabel", label: "Primary call to action" },
+    { key: "primaryUrl", label: "Primary link", type: "url" },
+    { key: "secondaryLabel", label: "Secondary call to action" },
+    { key: "secondaryUrl", label: "Secondary link", type: "url" },
+    {
+      key: "featuredExperiences",
+      label: "Featured experiences",
+      type: "experiences",
+    },
+    {
+      key: "featuredImages",
+      label: "Life at PARMA photographs",
+      type: "gallery",
+    },
+    {
+      key: "sections",
+      label: "Homepage sections",
+      type: "sections",
+      hint: "Reorder sections and enable or disable each one.",
+    },
+  ],
+  settings: [
+    { key: "name", label: "Estate name" },
+    { key: "tagline", label: "Tagline" },
+    { key: "email", label: "Public contact email", type: "email" },
+    { key: "phone", label: "Public contact phone" },
+    {
+      key: "location",
+      label: "General location",
+      hint: "Use a general location; do not enter a private street address.",
+    },
+    { key: "logo", label: "Logo", type: "media" },
+    { key: "favicon", label: "Favicon", type: "media" },
+    { key: "seoTitle", label: "Default SEO title" },
+    {
+      key: "seoDescription",
+      label: "Default SEO description",
+      type: "textarea",
+    },
+  ],
+  residences: [
+    { key: "name", label: "Residence name" },
+    { key: "description", label: "Description", type: "textarea" },
+    { key: "bedrooms", label: "Bedrooms", type: "number" },
+    { key: "bathrooms", label: "Bathrooms", type: "number" },
+    { key: "capacity", label: "Maximum guests", type: "number" },
+    { key: "amenities", label: "Amenities, one per line", type: "textarea" },
+    { key: "image", label: "Featured image", type: "media" },
+    { key: "gallery", label: "Photo gallery", type: "gallery" },
+    {
+      key: "shortTerm",
+      label: "Accept short-term inquiries",
+      type: "checkbox",
+    },
+    { key: "longTerm", label: "Accept long-term inquiries", type: "checkbox" },
+    { key: "minimumStay", label: "Minimum stay" },
+    { key: "price", label: "Pricing, only when confirmed" },
+  ],
+  facilities: [
+    { key: "name", label: "Facility name" },
+    { key: "description", label: "Description", type: "textarea" },
+    {
+      key: "group",
+      label: "Public section",
+      type: "select",
+      options: ["estate", "restore", "camp-rv", "gather", "create"],
+    },
+    { key: "image", label: "Featured photograph", type: "media" },
+    { key: "gallery", label: "Photographs", type: "gallery" },
+    { key: "amenities", label: "Amenities", type: "textarea" },
+    { key: "availability", label: "Availability information" },
+    { key: "rules", label: "Access rules", type: "textarea" },
+    { key: "interest", label: "Inquiry category" },
+    { key: "inquiryLabel", label: "Inquiry button label" },
+  ],
+  events: [
+    { key: "title", label: "Event title" },
+    {
+      key: "slug",
+      label: "URL slug",
+      hint: "Lowercase letters, numbers, and hyphens.",
+    },
+    {
+      key: "category",
+      label: "Category",
+      type: "select",
+      options: eventCategories,
+    },
+    { key: "date", label: "Start date", type: "date" },
+    { key: "endDate", label: "End date", type: "date" },
+    { key: "description", label: "Description", type: "textarea" },
+    { key: "image", label: "Event poster", type: "media" },
+    { key: "organizer", label: "Organizer information" },
+    { key: "capacity", label: "Verified attendance limit", type: "number" },
+    {
+      key: "capacityVerified",
+      label: "Attendance limit has been verified",
+      type: "checkbox",
+    },
+    {
+      key: "registrationUrl",
+      label: "External registration link",
+      type: "url",
+    },
+    { key: "completed", label: "Mark as completed", type: "checkbox" },
+    {
+      key: "lawfulConfirmed",
+      label:
+        "I confirm this is a lawful event, with no controlled-substance experiences",
+      type: "checkbox",
+    },
+  ],
+  journal: [
+    { key: "title", label: "Article title" },
+    { key: "slug", label: "URL slug" },
+    { key: "image", label: "Featured photograph", type: "media" },
+    {
+      key: "category",
+      label: "Category",
+      type: "select",
+      options: journalCategories,
+    },
+    { key: "date", label: "Publication date", type: "date" },
+    { key: "excerpt", label: "Introduction", type: "textarea" },
+    {
+      key: "body",
+      label: "Story",
+      type: "richtext",
+      hint: "Use the formatting buttons. HTML is never accepted or rendered.",
+    },
+    { key: "seoTitle", label: "SEO title" },
+    { key: "seoDescription", label: "SEO description", type: "textarea" },
+  ],
+  social: [
+    { key: "name", label: "Profile name" },
+    {
+      key: "platform",
+      label: "Platform",
+      type: "select",
+      options: [
+        "Instagram",
+        "Facebook",
+        "YouTube",
+        "TikTok",
+        "Pinterest",
+        "WhatsApp",
+        "Other",
+      ],
+    },
+    { key: "url", label: "Profile URL", type: "url" },
+    { key: "enabled", label: "Show this profile publicly", type: "checkbox" },
+  ],
+};
+const text = z.string().trim().max(30000);
+const url = z
+  .string()
+  .max(2048)
+  .refine(
+    (v) =>
+      !v ||
+      (v.startsWith("/") && !v.startsWith("//")) ||
+      (/^https:\/\//i.test(v) &&
+        (() => {
+          try {
+            const u = new URL(v);
+            return !u.username && !u.password;
+          } catch {
+            return false;
+          }
+        })()),
+    "Use an https:// URL or a local /path.",
+  );
+const num = z.union([z.number().finite().min(0).max(100000), z.literal("")]);
+const image = url;
+const common = { name: text.optional(), title: text.optional() };
+export const schemas: Record<Resource, z.ZodType<ContentData>> = {
+  homepage: z.object({
+    headline: text.min(1),
+    subtitle: text,
+    positioning: text,
+    heroImage: image,
+    heroVideo: image,
+    introTitle: text,
+    introText: text,
+    primaryLabel: text,
+    primaryUrl: url,
+    secondaryLabel: text,
+    secondaryUrl: url,
+    featuredExperiences: text.refine(
+      (value) =>
+        value
+          .split("\n")
+          .filter(Boolean)
+          .every((line) => {
+            const parts = line.split("|").map((x) => x.trim());
+            return (
+              parts.length === 4 &&
+              parts[0] &&
+              url.safeParse(parts[2]).success &&
+              url.safeParse(parts[3]).success
+            );
+          }),
+      "Check each featured experience title and link.",
+    ),
+    featuredImages: z.array(image).max(30),
+    sections: z.array(z.string().max(40)).max(12),
+  }),
+  settings: z.object({
+    name: text.min(1),
+    tagline: text,
+    email: z.union([z.string().email(), z.literal("")]),
+    phone: text,
+    location: text,
+    logo: image,
+    favicon: image,
+    seoTitle: text,
+    seoDescription: text,
+  }),
+  residences: z.object({
+    ...common,
+    name: text.min(1),
+    description: text,
+    bedrooms: num,
+    bathrooms: num,
+    capacity: num,
+    amenities: text,
+    image,
+    gallery: z.array(image).max(30),
+    shortTerm: z.boolean(),
+    longTerm: z.boolean(),
+    minimumStay: text,
+    price: text,
+  }),
+  facilities: z.object({
+    name: text.min(1),
+    description: text,
+    group: z.enum(["estate", "restore", "camp-rv", "gather", "create"]),
+    image,
+    gallery: z.array(image).max(30),
+    amenities: text,
+    availability: text,
+    rules: text,
+    interest: text,
+    inquiryLabel: text,
+  }),
+  events: z.object({
+    title: text.min(1),
+    slug: z
+      .string()
+      .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a lowercase URL slug."),
+    category: z.enum(eventCategories as [string, ...string[]]),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date."),
+    endDate: z.string(),
+    description: text,
+    image,
+    organizer: text,
+    capacity: num,
+    capacityVerified: z.boolean(),
+    registrationUrl: url,
+    completed: z.boolean(),
+    lawfulConfirmed: z.boolean(),
+  }),
+  journal: z.object({
+    title: text.min(1),
+    slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+    image,
+    category: z.enum(journalCategories as [string, ...string[]]),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    excerpt: text,
+    body: text,
+    seoTitle: text,
+    seoDescription: text,
+  }),
+  social: z.object({
+    name: text.min(1),
+    platform: z.enum([
+      "Instagram",
+      "Facebook",
+      "YouTube",
+      "TikTok",
+      "Pinterest",
+      "WhatsApp",
+      "Other",
+    ]),
+    url: url.refine(
+      (v) => /^https:\/\//i.test(v),
+      "Enter a full https:// profile URL.",
+    ),
+    enabled: z.boolean(),
+  }),
+};
+export const homepageDefault: ContentData = {
+  headline: "Somewhere\nout of the ordinary.",
+  subtitle: "Stay. Create. Gather. Transform.",
+  positioning: "A LIVING CREATIVE SANCTUARY",
+  heroImage: photos.lake,
+  heroVideo: "",
+  introTitle:
+    "A little further from the everyday.\nA little closer to each other.",
+  introText:
+    "PARMA is a living creative sanctuary: 25 acres for people, ideas, and meaningful connection. Gather your community, make something new, restore your rhythm, or stay a little longer in the Sierra Nevada foothills.",
+  primaryLabel: "Gather at PARMA",
+  primaryUrl: "/gather",
+  secondaryLabel: "Find space to create",
+  secondaryUrl: "/create",
+  featuredExperiences: `Gather your people | Retreats, celebrations, and ideas worth coming together for. | /gather | ${photos.gathering}\nMake something meaningful | Woodworking, fabrication, cultivation, and creative residencies. | /create | ${photos.creative}\nFind your rhythm | Sauna, steam, cold plunge, and stillness in nature. | /restore | ${photos.water}`,
+  featuredImages: [photos.forest, photos.creative, photos.water],
+  sections: [
+    "introduction",
+    "experiences",
+    "lake",
+    "dual",
+    "gather",
+    "life",
+    "faq",
+    "contact",
+  ],
+};
+export const settingsDefault: ContentData = {
+  name: "PARMA",
+  tagline: "A LIVING CREATIVE SANCTUARY",
+  email: "",
+  phone: "",
+  location: "Sierra Nevada foothills, near Nevada City, California",
+  logo: "",
+  favicon: "",
+  seoTitle: "PARMA — A Living Creative Sanctuary",
+  seoDescription:
+    "A 25-acre private creative sanctuary near Nevada City. Community, retreats, creative workshops, gatherings, wellness, and five private residences.",
+};
+export function defaults(
+  resource: Resource,
+): { id: string; data: ContentData }[] {
+  if (resource === "homepage") return [{ id: "home", data: homepageDefault }];
+  if (resource === "settings") return [{ id: "site", data: settingsDefault }];
+  if (resource === "residences")
+    return residences.map((h) => ({
+      id: h.slug,
+      data: {
+        name: h.name,
+        description: h.description,
+        bedrooms: "",
+        bathrooms: "",
+        capacity: "",
+        amenities: "",
+        image: h.image,
+        gallery: [],
+        shortTerm: true,
+        longTerm: true,
+        minimumStay: "",
+        price: "",
+      },
+    }));
+  if (resource === "facilities") {
+    const list = [
+      [
+        "private-lake",
+        "Private lake",
+        "A five-acre private lake. Activities and access permissions are to be confirmed.",
+        "estate",
+      ],
+      [
+        "koi-pond",
+        "Koi pond",
+        "A peaceful one-acre pond with koi fish.",
+        "estate",
+      ],
+      [
+        "sauna",
+        "Sauna",
+        "Heat, stillness, and relaxation surrounded by nature.",
+        "restore",
+      ],
+      ["steam", "Steam room", "A restorative steam experience.", "restore"],
+      [
+        "cold-plunge",
+        "Cold plunge",
+        "Invigorating cold-water immersion.",
+        "restore",
+      ],
+      [
+        "camping",
+        "Tent camping",
+        "Designated tent camping areas in a private natural setting.",
+        "camp-rv",
+      ],
+      [
+        "rv",
+        "RV hookups",
+        "RV parking and available hookups. Specifications remain to be confirmed.",
+        "camp-rv",
+      ],
+      [
+        "indoor",
+        "Indoor gathering space",
+        "Flexible spaces for workshops, meetings, and smaller gatherings.",
+        "gather",
+      ],
+      [
+        "outdoor",
+        "Outdoor gathering grounds",
+        "Spaces for retreats and private celebrations, subject to verified capacity and approvals.",
+        "gather",
+      ],
+      [
+        "woodworking",
+        "Woodworking",
+        "A dedicated space for woodworking and craftsmanship.",
+        "create",
+      ],
+      [
+        "welding",
+        "Welding & fabrication",
+        "Facilities for metalworking and creative fabrication.",
+        "create",
+      ],
+      [
+        "cultivation",
+        "Mushroom cultivation",
+        "Space dedicated to growing mushrooms and cultivation practices.",
+        "create",
+      ],
+    ];
+    return list.map(([id, name, description, group]) => ({
+      id,
+      data: {
+        name,
+        description,
+        group,
+        image: "",
+        gallery: [],
+        amenities: "",
+        availability: "By inquiry, subject to confirmation",
+        rules:
+          "Subject to availability, appropriate supervision, safety requirements, and applicable permissions.",
+        interest:
+          group === "create"
+            ? "Creative Workshop"
+            : group === "restore"
+              ? "Wellness Retreat"
+              : group === "camp-rv"
+                ? id === "rv"
+                  ? "RV Stay / RV Hookup"
+                  : "Tent Camping"
+                : "General Inquiry",
+        inquiryLabel: "Inquire about this experience",
+      },
+    }));
+  }
+  return [];
+}
+export function blank(resource: Resource): ContentData {
+  const data: ContentData = {};
+  for (const field of fieldSets[resource])
+    data[field.key] =
+      field.type === "checkbox"
+        ? false
+        : field.type === "gallery" || field.type === "sections"
+          ? []
+          : field.type === "select"
+            ? field.options![0]
+            : "";
+  return data;
+}
+export const labelFor = (record: ContentRecord) =>
+  String(record.draft.name || record.draft.title || record.id);
+export const isStock = (src: string) => src.includes("images.unsplash.com");
+export function validateForPublish(resource: Resource, data: ContentData) {
+  if (resource === "events") {
+    if (!data.lawfulConfirmed)
+      throw new Error("Confirm this is a lawful event before publishing.");
+    if (data.capacity !== "" && !data.capacityVerified)
+      throw new Error("Verify attendance capacity before publishing.");
+    if (
+      /\b(ayahuasca|psilocybin|psychedelic|controlled substance)\b/i.test(
+        String(data.title) + " " + String(data.description),
+      )
+    )
+      throw new Error("Controlled-substance events cannot be published.");
+    if (data.endDate && String(data.endDate) < String(data.date))
+      throw new Error("The event end date must follow its start date.");
+  }
+}
+// No HTML passes through journal rendering. Only a small Markdown subset is supported.
+export const experiencePages = pages;

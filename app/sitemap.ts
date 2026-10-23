@@ -1,16 +1,32 @@
 import type { MetadataRoute } from "next";
-import { site, nav, residences } from "@/lib/content";
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+import { site, nav } from "@/lib/content";
+import { published } from "@/lib/cms-server";
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const [houses, events, posts] = await Promise.all([
+    published("residences"),
+    published("events"),
+    published("journal"),
+  ]);
+  const paths = new Set([
     "/",
     ...nav.map((x) => x[1]),
-    ...residences.map((x) => `/stay/${x.slug}`),
+    "/camp-rv",
+    "/gallery",
+    "/events",
     "/privacy",
     "/terms",
     "/accessibility",
-  ].map((path) => ({
+    ...houses.map((x) => `/stay/${x.id}`),
+    ...events.map((x) => `/events/${x.data.slug}`),
+    ...posts
+      .filter(
+        (x) => String(x.data.date) <= new Date().toISOString().slice(0, 10),
+      )
+      .map((x) => `/journal/${x.data.slug}`),
+  ]);
+  return [...paths].map((path) => ({
     url: site.origin + path,
-    changeFrequency: "monthly" as const,
+    changeFrequency: "weekly" as const,
     priority: path === "/" ? 1 : 0.7,
   }));
 }

@@ -1,28 +1,26 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { residences, photos, inquiryHref } from "@/lib/content";
+import { publicResidences } from "@/lib/public-content";
+import { inquiryHref } from "@/lib/content";
+import { isStock } from "@/lib/cms-shared";
 import {
   PageHero,
   Button,
   Photo,
   ContactSection,
 } from "@/components/site-sections";
-export function generateStaticParams() {
-  return residences.map((x) => ({ slug: x.slug }));
-}
+export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const h = residences.find((x) => x.slug === slug);
+  const h = (await publicResidences()).find((x) => x.slug === slug);
   return {
     title: h ? `${h.name} — Private Residence` : "Residence not found",
-    description: h
-      ? `${h.name} at PARMA: a private residence in a 25-acre Sierra Nevada foothills estate. Short-term and long-term rental inquiries welcome.`
-      : undefined,
+    description: h?.description,
   };
 }
 export default async function House({
@@ -31,7 +29,7 @@ export default async function House({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const h = residences.find((x) => x.slug === slug);
+  const h = (await publicResidences()).find((x) => x.slug === slug);
   if (!h) notFound();
   return (
     <>
@@ -53,31 +51,38 @@ export default async function House({
               <br />
               to feel at home.
             </h2>
+            <p>{h.description}</p>
             <p>
-              {h.description} Whether you’re coming for a short escape or
-              looking for a longer change of scenery, share what you have in
-              mind and the property team can discuss availability.
+              {h.availability || "Availability is confirmed individually."}{" "}
+              Multiple residences can be discussed for families, retreats, and
+              private gatherings.
             </p>
-            <p>
-              Short-term and long-term rental inquiries are welcome. Multiple
-              residences can be discussed for families, retreats, and private
-              gatherings.
-            </p>
-            <div className="notice-box">
-              This residence listing is a placeholder. Individual photographs,
-              bedroom and bathroom counts, capacity, amenities, minimum stay,
-              and pricing have not yet been supplied. No specifications or
-              availability are implied.
-            </div>
-            <h3>Gallery moodboard</h3>
+            <h3>Amenities</h3>
+            <p style={{ whiteSpace: "pre-line" }}>{h.amenities}</p>
+            {[h.bedrooms, h.bathrooms, h.capacity].includes(
+              "To be confirmed",
+            ) && (
+              <div className="notice-box">
+                Some residence specifications are awaiting confirmation. Please
+                ask the property team for details before making plans.
+              </div>
+            )}
+            <h3>Gallery</h3>
             <div className="detail-gallery">
-              <Photo src={h.image} alt={`${h.name} atmosphere`} />
-              <Photo src={photos.nature} alt="Nature atmosphere" />
+              {(h.gallery.length ? h.gallery : [h.image]).map((src, i) => (
+                <Photo
+                  key={i}
+                  src={src}
+                  alt={`${h.name} photograph ${i + 1}`}
+                />
+              ))}
             </div>
-            <p className="fineprint">
-              Temporary stock images only. Actual residence photography coming
-              soon.
-            </p>
+            {isStock(h.image) && (
+              <p className="fineprint">
+                Temporary stock images only. Actual residence photography coming
+                soon.
+              </p>
+            )}
           </div>
           <aside className="detail-sidebar">
             <span className="eyebrow">THE DETAILS</span>
@@ -88,7 +93,6 @@ export default async function House({
                 ["Guest capacity", h.capacity],
                 ["Minimum stay", h.minimumStay],
                 ["Pricing", h.price],
-                ["Amenities", "To be confirmed"],
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -99,15 +103,26 @@ export default async function House({
             <p className="fineprint">
               {h.availability}. All arrangements are subject to confirmation.
             </p>
-            <Button href={inquiryHref("Short-Term House Rental", h.name)}>
+            <Button
+              href={inquiryHref(
+                h.shortTerm
+                  ? "Short-Term House Rental"
+                  : h.longTerm
+                    ? "Long-Term House Rental"
+                    : "General Inquiry",
+                h.name,
+              )}
+            >
               Inquire about this house
             </Button>
-            <Link
-              className="underlined-link"
-              href={inquiryHref("Long-Term House Rental", h.name)}
-            >
-              Ask about long-term living
-            </Link>
+            {h.longTerm && (
+              <Link
+                className="underlined-link"
+                href={inquiryHref("Long-Term House Rental", h.name)}
+              >
+                Ask about long-term living
+              </Link>
+            )}
           </aside>
         </div>
       </section>

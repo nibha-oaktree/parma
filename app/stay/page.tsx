@@ -57,6 +57,16 @@ export default function Stay() {
           </p>
         </Reveal>
         <ResidenceCards />
+        <div className="camp-stay-callout">
+          <div>
+            <span className="eyebrow">A LITTLE CLOSER TO THE WILD</span>
+            <h3>Prefer a canvas roof or a home on wheels?</h3>
+            <p>Tent camping and RV hookups are part of the PARMA experience.</p>
+          </div>
+          <Link className="button" href="/camp-rv">
+            Explore camp & RV ↗
+          </Link>
+        </div>
       </section>
       <section className="section-pad dark-section">
         <div className="stay-types">

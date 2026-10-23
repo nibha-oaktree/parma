@@ -14,7 +14,14 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { nav, gallery, galleryCategories, estateFeatures } from "@/lib/content";
+import { isStock } from "@/lib/cms-shared";
+import {
+  nav,
+  gallery,
+  galleryCategories,
+  estateFeatures,
+  type GalleryMedia,
+} from "@/lib/content";
 
 export function Reveal({
   children,
@@ -36,7 +43,15 @@ export function Reveal({
     </motion.div>
   );
 }
-export function Navigation() {
+export function Navigation({
+  name = "PARMA",
+  logo = "",
+  tagline = "A LIVING CREATIVE SANCTUARY",
+}: {
+  name?: string;
+  logo?: string;
+  tagline?: string;
+}) {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -49,17 +64,27 @@ export function Navigation() {
     if (!open) return;
     const old = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const menu = document.querySelector<HTMLElement>('#mobile-nav');
-    const toggle = document.querySelector<HTMLButtonElement>('.menu-toggle');
-    menu?.querySelector<HTMLElement>('a')?.focus();
+    const menu = document.querySelector<HTMLElement>("#mobile-nav");
+    const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+    menu?.querySelector<HTMLElement>("a")?.focus();
     const escape = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
-      if(e.key==='Tab'){
-        const links=Array.from(menu?.querySelectorAll<HTMLElement>('a')||[]);
-        const first=links[0],last=links[links.length-1];
-        if(e.shiftKey&&document.activeElement===first){e.preventDefault();toggle?.focus();}
-        else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();toggle?.focus();}
-        else if(document.activeElement===toggle){e.preventDefault();(e.shiftKey?last:first)?.focus();}
+      if (e.key === "Tab") {
+        const links = Array.from(
+          menu?.querySelectorAll<HTMLElement>("a") || [],
+        );
+        const first = links[0],
+          last = links[links.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          toggle?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          toggle?.focus();
+        } else if (document.activeElement === toggle) {
+          e.preventDefault();
+          (e.shiftKey ? last : first)?.focus();
+        }
       }
     };
     window.addEventListener("keydown", escape);
@@ -78,10 +103,14 @@ export function Navigation() {
         className={`navigation ${scrolled ? "scrolled" : ""} ${open ? "is-open" : ""}`}
       >
         <Link className="wordmark" href="/" aria-label="PARMA home">
-          PARMA<span>PRIVATE NATURE ESTATE</span>
+          {logo ? (
+            <SiteImage className="nav-logo" src={logo} alt={name} />
+          ) : (
+            name
+          )}
+          <span>{tagline}</span>
         </Link>
         <nav className="desktop-nav" aria-label="Main navigation">
-          <Link href="/">Home</Link>
           {nav.map(([name, url]) => (
             <Link href={url} key={url}>
               {name}
@@ -106,9 +135,6 @@ export function Navigation() {
             className="mobile-nav"
             aria-label="Mobile navigation"
           >
-            <Link href="/" onClick={() => setOpen(false)}>
-              Home
-            </Link>
             {nav.map(([name, url]) => (
               <Link onClick={() => setOpen(false)} href={url} key={url}>
                 {name}
@@ -205,14 +231,12 @@ export function Map() {
     </div>
   );
 }
-export function Gallery() {
+export function Gallery({ media = gallery }: { media?: GalleryMedia[] }) {
   const [filter, setFilter] = useState("All");
   const [index, setIndex] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const trigger = useRef<HTMLButtonElement | null>(null);
-  const items = gallery.filter(
-    (x) => filter === "All" || x.category === filter,
-  );
+  const items = media.filter((x) => filter === "All" || x.category === filter);
   useEffect(() => {
     if (index === null) return;
     closeRef.current?.focus();
@@ -262,8 +286,9 @@ export function Gallery() {
         ))}
       </div>
       <p className="fineprint gallery-note">
-        VISUAL MOODBOARD · All images are temporary stock placeholders, not
-        photographs of PARMA.
+        {media.some((x) => isStock(x.src))
+          ? "VISUAL MOODBOARD · Stock images are temporary placeholders, not photographs of PARMA."
+          : "LIFE AT PARMA · Photographs and films from the estate."}
       </p>
       <div className="gallery-grid">
         {items.map((x, i) => (
@@ -274,7 +299,7 @@ export function Gallery() {
               trigger.current = e.currentTarget;
               setIndex(i);
             }}
-            aria-label={`Open ${x.title} — placeholder`}
+            aria-label={`Open ${x.title}${isStock(x.src) ? " — placeholder" : ""}`}
           >
             {x.kind === "video" ? (
               <video
@@ -289,7 +314,11 @@ export function Gallery() {
               <SiteImage
                 loading="lazy"
                 src={x.src}
-                alt={`${x.title} — illustrative stock placeholder`}
+                alt={
+                  isStock(x.src)
+                    ? `${x.title} — illustrative stock placeholder`
+                    : x.title
+                }
               />
             )}
             <span>
@@ -332,12 +361,19 @@ export function Gallery() {
             ) : (
               <SiteImage
                 src={items[index].src}
-                alt={`${items[index].title} — stock placeholder`}
+                alt={
+                  isStock(items[index].src)
+                    ? `${items[index].title} — stock placeholder`
+                    : items[index].title
+                }
               />
             )}
             <figcaption>
-              {items[index].title} · Temporary stock placeholder · {index + 1}/
-              {items.length}
+              {items[index].title} ·{" "}
+              {isStock(items[index].src)
+                ? "Temporary stock placeholder · "
+                : ""}{" "}
+              {index + 1}/{items.length}
             </figcaption>
           </figure>
           <button

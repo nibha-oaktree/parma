@@ -1,3 +1,5 @@
+import { ManagedGallery } from "@/components/public-cms";
+import { gallery as fallbackGallery } from "@/lib/content";
 import type { Metadata } from "next";
 import { Gallery } from "@/components/estate-ui";
 import { PageHero, ContactSection } from "@/components/site-sections";
@@ -7,17 +9,22 @@ export const metadata: Metadata = {
   description:
     "Explore a visual moodboard for PARMA: nature, private residences, camping, wellness, events, and creative spaces. Estate photography coming soon.",
 };
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const media = await ManagedGallery();
   return (
     <>
       <PageHero
         eyebrow="GALLERY"
         title={"A feeling.\nA place. A possibility."}
-        intro="A glimpse of the atmosphere we’re creating. A visual moodboard while we prepare authentic photography of the estate."
+        intro={
+          media.length
+            ? "Photographs and films from life at PARMA, selected by the estate team."
+            : "A glimpse of the atmosphere we’re creating. A visual moodboard while we prepare authentic photography of the estate."
+        }
         image={photos.water}
       />
       <section className="section-pad">
-        <Gallery />
+        <Gallery media={media.length ? media : fallbackGallery} />
         <div className="video-placeholder">
           <span className="eyebrow">THE ESTATE IN MOTION</span>
           <p>

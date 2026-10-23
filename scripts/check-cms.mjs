@@ -1,0 +1,57 @@
+// Integration checks for the isolated LOCAL fixture only; never run on production.
+import assert from 'node:assert/strict';
+const origin=process.env.TEST_ORIGIN||'http://127.0.0.1:5173';
+if(!['127.0.0.1','localhost'].includes(new URL(origin).hostname))throw new Error('CMS mutation checks are restricted to a local test database.');
+const cookie='__sites_local_auth=1';
+const request=(path,{auth=false,data,method='GET',extra={}}={})=>fetch(origin+path,{method,headers:{...(auth?{Cookie:cookie}:{}),...(data?{'Content-Type':'application/json'}:{}),Origin:origin,...extra},...(data?{body:JSON.stringify(data)}:{})});
+async function json(path,options){const r=await request(path,options);const body=await r.json();assert.equal(r.status,200,JSON.stringify(body));return body}
+const collections=['homepage','settings','residences','facilities','events','journal','social','overview','inquiries','media','users'];
+for(const name of collections)assert.equal((await request('/api/admin/'+name)).status,403,`anonymous ${name}`);
+assert.equal((await request('/api/admin/homepage',{method:'POST',data:{}})).status,403);
+assert.equal((await request('/api/admin/overview',{extra:{'oai-authenticated-user-id':'spoof','oai-authenticated-user-email':'seedy@sites.test'}})).status,403,'forged identity stripped');
+assert.equal((await request('/api/admin/homepage',{auth:true,method:'POST',data:{},extra:{Origin:'https://example.org'}})).status,403,'cross-origin write denied');
+console.log('PASS anonymous API access, forged identity, and cross-origin mutation protections');
+const overview=await json('/api/admin/overview',{auth:true});assert.equal(overview.admin.role,'owner');assert.equal(overview.stats.residences,5);
+let home=(await json('/api/admin/homepage',{auth:true})).records[0];const original=home.draft;
+await json('/api/admin/homepage',{auth:true,method:'POST',data:{id:home.id,version:home.version,action:'save',data:{...original,headline:'QA private draft headline'}}});
+assert.equal((await request('/api/admin/homepage',{auth:true,method:'POST',data:{id:home.id,version:home.version,action:'save',data:original}})).status,409,'stale save rejected');
+assert.ok(!(await(await request('/')).text()).includes('QA private draft headline'),'draft does not leak publicly');
+assert.ok((await(await request('/admin/preview?resource=homepage&id=home',{auth:true})).text()).includes('QA private draft headline'),'owner preview shows draft');
+assert.ok(!(await(await request('/admin/preview?resource=homepage&id=home')).text()).includes('QA private draft headline'),'anonymous preview cannot read draft');
+home=(await json('/api/admin/homepage',{auth:true})).records[0];await json('/api/admin/homepage',{auth:true,method:'POST',data:{id:home.id,version:home.version,action:'publish'}});
+assert.ok((await(await request('/')).text()).includes('QA private draft'),'published content visible');
+home=(await json('/api/admin/homepage',{auth:true})).records[0];await json('/api/admin/homepage',{auth:true,method:'POST',data:{id:home.id,version:home.version,action:'save',data:original}});home=(await json('/api/admin/homepage',{auth:true})).records[0];await json('/api/admin/homepage',{auth:true,method:'POST',data:{id:home.id,version:home.version,action:'publish'}});
+console.log('PASS saved drafts, authorized preview, publishing, and concurrent edit protection');
+const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aS6sAAAAASUVORK5CYII=','base64');
+const form=new FormData();form.append('file',new File([png],'qa-local.png',{type:'image/png'}));form.append('category','NATURE');
+assert.equal((await fetch(origin+'/api/admin/media',{method:'POST',headers:{Origin:origin},body:form})).status,403);
+const uploaded=await fetch(origin+'/api/admin/media',{method:'POST',headers:{Origin:origin,Cookie:cookie},body:form});const asset=await uploaded.json();assert.equal(uploaded.status,200,JSON.stringify(asset));
+assert.equal((await request(asset.url)).status,404,'private uploaded image hidden from public');
+assert.equal((await request(asset.url,{auth:true})).status,200,'owner can read private image');
+const update={id:asset.id,name:'Local QA image',description:'Disposable local fixture',alt:'A single test pixel',category:'NATURE',album:'QA local tests',isPublic:true,featured:false,sortOrder:0,socialUrl:''};
+await json('/api/admin/media',{auth:true,method:'PATCH',data:update});assert.equal((await request(asset.url)).status,200,'published media visible');
+const badForm=new FormData();badForm.append('file',new File(['<script>bad</script>'],'pretend.png',{type:'image/png'}));badForm.append('category','NATURE');assert.equal((await fetch(origin+'/api/admin/media',{method:'POST',headers:{Origin:origin,Cookie:cookie},body:badForm})).status,400,'spoofed file rejected');
+
+const journalId=crypto.randomUUID();const slug='qa-local-story-'+journalId.slice(0,8);const post={title:'Local QA story',slug,image:asset.url,category:'Community Stories',date:'2026-01-01',excerpt:'An isolated local test story.',body:'## A safe story\nThis is **local QA** content.',seoTitle:'Local QA story',seoDescription:'Local fixture'};
+await json('/api/admin/journal',{auth:true,method:'POST',data:{id:journalId,version:0,action:'save',data:post}});
+await json('/api/admin/journal',{auth:true,method:'POST',data:{id:journalId,version:1,action:'publish'}});
+assert.equal((await request('/journal/'+slug)).status,200,'published story detail');
+assert.equal((await request('/api/admin/media',{auth:true,method:'DELETE',data:{id:asset.id,confirmed:true}})).status,400,'referenced asset deletion blocked');
+await json('/api/admin/journal',{auth:true,method:'POST',data:{id:journalId,version:2,action:'unpublish'}});
+assert.equal((await request('/journal/'+slug)).status,404,'unpublished story hidden');
+await json('/api/admin/journal',{auth:true,method:'POST',data:{id:journalId,version:3,action:'delete'}});
+const eventId=crypto.randomUUID();const eventSlug='qa-local-event-'+eventId.slice(0,8);const event={title:'Local QA workshop',slug:eventSlug,category:'Creative Workshops',date:'2027-01-10',endDate:'',description:'An isolated local event fixture.',image:'',organizer:'Local QA',capacity:8,capacityVerified:true,registrationUrl:'',completed:false,lawfulConfirmed:true};
+await json('/api/admin/events',{auth:true,method:'POST',data:{id:eventId,version:0,action:'save',data:event}});
+await json('/api/admin/events',{auth:true,method:'POST',data:{id:eventId,version:1,action:'publish'}});
+assert.equal((await request('/events/'+eventSlug)).status,200,'published event detail');
+assert.ok((await(await request('/events')).text()).includes('Local QA workshop'),'calendar receives published event');
+await json('/api/admin/events',{auth:true,method:'POST',data:{id:eventId,version:2,action:'unpublish'}});
+assert.equal((await request('/events/'+eventSlug)).status,404,'unpublished event hidden');
+await json('/api/admin/events',{auth:true,method:'POST',data:{id:eventId,version:3,action:'delete'}});
+console.log('PASS journal/event publication, public detail pages, unpublishing, and referenced-file protection');
+
+await json('/api/admin/media',{auth:true,method:'DELETE',data:{id:asset.id,confirmed:true}});assert.equal((await request(asset.url)).status,404,'deleted file unavailable');
+console.log('PASS authorized upload, private/public media reads, invalid file rejection, and deletion');
+const status=await json('/api/inquiries');assert.equal(status.connected,false,'email remains explicitly disconnected in local tests');const response=await request('/api/inquiries',{method:'POST',data:{name:'Local QA',email:'qa@example.com',interest:'General Inquiry',message:'This is an isolated local inquiry integration test.',consent:true,startedAt:Date.now()-5000}});assert.equal(response.status,503);assert.match((await response.json()).error,/not been saved or sent/);
+console.log('PASS inquiry validation and honest disconnected delivery state');
+console.log('All local CMS integration checks passed.');

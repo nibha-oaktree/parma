@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Navigation } from "@/components/estate-ui";
+import { PublicChrome } from "@/components/public-chrome";
+import { publishedOne } from "@/lib/cms-server";
+import { settingsDefault } from "@/lib/cms-shared";
 import { Footer } from "@/components/site-sections";
 
-export const metadata: Metadata = {
+const baseMetadata: Metadata = {
   metadataBase: new URL("https://parma-nature-estate.fondbee1024.chatgpt.site"),
   title: {
     default: "PARMA — Private Nature Estate | Sierra Nevada Foothills",
@@ -38,17 +41,46 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export async function generateMetadata(): Promise<Metadata> {
+  const s = (await publishedOne("settings", "site")) || settingsDefault;
+  return {
+    ...baseMetadata,
+    title: { default: String(s.seoTitle), template: "%s | " + String(s.name) },
+    description: String(s.seoDescription),
+    icons: { icon: String(s.favicon || "/favicon.svg") },
+    twitter: {
+      card: "summary_large_image",
+      title: String(s.seoTitle),
+      description: String(s.seoDescription),
+    },
+    openGraph: {
+      ...baseMetadata.openGraph,
+      title: String(s.seoTitle),
+      description: String(s.seoDescription),
+    },
+  };
+}
+export const dynamic = "force-dynamic";
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const settings = (await publishedOne("settings", "site")) || settingsDefault;
   return (
     <html lang="en">
       <body>
-        <Navigation />
+        <PublicChrome>
+          <Navigation
+            name={String(settings.name)}
+            logo={String(settings.logo)}
+            tagline={String(settings.tagline)}
+          />
+        </PublicChrome>
         <main id="main">{children}</main>
-        <Footer />
+        <PublicChrome>
+          <Footer />
+        </PublicChrome>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -57,7 +89,7 @@ export default function RootLayout({
               "@type": "Place",
               name: "PARMA",
               description:
-                "A 25-acre private nature estate in the Sierra Nevada foothills near Nevada City, California.",
+                "A 25-acre private creative sanctuary and retreat destination in the Sierra Nevada foothills near Nevada City, California.",
               url: "https://parma-nature-estate.fondbee1024.chatgpt.site",
               address: {
                 "@type": "PostalAddress",

@@ -1,5 +1,6 @@
 # Dependencies
 /node_modules/
+/node_modules
 /.pnp
 .pnp.*
 # Keep authored Yarn tooling if the project adopts Yarn.
@@ -44,3 +45,6 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# Preserved dependency cache while moving out of the synced Documents folder
+/.node_modules-sync-backup/

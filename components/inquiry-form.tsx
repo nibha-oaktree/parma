@@ -7,9 +7,11 @@ import { inquirySchema } from "@/lib/inquiry-validation";
 export function InquiryForm({
   defaultInterest = "",
   compact = false,
+  houses=["House 1","House 2","House 3","House 4","House 5"],
 }: {
   defaultInterest?: string;
   compact?: boolean;
+  houses?: string[];
 }) {
   const [interest, setInterest] = useState(defaultInterest);
   const [accommodation, setAccommodation] = useState("");
@@ -188,11 +190,8 @@ export function InquiryForm({
           >
             <option value="">Select accommodation</option>
             {[
-              "House 1",
-              "House 2",
-              "House 3",
-              "House 4",
-              "House 5",
+              ...houses,
+              ...(accommodation&&!houses.includes(accommodation)&&!["Multiple Houses","Entire Estate","Camping","RV Site","Not Sure"].includes(accommodation)?[accommodation]:[]),
               "Multiple Houses",
               "Entire Estate",
               "Camping",

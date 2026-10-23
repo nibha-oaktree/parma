@@ -1,5 +1,6 @@
+import { FacilityCollection } from "@/components/public-cms";
 import type { Metadata } from "next";
-import { estateFeatures, photos } from "@/lib/content";
+import { photos } from "@/lib/content";
 import { PageHero, ContactSection } from "@/components/site-sections";
 import { Map, Reveal } from "@/components/estate-ui";
 export const metadata: Metadata = {
@@ -32,17 +33,11 @@ export default function Estate() {
             extraordinary gathering spaces. Discover the many sides of PARMA.
           </p>
         </Reveal>
-        <div className="feature-list">
-          {estateFeatures.map(([title, text], i) => (
-            <Reveal key={title} className="feature-item">
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+        <FacilityCollection />
+        <p className="fineprint">
+          25 private acres, five residences, concrete roads throughout the
+          property, and 24-hour backup generator capability during outages.
+        </p>
       </section>
       <section className="section-pad dark-section">
         <span className="eyebrow">GET A FEEL FOR THE POSSIBILITIES</span>

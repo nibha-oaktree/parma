@@ -1,3 +1,7 @@
+import { publicResidences } from "@/lib/public-content";
+import { published, publishedOne } from "@/lib/cms-server";
+import { settingsDefault } from "@/lib/cms-shared";
+import { SocialLinks } from "@/components/public-cms";
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/inquiry-form";
 import { TreePine } from "lucide-react";
@@ -6,7 +10,9 @@ export const metadata: Metadata = {
   description:
     "Plan your PARMA experience. Inquire about private residences, camping, RV stays, wellness retreats, weddings, private events, workshops, or artist residencies.",
 };
-export default function Contact() {
+export default async function Contact() {
+  const settings = (await publishedOne("settings", "site")) || settingsDefault;
+  const profiles = await published("social");
   return (
     <section className="section-pad contact-page">
       <div className="contact-page-top" />
@@ -31,7 +37,7 @@ export default function Contact() {
               FIND US IN THE FOOTHILLS
             </span>
             <p>
-              Near Nevada City, California.
+              {String(settings.location)}
               <br />
               Sierra Nevada foothills.
               <br />
@@ -43,13 +49,24 @@ export default function Contact() {
               are confirmed individually. Sending an inquiry does not reserve a
               stay or event.
             </p>
-            <p>
-              Direct contact email and social links will appear here once
-              provided by the owner.
-            </p>
+            <div className="contact-details">
+              {settings.email && (
+                <a href={`mailto:${settings.email}`}>
+                  {String(settings.email)}
+                </a>
+              )}
+              {settings.phone && (
+                <a
+                  href={`tel:${String(settings.phone).replace(/[^+0-9]/g, "")}`}
+                >
+                  {String(settings.phone)}
+                </a>
+              )}
+              <SocialLinks profiles={profiles} />
+            </div>
           </div>
         </div>
-        <InquiryForm />
+        <InquiryForm houses={(await publicResidences()).map((h) => h.name)} />
       </div>
     </section>
   );

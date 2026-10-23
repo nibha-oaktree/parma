@@ -6,6 +6,7 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   globalIgnores([
+    ".node_modules-sync-backup/**",
     "dist/**",
     ".vinext/**",
     ".wrangler/**",

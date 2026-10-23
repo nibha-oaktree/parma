@@ -1,3 +1,6 @@
+import { publicResidences } from "@/lib/public-content";
+import { FacilityCollection, EventCalendar } from "@/components/public-cms";
+import { permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
@@ -28,6 +31,7 @@ export default async function Experience({
   params: Promise<{ section: string }>;
 }) {
   const { section } = await params;
+  if (section === "wellness") permanentRedirect("/restore");
   const p = pages[section];
   if (!p) notFound();
   return (
@@ -45,7 +49,7 @@ export default async function Experience({
             <h2>
               {section === "camp-rv"
                 ? "Camp under\nthe Sierra sky."
-                : section === "wellness"
+                : section === "restore"
                   ? "Make room\nfor stillness."
                   : section === "gather"
                     ? "An occasion\nall your own."
@@ -57,40 +61,54 @@ export default async function Experience({
             <Button href={inquiryHref(p.interest)}>{p.cta}</Button>
           </div>
         </Reveal>
+        <FacilityCollection group={section} />
         <div className="feature-list">
-          {p.items.map(([title, text], i) => (
-            <Reveal key={title} className="feature-item">
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-                {title === "RV stays" && (
-                  <Link
-                    className="underlined-link"
-                    href={inquiryHref("RV Stay / RV Hookup", "RV Site")}
-                  >
-                    Inquire about RV stays ↗
-                  </Link>
-                )}
-                {title === "Artist residencies" && (
-                  <Link
-                    className="underlined-link"
-                    href={inquiryHref("Artist Residency")}
-                  >
-                    Ask about a residency ↗
-                  </Link>
-                )}
-                {title === "Mushroom cultivation" && (
-                  <Link
-                    className="underlined-link"
-                    href={inquiryHref("Mushroom Cultivation Workshop")}
-                  >
-                    Inquire about cultivation ↗
-                  </Link>
-                )}
-              </div>
-            </Reveal>
-          ))}
+          {p.items
+            .filter(
+              ([title]) =>
+                !(
+                  {
+                    restore: /^(Sauna|Steam|Cold plunge)$/,
+                    create:
+                      /^(Woodworking|Welding & fabrication|Mushroom cultivation)$/,
+                    gather: /^Indoor gatherings$/,
+                    "camp-rv": /^(Tent camping|RV stays)$/,
+                  } as Record<string, RegExp>
+                )[section]?.test(title),
+            )
+            .map(([title, text], i) => (
+              <Reveal key={title} className="feature-item">
+                <span>{String(i + 1).padStart(2, "0")}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                  {title === "RV stays" && (
+                    <Link
+                      className="underlined-link"
+                      href={inquiryHref("RV Stay / RV Hookup", "RV Site")}
+                    >
+                      Inquire about RV stays ↗
+                    </Link>
+                  )}
+                  {title === "Artist residencies" && (
+                    <Link
+                      className="underlined-link"
+                      href={inquiryHref("Artist Residency")}
+                    >
+                      Ask about a residency ↗
+                    </Link>
+                  )}
+                  {title === "Mushroom cultivation" && (
+                    <Link
+                      className="underlined-link"
+                      href={inquiryHref("Mushroom Cultivation Workshop")}
+                    >
+                      Inquire about cultivation ↗
+                    </Link>
+                  )}
+                </div>
+              </Reveal>
+            ))}
         </div>
         <p className="fineprint">
           All activities, facilities, and access are subject to availability,
@@ -113,7 +131,10 @@ export default async function Experience({
             </p>
             <Photo src={p.image} alt="Event atmosphere" />
           </div>
-          <InquiryForm defaultInterest="Private Event" />
+          <InquiryForm
+            defaultInterest="Private Event"
+            houses={(await publicResidences()).map((h) => h.name)}
+          />
         </section>
       ) : (
         <section className="section-pad dark-section">
@@ -144,6 +165,7 @@ export default async function Experience({
           )}
         </section>
       )}
+      {section === "gather" && <EventCalendar />}
       <ContactSection />
     </>
   );

@@ -5,13 +5,13 @@ export const site = {
   email: "",
 };
 export const nav = [
+  ["Home", "/"],
   ["The estate", "/estate"],
-  ["Stay", "/stay"],
-  ["Camp & RV", "/camp-rv"],
-  ["Wellness", "/wellness"],
   ["Gather", "/gather"],
   ["Create", "/create"],
-  ["Gallery", "/gallery"],
+  ["Restore", "/restore"],
+  ["Stay", "/stay"],
+  ["Journal", "/journal"],
   ["Contact", "/contact"],
 ];
 export const photos = {
@@ -262,6 +262,7 @@ export const pages: Record<
     ],
   },
 };
+pages.restore = pages.wellness;
 export const galleryCategories = [
   "All",
   "Estate",

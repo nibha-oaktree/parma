@@ -1,11 +1,14 @@
 // Read-only HTTP smoke checks. No inquiry is stored and no email is sent.
 import assert from 'node:assert/strict';
 const origin=process.env.TEST_ORIGIN||'http://127.0.0.1:5173';
-const routes=['/','/estate','/stay','/stay/house-1','/stay/house-2','/stay/house-3','/stay/house-4','/stay/house-5','/camp-rv','/wellness','/gather','/create','/gallery','/contact','/privacy','/terms','/accessibility'];
+const routes=['/','/estate','/stay','/stay/house-1','/stay/house-2','/stay/house-3','/stay/house-4','/stay/house-5','/camp-rv','/restore','/journal','/events','/gather','/create','/gallery','/contact','/privacy','/terms','/accessibility'];
 const titles=new Set();
 for(const path of routes){const response=await fetch(origin+path);assert.equal(response.status,200,path);const html=await response.text();assert.match(html,/<h1[ >]/,`${path}: heading`);assert.match(html,/<main[^>]*id="main"/,`${path}: main landmark`);const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,`${path}: title`);assert.ok(!titles.has(title),`${path}: unique title`);titles.add(title);console.log(`PASS ${path}`)}
 for(const path of ['/sitemap.xml','/robots.txt','/favicon.svg','/opengraph-image.svg']){assert.equal((await fetch(origin+path)).status,200,path);console.log(`PASS ${path}`)}
 assert.equal((await fetch(origin+'/stay/missing-house')).status,404);
+assert.equal((await fetch(origin+'/wellness',{redirect:'manual'})).status,308);
+for(const path of ['/admin','/admin/media','/admin/social']){const r=await fetch(origin+path);assert.equal(r.status,200);assert.match(await r.text(),/Sign in with ChatGPT/);}
+
 const status=await (await fetch(origin+'/api/inquiries')).json();assert.equal(typeof status.connected,'boolean');
 const post=(data,headers={})=>fetch(origin+'/api/inquiries',{method:'POST',headers:{'Content-Type':'application/json',Origin:origin,...headers},body:JSON.stringify(data)});
 assert.equal((await post({})).status,400,'server rejects invalid form');
