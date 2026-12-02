@@ -111,7 +111,7 @@ export function EventsBrowser({
                 </time>
                 <div>
                   <span className="eyebrow">
-                    {data.completed ? "COMPLETED" : "GATHER AT PARMA"}
+                    {data.completed ? "COMPLETED" : "GATHER AT PARMA by Nibha"}
                   </span>
                   <h3>{String(data.title)}</h3>
                   <p>{String(data.description).slice(0, 130)}</p>

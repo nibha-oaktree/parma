@@ -12,7 +12,7 @@ export default function NotFound() {
       <p>
         This page isn’t part of the estate. There’s still plenty to explore.
       </p>
-      <Button href="/">Return to PARMA</Button>
+      <Button href="/">Return to PARMA by Nibha</Button>
     </section>
   );
 }

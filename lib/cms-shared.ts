@@ -96,7 +96,7 @@ export const fieldSets: Record<Resource, Field[]> = {
     },
     {
       key: "featuredImages",
-      label: "Life at PARMA photographs",
+      label: "Life at PARMA by Nibha photographs",
       type: "gallery",
     },
     {
@@ -377,7 +377,7 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
   }),
 };
 export const homepageDefault: ContentData = {
-  headline: "Somewhere\nout of the ordinary.",
+  headline: "PARMA by Nibha",
   subtitle: "Stay. Create. Gather. Transform.",
   positioning: "A LIVING CREATIVE SANCTUARY",
   heroImage: photos.lake,
@@ -385,8 +385,8 @@ export const homepageDefault: ContentData = {
   introTitle:
     "A little further from the everyday.\nA little closer to each other.",
   introText:
-    "PARMA is a living creative sanctuary: 25 acres for people, ideas, and meaningful connection. Gather your community, make something new, restore your rhythm, or stay a little longer in the Sierra Nevada foothills.",
-  primaryLabel: "Gather at PARMA",
+    "PARMA by Nibha is a living creative sanctuary: 25 acres for people, ideas, and meaningful connection. Gather your community, make something new, restore your rhythm, or stay a little longer in the Sierra Nevada foothills.",
+  primaryLabel: "Gather at PARMA by Nibha",
   primaryUrl: "/gather",
   secondaryLabel: "Find space to create",
   secondaryUrl: "/create",
@@ -404,16 +404,16 @@ export const homepageDefault: ContentData = {
   ],
 };
 export const settingsDefault: ContentData = {
-  name: "PARMA",
+  name: "PARMA by Nibha",
   tagline: "A LIVING CREATIVE SANCTUARY",
   email: "",
   phone: "",
   location: "Sierra Nevada foothills, near Nevada City, California",
   logo: "",
   favicon: "",
-  seoTitle: "PARMA — A Living Creative Sanctuary",
+  seoTitle: "PARMA by Nibha — A Living Creative Sanctuary",
   seoDescription:
-    "A 25-acre private creative sanctuary near Nevada City. Community, retreats, creative workshops, gatherings, wellness, and five private residences.",
+    "PARMA by Nibha is a 25-acre private creative sanctuary near Nevada City. Community, retreats, creative workshops, gatherings, wellness, and five private residences.",
 };
 export function defaults(
   resource: Resource,

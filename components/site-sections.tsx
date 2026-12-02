@@ -7,6 +7,7 @@ import Link from "@/components/site-link";
 import { ArrowRight, ArrowUpRight, TreePine } from "lucide-react";
 import { nav, photos, inquiryHref } from "@/lib/content";
 import { Reveal } from "./estate-ui";
+import { BrandMark } from "./brand-mark";
 import { InquiryForm } from "./inquiry-form";
 export function Button({
   children,
@@ -38,7 +39,7 @@ export function Photo({
       <SiteImage
         src={src}
         alt={
-          isStock(src) ? `${alt} — temporary stock placeholder, not PARMA` : alt
+          isStock(src) ? `${alt} — temporary stock placeholder, not PARMA by Nibha` : alt
         }
         loading="lazy"
       />
@@ -75,7 +76,7 @@ export function PageHero({
       />
       <div className="hero-shade" />
       <div className="page-hero-content">
-        <span className="eyebrow">PARMA / {eyebrow}</span>
+        <span className="eyebrow">PARMA by Nibha / {eyebrow}</span>
         <h1>{title}</h1>
         <p>{intro}</p>
       </div>
@@ -106,7 +107,7 @@ export async function ResidenceCards() {
               <span className="residence-no">0{i + 1}</span>
             </Link>
             <div className="residence-copy">
-              <span className="eyebrow">A PRIVATE PLACE WITHIN PARMA</span>
+              <span className="eyebrow">A PRIVATE PLACE WITHIN PARMA by Nibha</span>
               <h3>
                 <Link href={`/stay/${house.slug}`}>{house.name}</Link>
                 <ArrowUpRight size={22} />
@@ -186,7 +187,7 @@ export async function Footer() {
       <div className="footer-top">
         <div>
           <Link className="footer-brand" href="/">
-            {String(settings.name)}
+            <BrandMark name={String(settings.name)} />
           </Link>
           <p>
             A living creative sanctuary in the
@@ -227,7 +228,7 @@ export async function Footer() {
         <SocialLinks profiles={profiles} />
       </div>
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} PARMA. All rights reserved.</span>
+        <span>© {new Date().getFullYear()} {String(settings.name)}. All rights reserved.</span>
         <div>
           <Link href="/privacy">Privacy policy</Link>
           <Link href="/terms">Terms & conditions</Link>

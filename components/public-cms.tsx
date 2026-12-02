@@ -87,7 +87,7 @@ export function LifeSection({
     <section className="life-section section-pad">
       <div className="section-heading">
         <div>
-          <span className="eyebrow">LIFE AT PARMA</span>
+          <span className="eyebrow">LIFE AT PARMA by Nibha</span>
           <h2>Follow the journey.</h2>
         </div>
         <p>People. Projects. A place in progress.</p>
@@ -105,7 +105,7 @@ export function LifeSection({
               src,
               alt: isStock(src)
                 ? "Creative sanctuary moodboard — stock placeholder"
-                : "Life at PARMA",
+                : "Life at PARMA by Nibha",
               url: "",
             }))
         )
@@ -265,7 +265,7 @@ export function EventList({
         <h3>Good things are growing.</h3>
         <p>
           No public events have been announced yet. Tell us what you’d like to
-          bring to PARMA.
+          bring to PARMA by Nibha.
         </p>
         <Link className="underlined-link" href={inquiryHref("Private Event")}>
           Start a conversation ↗

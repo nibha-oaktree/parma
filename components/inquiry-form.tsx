@@ -254,7 +254,7 @@ export function InquiryForm({
         />
         <span>
           I agree to the <Link href="/privacy">privacy policy</Link> and consent
-          to PARMA contacting me about this inquiry. *
+          to PARMA by Nibha contacting me about this inquiry. *
         </span>
       </label>
       {errors.consent && <p className="field-error">{errors.consent}</p>}

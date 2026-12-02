@@ -45,7 +45,7 @@ export default async function House({
         </div>
         <div className="detail-layout">
           <div>
-            <span className="eyebrow">A PRIVATE RESIDENCE AT PARMA</span>
+            <span className="eyebrow">A PRIVATE RESIDENCE AT PARMA by Nibha</span>
             <h2>
               A slower way
               <br />

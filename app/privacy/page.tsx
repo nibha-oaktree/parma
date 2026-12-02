@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How PARMA handles information submitted through estate inquiries.",
+    "How PARMA by Nibha handles information submitted through estate inquiries.",
 };
 export default function Privacy() {
   return (
     <article className="legal">
       <div className="legal-banner" />
-      <span className="eyebrow">PARMA / YOUR INFORMATION</span>
+      <span className="eyebrow">PARMA by Nibha / YOUR INFORMATION</span>
       <h1>Privacy policy.</h1>
       <p>
         Last updated: October 23, 2026. This website privacy notice describes

@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Events & Retreats — Community Calendar",
   description:
-    "Discover published retreats, creative workshops, community gatherings, and events at PARMA.",
+    "Discover published retreats, creative workshops, community gatherings, and events at PARMA by Nibha.",
 };
 export default async function Events() {
   return (

@@ -8,7 +8,7 @@ import { TreePine } from "lucide-react";
 export const metadata: Metadata = {
   title: "Contact & Inquire",
   description:
-    "Plan your PARMA experience. Inquire about private residences, camping, RV stays, wellness retreats, weddings, private events, workshops, or artist residencies.",
+    "Plan your PARMA by Nibha experience. Inquire about private residences, camping, RV stays, wellness retreats, weddings, private events, workshops, or artist residencies.",
 };
 export default async function Contact() {
   const settings = (await publishedOne("settings", "site")) || settingsDefault;

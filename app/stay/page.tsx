@@ -11,7 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Stay — Five Private Residences",
   description:
-    "Explore five private residences at PARMA near Nevada City. Inquire about vacation rentals, long-term living, group accommodation, and exclusive estate stays.",
+    "Explore five private residences at PARMA by Nibha near Nevada City. Inquire about vacation rentals, long-term living, group accommodation, and exclusive estate stays.",
 };
 const types = [
   [
@@ -41,7 +41,7 @@ export default function Stay() {
       <PageHero
         eyebrow="STAY"
         title={"Settle into\nsomething different."}
-        intro="Five private residences. A weekend, a season, or a gathering of your favorite people. Find your own rhythm at PARMA."
+        intro="Five private residences. A weekend, a season, or a gathering of your favorite people. Find your own rhythm at PARMA by Nibha."
         image={photos.cabin}
       />
       <section className="section-pad">
@@ -61,7 +61,7 @@ export default function Stay() {
           <div>
             <span className="eyebrow">A LITTLE CLOSER TO THE WILD</span>
             <h3>Prefer a canvas roof or a home on wheels?</h3>
-            <p>Tent camping and RV hookups are part of the PARMA experience.</p>
+            <p>Tent camping and RV hookups are part of the PARMA by Nibha experience.</p>
           </div>
           <Link className="button" href="/camp-rv">
             Explore camp & RV ↗

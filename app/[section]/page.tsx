@@ -45,7 +45,7 @@ export default async function Experience({
       <section className="section-pad">
         <Reveal className="feature-intro">
           <div>
-            <span className="eyebrow">YOUR PARMA EXPERIENCE</span>
+            <span className="eyebrow">YOUR PARMA by Nibha EXPERIENCE</span>
             <h2>
               {section === "camp-rv"
                 ? "Camp under\nthe Sierra sky."
@@ -148,7 +148,7 @@ export default async function Experience({
           </h2>
           <p>
             Make the experience your own. Share your plans and explore what’s
-            possible at PARMA.
+            possible at PARMA by Nibha.
           </p>
           <Button href={inquiryHref(p.interest)} light>
             {p.cta}

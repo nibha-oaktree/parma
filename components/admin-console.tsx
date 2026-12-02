@@ -1,4 +1,5 @@
 "use client";
+import { BrandMark } from "@/components/brand-mark";
 import Link from "@/components/site-link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -83,7 +84,7 @@ export function AdminConsole({ section }: { section: string }) {
     <div className="admin-app">
       <aside className={`admin-sidebar ${menu ? "open" : ""}`}>
         <Link className="admin-brand" href="/admin">
-          PARMA<span>THE PRIVATE STUDIO</span>
+          <BrandMark /><span>THE PRIVATE STUDIO</span>
         </Link>
         <button
           className="admin-menu-close"
@@ -137,7 +138,7 @@ export function AdminConsole({ section }: { section: string }) {
             >
               <Menu size={20} />
             </button>
-            <span>PARMA / {title}</span>
+            <span>PARMA by Nibha / {title}</span>
           </div>
           <span className="admin-private">
             <span /> PRIVATE DASHBOARD
@@ -176,7 +177,7 @@ export function AdminConsole({ section }: { section: string }) {
           )}
         </div>
         <div className="admin-bottom">
-          PARMA PRIVATE STUDIO<span>Stay. Create. Gather. Transform.</span>
+          PARMA by Nibha PRIVATE STUDIO<span>Stay. Create. Gather. Transform.</span>
         </div>
       </div>
     </div>
@@ -197,7 +198,7 @@ function Overview({ data }: { data: Record<string, unknown> | null }) {
     <>
       <p className="admin-intro">
         Your estate, your stories, your community. Everything you need to keep
-        PARMA growing.
+        PARMA by Nibha growing.
       </p>
       <div className="admin-stats">
         {[

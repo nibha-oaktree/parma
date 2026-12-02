@@ -1,4 +1,5 @@
 "use client";
+import { BrandMark } from "@/components/brand-mark";
 import { SiteImage } from "@/components/site-image";
 import Link from "@/components/site-link";
 import { useEffect, useRef, useState } from "react";
@@ -44,7 +45,7 @@ export function Reveal({
   );
 }
 export function Navigation({
-  name = "PARMA",
+  name = "PARMA by Nibha",
   logo = "",
   tagline = "A LIVING CREATIVE SANCTUARY",
 }: {
@@ -102,11 +103,11 @@ export function Navigation({
       <header
         className={`navigation ${scrolled ? "scrolled" : ""} ${open ? "is-open" : ""}`}
       >
-        <Link className="wordmark" href="/" aria-label="PARMA home">
+        <Link className="wordmark" href="/" aria-label="PARMA by Nibha home">
           {logo ? (
             <SiteImage className="nav-logo" src={logo} alt={name} />
           ) : (
-            name
+            <BrandMark name={name} />
           )}
           <span>{tagline}</span>
         </Link>
@@ -144,7 +145,7 @@ export function Navigation({
         )}
       </header>
       <Link className="mobile-sticky" href="/contact">
-        Plan your PARMA experience <ArrowRight size={17} />
+        Plan your PARMA by Nibha experience <ArrowRight size={17} />
       </Link>
     </>
   );
@@ -287,8 +288,8 @@ export function Gallery({ media = gallery }: { media?: GalleryMedia[] }) {
       </div>
       <p className="fineprint gallery-note">
         {media.some((x) => isStock(x.src))
-          ? "VISUAL MOODBOARD · Stock images are temporary placeholders, not photographs of PARMA."
-          : "LIFE AT PARMA · Photographs and films from the estate."}
+          ? "VISUAL MOODBOARD · Stock images are temporary placeholders, not photographs of PARMA by Nibha."
+          : "LIFE AT PARMA by Nibha · Photographs and films from the estate."}
       </p>
       <div className="gallery-grid">
         {items.map((x, i) => (

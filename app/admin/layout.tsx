@@ -6,6 +6,7 @@ import {
   chatGPTSignOutPath,
 } from "@/app/chatgpt-auth";
 import "./admin.css";
+import { BrandMark } from "@/components/brand-mark";
 export const metadata: Metadata = {
   title: "Private Dashboard",
   robots: { index: false, follow: false },
@@ -20,7 +21,8 @@ export default async function AdminLayout({
   if (!user)
     return (
       <section className="admin-gate">
-        <span className="eyebrow">PARMA / PRIVATE STUDIO</span>
+        <div className="admin-gate-brand"><BrandMark /></div>
+        <span className="eyebrow">PARMA by Nibha / PRIVATE STUDIO</span>
         <h1>
           A space to
           <br />
@@ -44,6 +46,7 @@ export default async function AdminLayout({
   } catch {
     return (
       <section className="admin-gate">
+        <div className="admin-gate-brand"><BrandMark /></div>
         <h1>Setup required.</h1>
         <p>
           The dashboard database is not available yet. Apply the content
@@ -55,13 +58,14 @@ export default async function AdminLayout({
   if (!admin)
     return (
       <section className="admin-gate">
+        <div className="admin-gate-brand"><BrandMark /></div>
         <span className="eyebrow">PRIVATE ACCESS</span>
         <h1>
           This account
           <br />
           hasn’t been invited.
         </h1>
-        <p>Your signed-in account is not authorized to manage PARMA.</p>
+        <p>Your signed-in account is not authorized to manage PARMA by Nibha.</p>
         <a className="button" href={chatGPTSignOutPath("/admin")} target="_top">
           Use another account ↗
         </a>

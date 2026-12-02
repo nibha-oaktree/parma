@@ -9,16 +9,16 @@ import { Footer } from "@/components/site-sections";
 const baseMetadata: Metadata = {
   metadataBase: new URL("https://parma-nature-estate.fondbee1024.chatgpt.site"),
   title: {
-    default: "PARMA — Private Nature Estate | Sierra Nevada Foothills",
-    template: "%s | PARMA",
+    default: "PARMA by Nibha — Private Nature Estate | Sierra Nevada Foothills",
+    template: "%s | PARMA by Nibha",
   },
   description:
-    "Discover PARMA, a 25-acre private nature estate near Nevada City, California. Private residences, camping, RV stays, wellness, creative spaces, and gatherings.",
+    "Discover PARMA by Nibha, a 25-acre private nature estate near Nevada City, California. Private residences, camping, RV stays, wellness, creative spaces, and gatherings.",
   openGraph: {
     type: "website",
     locale: "en_US",
-    siteName: "PARMA",
-    title: "PARMA — Somewhere out of the ordinary",
+    siteName: "PARMA by Nibha",
+    title: "PARMA by Nibha — Somewhere out of the ordinary",
     description:
       "25 acres. Endless possibilities. A private sanctuary in the Sierra Nevada foothills.",
     images: [
@@ -26,13 +26,13 @@ const baseMetadata: Metadata = {
         url: "/opengraph-image.svg",
         width: 1200,
         height: 630,
-        alt: "PARMA — Private Nature Estate",
+        alt: "PARMA by Nibha — Private Nature Estate",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PARMA — Private Nature Estate",
+    title: "PARMA by Nibha — Private Nature Estate",
     description: "Stay. Create. Gather. Restore.",
   },
   icons: {
@@ -55,6 +55,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: {
       ...baseMetadata.openGraph,
+      siteName: String(s.name),
       title: String(s.seoTitle),
       description: String(s.seoDescription),
     },
@@ -87,7 +88,7 @@ export default async function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Place",
-              name: "PARMA",
+              name: String(settings.name),
               description:
                 "A 25-acre private creative sanctuary and retreat destination in the Sierra Nevada foothills near Nevada City, California.",
               url: "https://parma-nature-estate.fondbee1024.chatgpt.site",

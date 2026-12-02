@@ -152,14 +152,14 @@ export async function POST(request: Request) {
             from: e.INQUIRY_FROM_EMAIL,
             to: [e.INQUIRY_TO_EMAIL],
             reply_to: data.email,
-            subject: `PARMA inquiry: ${data.interest}`,
-            text: `New PARMA inquiry ${id}\n\n${text}`,
+            subject: `PARMA by Nibha inquiry: ${data.interest}`,
+            text: `New PARMA by Nibha inquiry ${id}\n\n${text}`,
           },
           {
             from: e.INQUIRY_FROM_EMAIL,
             to: [data.email],
-            subject: "Your inquiry at PARMA",
-            text: `Thank you for reaching out to PARMA. We’ve received your inquiry and look forward to connecting with you.\n\nReference: ${id}\nInterest: ${data.interest}\n\nThis is an inquiry acknowledgment, not a confirmed reservation.\n\nPARMA · Sierra Nevada foothills, California`,
+            subject: "Your inquiry at PARMA by Nibha",
+            text: `Thank you for reaching out to PARMA by Nibha. We’ve received your inquiry and look forward to connecting with you.\n\nReference: ${id}\nInterest: ${data.interest}\n\nThis is an inquiry acknowledgment, not a confirmed reservation.\n\nPARMA by Nibha · Sierra Nevada foothills, California`,
           },
         ]),
         signal: AbortSignal.timeout(15000),
@@ -181,7 +181,7 @@ export async function POST(request: Request) {
       );
     return reply({
       message:
-        "Thank you for reaching out to PARMA. We’ve received your inquiry and look forward to connecting with you.",
+        "Thank you for reaching out to PARMA by Nibha. We’ve received your inquiry and look forward to connecting with you.",
       reference: id,
     });
   } catch {

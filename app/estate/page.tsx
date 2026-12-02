@@ -30,7 +30,7 @@ export default function Estate() {
           <p>
             Five private residences, a five-acre lake, immersive wellness
             experiences, creative workshops, camping, RV stays, and
-            extraordinary gathering spaces. Discover the many sides of PARMA.
+            extraordinary gathering spaces. Discover the many sides of PARMA by Nibha.
           </p>
         </Reveal>
         <FacilityCollection />

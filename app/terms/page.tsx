@@ -2,13 +2,13 @@ import Link from "@/components/site-link";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Terms & Conditions",
-  description: "Website and inquiry terms for PARMA private nature estate.",
+  description: "Website and inquiry terms for PARMA by Nibha private nature estate.",
 };
 export default function Terms() {
   return (
     <article className="legal">
       <div className="legal-banner" />
-      <span className="eyebrow">PARMA / WEBSITE TERMS</span>
+      <span className="eyebrow">PARMA by Nibha / WEBSITE TERMS</span>
       <h1>A few ground rules.</h1>
       <p>
         Last updated: October 23, 2026. These website terms are preliminary and
@@ -17,7 +17,7 @@ export default function Terms() {
       </p>
       <h2>Inquiries and reservations</h2>
       <p>
-        Information on this site is an introduction to PARMA. An inquiry does
+        Information on this site is an introduction to PARMA by Nibha. An inquiry does
         not create a booking, rental agreement, event approval, or guarantee of
         availability. Rates, deposits, cancellation conditions, and all
         reservation terms must be agreed directly in writing.

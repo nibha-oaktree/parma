@@ -1,5 +1,5 @@
 export const site = {
-  name: "PARMA",
+  name: "PARMA by Nibha",
   origin: "https://parma-nature-estate.fondbee1024.chatgpt.site",
   location: "Sierra Nevada foothills, California",
   email: "",
@@ -195,13 +195,13 @@ export const pages: Record<
     ],
   },
   gather: {
-    eyebrow: "GATHER AT PARMA",
+    eyebrow: "GATHER AT PARMA by Nibha",
     title: "Some places are\nmade for gathering.",
     intro:
       "An extraordinary setting for the people and moments that matter. Indoor and outdoor spaces for celebrations, retreats, and creative gatherings.",
     image: photos.gathering,
     interest: "Private Event",
-    cta: "Host your event at PARMA",
+    cta: "Host your event at PARMA by Nibha",
     items: [
       [
         "Weddings",
@@ -233,7 +233,7 @@ export const pages: Record<
     eyebrow: "ARTISTS & MAKERS",
     title: "Space to create.\nFreedom to explore.",
     intro:
-      "Let an idea take shape. PARMA brings nature, private accommodation, and creative facilities together for artists, designers, makers, and craftspeople.",
+      "Let an idea take shape. PARMA by Nibha brings nature, private accommodation, and creative facilities together for artists, designers, makers, and craftspeople.",
     image: photos.creative,
     interest: "Creative Workshop",
     cta: "Explore creative opportunities",

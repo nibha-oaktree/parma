@@ -3,13 +3,13 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Accessibility",
   description:
-    "Accessibility information for the PARMA website and property inquiries.",
+    "Accessibility information for the PARMA by Nibha website and property inquiries.",
 };
 export default function Accessibility() {
   return (
     <article className="legal">
       <div className="legal-banner" />
-      <span className="eyebrow">PARMA / ACCESSIBILITY</span>
+      <span className="eyebrow">PARMA by Nibha / ACCESSIBILITY</span>
       <h1>Room for everyone.</h1>
       <p>
         We want this website to be easy to explore. It includes semantic page

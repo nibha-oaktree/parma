@@ -1,3 +1,5 @@
+import { BrandMark } from "@/components/brand-mark";
+import { BRAND_NAME } from "@/lib/brand";
 import { SiteImage } from "@/components/site-image";
 import Link from "@/components/site-link";
 import { ArrowRight, ArrowUpRight, TreePine } from "lucide-react";
@@ -45,7 +47,7 @@ export function HomeView({
               </p>
               <p>{String(home.introText)}</p>
               <Link className="underlined-link" href="/estate">
-                Meet PARMA <ArrowUpRight size={17} />
+                Meet PARMA by Nibha <ArrowUpRight size={17} />
               </Link>
             </div>
           </div>
@@ -207,7 +209,7 @@ export function HomeView({
             Weddings, retreats, celebrations, and ideas worth gathering around.
           </p>
           <Button href="/gather" light>
-            Gather at PARMA
+            Gather at PARMA by Nibha
           </Button>
         </Reveal>
         <span className="image-disclaimer">ILLUSTRATIVE STOCK PHOTOGRAPHY</span>
@@ -245,8 +247,8 @@ export function HomeView({
           src={heroSrc}
           alt={
             isStock(heroSrc)
-              ? "Illustrative stock landscape — not the PARMA estate"
-              : "PARMA creative sanctuary"
+              ? "Illustrative stock landscape — not the PARMA by Nibha estate"
+              : "PARMA by Nibha creative sanctuary"
           }
           fetchPriority="high"
         />
@@ -259,7 +261,7 @@ export function HomeView({
             loop
             playsInline
             poster={heroSrc}
-            aria-label="PARMA estate film"
+            aria-label="PARMA by Nibha estate film"
           />
         )}
         <div className="hero-shade" />
@@ -270,7 +272,7 @@ export function HomeView({
         <div className="home-hero-content">
           <span className="eyebrow">{String(home.positioning)}</span>
           <h1 className="editable-headline">
-            {String(home.headline)
+            {home.headline === BRAND_NAME ? <BrandMark /> : String(home.headline)
               .split("\n")
               .map((line, i, all) => (
                 <span key={i}>

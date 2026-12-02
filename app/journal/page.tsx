@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Journal — Community Stories",
   description:
-    "Stories, creative projects, artist features, retreat announcements, and life at PARMA.",
+    "Stories, creative projects, artist features, retreat announcements, and life at PARMA by Nibha.",
 };
 export default async function Journal() {
   const posts = (await published("journal"))
@@ -19,14 +19,14 @@ export default async function Journal() {
       <PageHero
         eyebrow="JOURNAL"
         title={"A place in progress.\nStories worth sharing."}
-        intro="Creative projects, community voices, and little glimpses of life in the foothills. The ongoing story of PARMA."
+        intro="Creative projects, community voices, and little glimpses of life in the foothills. The ongoing story of PARMA by Nibha."
         image={photos.forest}
       />
       <section className="section-pad">
         <div className="section-heading">
           <div>
             <span className="eyebrow">FROM THE SANCTUARY</span>
-            <h2>Notes from PARMA.</h2>
+            <h2>Notes from PARMA by Nibha.</h2>
           </div>
           <p>Stay curious. Stay connected.</p>
         </div>
