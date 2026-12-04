@@ -88,18 +88,20 @@ export function LifeSection({
       <div className="section-heading">
         <div>
           <span className="eyebrow">LIFE AT PARMA by Nibha</span>
-          <h2>Follow the journey.</h2>
+          <h2>Life, as it unfolds.</h2>
         </div>
-        <p>People. Projects. A place in progress.</p>
+        <p>Quiet moments. Unexpected company. Work in progress.</p>
       </div>
+      {!media.length && !images.length && <div className="editorial-gallery-empty"><span>FROM WITHIN THE ESTATE</span><p>Estate photographs and films will appear here as the story unfolds.</p><Link className="editorial-link" href="/journal">Read the field notes</Link></div>}
       <div className="life-grid">
         {(useMedia
           ? media
-              .filter((m) => String(m.mime).startsWith("image/"))
+              .filter((m) => /^(image|video)\//.test(String(m.mime)))
               .map((m) => ({
                 src: `/media/${m.id}`,
                 alt: String(m.alt || m.name),
                 url: String(m.social_url || ""),
+                video: String(m.mime).startsWith("video/"),
               }))
           : images.map((src) => ({
               src,
@@ -107,12 +109,13 @@ export function LifeSection({
                 ? "Creative sanctuary moodboard — stock placeholder"
                 : "Life at PARMA by Nibha",
               url: "",
+              video: false,
             }))
         )
           .slice(0, 6)
           .map((m, i) => (
             <figure key={`${m.src}-${i}`}>
-              {m.url ? (
+              {m.video ? <><video src={m.src} controls playsInline preload="metadata" aria-label={m.alt}/>{m.url && <a href={m.url} target="_blank" rel="noopener noreferrer">View the moment</a>}</> : m.url ? (
                 <a href={m.url} target="_blank" rel="noopener noreferrer">
                   <SiteImage src={m.src} alt={m.alt} loading="lazy" />
                   <ArrowUpRight size={17} />

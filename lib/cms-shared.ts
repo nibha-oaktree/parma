@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { photos, residences, pages } from "./content";
+import { creativeDefaults, creativeSections } from "./creative-content";
+import { residences, pages } from "./content";
 export const resources = [
   "homepage",
   "settings",
@@ -50,6 +51,8 @@ export const journalCategories = [
   "Community Stories",
   "Artist Features",
   "Nature Photography",
+  "Art & Creativity", "Architecture & Design", "Permaculture", "Conscious Living",
+  "Healing & Wellbeing", "Environmental Regeneration", "Independent Thinking", "Conversations",
 ];
 export type Field = {
   key: string;
@@ -74,6 +77,13 @@ export type Field = {
 export const fieldSets: Record<Resource, Field[]> = {
   homepage: [
     { key: "headline", label: "Main headline", type: "textarea" },
+    ...Object.keys(creativeDefaults).map((key): Field => ({
+      key,
+      label: ({philosophyTitle:"Philosophy heading",philosophyText:"Brand philosophy",earthCare:"Earth Care",peopleCare:"People Care",fairShare:"Fair Share",healingTitle:"Healing Earth heading",healingText:"Healing Earth future vision",healingPossibilities:"Future Healing Earth possibilities",conceptTitle:"Future concept heading",conceptText:"Greenhouse tea sanctuary concept",wellnessTitle:"Wellness heading",wellnessText:"Wellness philosophy & verified access information",wellnessFuture:"Future wellness possibilities",founderEnabled:"Show Founder's Note",founderTitle:"Founder's Note heading",founderText:"Founder's Note (optional)",invitationTitle:"Invitation heading",invitationText:"Contact & collaboration invitation"} as Record<string,string>)[key],
+      type: key === "founderEnabled" ? "checkbox" : "textarea",
+      hint: key === "founderText" ? "Write in your own voice. Leave blank to keep this section hidden." : key.startsWith("concept") || key.startsWith("healing") || key === "wellnessFuture" ? "Future vision only. Do not describe an unconfirmed experience as operational or bookable." : undefined,
+    })),
+
     { key: "subtitle", label: "Subtitle" },
     { key: "positioning", label: "Positioning" },
     { key: "heroImage", label: "Hero photograph", type: "media" },
@@ -262,6 +272,7 @@ const image = url;
 const common = { name: text.optional(), title: text.optional() };
 export const schemas: Record<Resource, z.ZodType<ContentData>> = {
   homepage: z.object({
+    ...Object.fromEntries(Object.entries(creativeDefaults).map(([key,value]) => [key, typeof value === "boolean" ? z.boolean().default(value) : text.default(value)])),
     headline: text.min(1),
     subtitle: text,
     positioning: text,
@@ -290,7 +301,7 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
       "Check each featured experience title and link.",
     ),
     featuredImages: z.array(image).max(30),
-    sections: z.array(z.string().max(40)).max(12),
+    sections: z.array(z.string().max(40)).max(20),
   }),
   settings: z.object({
     name: text.min(1),
@@ -377,43 +388,38 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
   }),
 };
 export const homepageDefault: ContentData = {
-  headline: "PARMA by Nibha",
-  subtitle: "Stay. Create. Gather. Transform.",
-  positioning: "A LIVING CREATIVE SANCTUARY",
-  heroImage: photos.lake,
+  ...creativeDefaults,
+  headline: "What if it could\nbe different?",
+  subtitle: "An evolving world of nature, art, ideas, and human connection.",
+  positioning: "A LIVING EXPERIMENT",
+  heroImage: "",
   heroVideo: "",
   introTitle:
-    "A little further from the everyday.\nA little closer to each other.",
+    "Some places are meant to be\ndiscovered, not defined.",
   introText:
-    "PARMA by Nibha is a living creative sanctuary: 25 acres for people, ideas, and meaningful connection. Gather your community, make something new, restore your rhythm, or stay a little longer in the Sierra Nevada foothills.",
-  primaryLabel: "Gather at PARMA by Nibha",
-  primaryUrl: "/gather",
-  secondaryLabel: "Find space to create",
-  secondaryUrl: "/create",
-  featuredExperiences: `Gather your people | Retreats, celebrations, and ideas worth coming together for. | /gather | ${photos.gathering}\nMake something meaningful | Woodworking, fabrication, cultivation, and creative residencies. | /create | ${photos.creative}\nFind your rhythm | Sauna, steam, cold plunge, and stillness in nature. | /restore | ${photos.water}`,
-  featuredImages: [photos.forest, photos.creative, photos.water],
-  sections: [
-    "introduction",
-    "experiences",
-    "lake",
-    "dual",
-    "gather",
-    "life",
-    "faq",
-    "contact",
-  ],
+    "Where wilderness meets imagination. Where old things find new purpose. Where conversations wander, ideas take shape, and the ordinary begins to feel unfamiliar.\n\nA place to question, create, restore, and belong.",
+  primaryLabel: "Enter the estate",
+  primaryUrl: "/estate",
+  secondaryLabel: "Our way of thinking",
+  secondaryUrl: "/philosophy",
+  featuredExperiences: `Stay | A home away from home, immersed in nature. | /stay |
+Create | A space for imagination, experimentation, and expression. | /create |
+Gather | Where different minds, ideas, and experiences meet. | /gather |
+Restore | An invitation to slow down, reconnect, and renew. | /restore | `,
+  featuredImages: [],
+  sections: creativeSections,
 };
 export const settingsDefault: ContentData = {
   name: "PARMA by Nibha",
-  tagline: "A LIVING CREATIVE SANCTUARY",
+  tagline: "A LIVING EXPERIMENT",
   email: "",
   phone: "",
   location: "Sierra Nevada foothills, near Nevada City, California",
   logo: "",
   favicon: "",
-  seoTitle: "PARMA by Nibha — A Living Creative Sanctuary",
+  seoTitle: "PARMA by Nibha — What if it could be different?",
   seoDescription:
-    "PARMA by Nibha is a 25-acre private creative sanctuary near Nevada City. Community, retreats, creative workshops, gatherings, wellness, and five private residences.",
+    "An evolving world of nature, art, ideas, and human connection. Explore 25 acres in the Sierra Nevada foothills at PARMA by Nibha.",
 };
 export function defaults(
   resource: Resource,

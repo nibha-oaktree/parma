@@ -25,3 +25,13 @@ assert.equal(inquirySchema.safeParse({...inquiry,website:'spam'}).success,false)
 assert.equal(inquirySchema.safeParse({...inquiry,arrival:'2026-10-25',departure:'2026-10-24'}).success,false);
 assert.ok(inquirySchema.safeParse(inquiry).success);
 console.log('PASS roles, publication rules, content validation, safe URLs, upload signatures, and inquiry validation');
+// Older saved homepages receive new editorial defaults without losing their copy.
+const legacyHome={...homepageDefault};
+for(const key of ['philosophyText','healingText','founderText','founderEnabled'])delete legacyHome[key];
+const evolved=schemas.homepage.parse({...legacyHome,headline:'An owner-created headline'});
+assert.equal(evolved.headline,'An owner-created headline');
+assert.equal(evolved.founderEnabled,false);
+assert.equal(evolved.founderText,'');
+assert.match(String(evolved.philosophyText),/permaculture/);
+assert.match(String(evolved.healingText),/future vision/);
+console.log('PASS editorial schema compatibility, owner copy preservation, and optional founder defaults');

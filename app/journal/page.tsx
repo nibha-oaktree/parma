@@ -6,7 +6,7 @@ import { published } from "@/lib/cms-server";
 import { photos } from "@/lib/content";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Journal — Community Stories",
+  title: "Journal — Field Notes",
   description:
     "Stories, creative projects, artist features, retreat announcements, and life at PARMA by Nibha.",
 };
@@ -18,8 +18,8 @@ export default async function Journal() {
     <>
       <PageHero
         eyebrow="JOURNAL"
-        title={"A place in progress.\nStories worth sharing."}
-        intro="Creative projects, community voices, and little glimpses of life in the foothills. The ongoing story of PARMA by Nibha."
+        title={"Thoughts from\nan unfinished place."}
+        intro="Art, architecture, permaculture, conscious living, wellbeing, and independent thought. Field notes from an evolving world."
         image={photos.forest}
       />
       <section className="section-pad">
@@ -28,8 +28,9 @@ export default async function Journal() {
             <span className="eyebrow">FROM THE SANCTUARY</span>
             <h2>Notes from PARMA by Nibha.</h2>
           </div>
-          <p>Stay curious. Stay connected.</p>
+          <p>Conversations worth continuing.</p>
         </div>
+        <div className="journal-topics" aria-label="Editorial themes">{["Art & creativity", "Architecture & design", "Permaculture", "Healing & wellbeing", "Environmental regeneration", "Independent thinking", "Conversations"].map(topic=><span key={topic}>{topic}</span>)}</div>
         {posts.length ? (
           <div className="journal-grid">
             {posts.map(({ id, data }) => (

@@ -1,7 +1,7 @@
 "use client";
 import { BrandMark } from "@/components/brand-mark";
 import Link from "@/components/site-link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import {
   ArrowUpRight,
   ArrowLeft,
@@ -685,6 +685,7 @@ function AdminField({
   pick: (index?: number) => void;
 }) {
   const ref = useRef<HTMLTextAreaElement>(null);
+  const hintId = useId();
   const text = String(value ?? "");
   const full = ["textarea", "richtext", "gallery", "sections"].includes(
     field.type || "",
@@ -990,7 +991,7 @@ function AdminField({
         </div>
       )}
       {field.type === "select" ? (
-        <select value={text} onChange={(e) => change(e.target.value)}>
+        <select aria-label={field.label} aria-describedby={field.hint ? hintId : undefined} value={text} onChange={(e) => change(e.target.value)}>
           {field.options?.map((x) => (
             <option key={x}>{x}</option>
           ))}
@@ -998,12 +999,16 @@ function AdminField({
       ) : ["textarea", "richtext"].includes(field.type || "") ? (
         <textarea
           ref={ref}
+          aria-label={field.label}
+          aria-describedby={field.hint ? hintId : undefined}
           rows={field.type === "richtext" ? 14 : 5}
           value={text}
           onChange={(e) => change(e.target.value)}
         />
       ) : (
         <input
+          aria-label={field.label}
+          aria-describedby={field.hint ? hintId : undefined}
           type={
             field.type === "number"
               ? "number"
@@ -1026,7 +1031,7 @@ function AdminField({
           }
         />
       )}{" "}
-      {field.hint && <small>{field.hint}</small>}
+      {field.hint && <small id={hintId}>{field.hint}</small>}
     </label>
   );
 }

@@ -152,8 +152,7 @@ export function InquiryForm({
       </div>
       {connected === false && (
         <div className="connection-notice" role="status">
-          Inquiry delivery is not yet connected. You can explore this form, but
-          submissions cannot be sent until email and database setup is complete.
+          Online inquiries are not available yet. This form cannot send or save your message. Please return once inquiries open.
         </div>
       )}
       <div className="form-grid">
@@ -266,7 +265,7 @@ export function InquiryForm({
       <button
         className="button submit-button"
         type="submit"
-        disabled={status === "loading"}
+        disabled={status === "loading" || connected === false}
       >
         {status === "loading" ? (
           <>
@@ -274,7 +273,7 @@ export function InquiryForm({
           </>
         ) : (
           <>
-            Send your inquiry <ArrowUpRight size={18} />
+            {connected === false ? "Inquiries not connected" : "Send your inquiry"}
           </>
         )}
       </button>

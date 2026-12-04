@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./creative.css";
 import { Navigation } from "@/components/estate-ui";
 import { PublicChrome } from "@/components/public-chrome";
 import { publishedOne } from "@/lib/cms-server";
@@ -7,7 +8,7 @@ import { settingsDefault } from "@/lib/cms-shared";
 import { Footer } from "@/components/site-sections";
 
 const baseMetadata: Metadata = {
-  metadataBase: new URL("https://parma-nature-estate.fondbee1024.chatgpt.site"),
+  metadataBase: new URL("https://parma-nature-estate.nibha-swarup11.chatgpt.site"),
   title: {
     default: "PARMA by Nibha — Private Nature Estate | Sierra Nevada Foothills",
     template: "%s | PARMA by Nibha",
@@ -91,7 +92,7 @@ export default async function RootLayout({
               name: String(settings.name),
               description:
                 "A 25-acre private creative sanctuary and retreat destination in the Sierra Nevada foothills near Nevada City, California.",
-              url: "https://parma-nature-estate.fondbee1024.chatgpt.site",
+              url: "https://parma-nature-estate.nibha-swarup11.chatgpt.site",
               address: {
                 "@type": "PostalAddress",
                 addressRegion: "CA",

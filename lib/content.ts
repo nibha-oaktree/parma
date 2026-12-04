@@ -1,18 +1,13 @@
 export const site = {
   name: "PARMA by Nibha",
-  origin: "https://parma-nature-estate.fondbee1024.chatgpt.site",
+  origin: "https://parma-nature-estate.nibha-swarup11.chatgpt.site",
   location: "Sierra Nevada foothills, California",
   email: "",
 };
 export const nav = [
-  ["Home", "/"],
-  ["The estate", "/estate"],
-  ["Gather", "/gather"],
-  ["Create", "/create"],
-  ["Restore", "/restore"],
-  ["Stay", "/stay"],
-  ["Journal", "/journal"],
-  ["Contact", "/contact"],
+  ["Home", "/"], ["The estate", "/estate"], ["Stay", "/stay"],
+  ["Create", "/create"], ["Gather", "/gather"], ["Restore", "/restore"],
+  ["Journal", "/journal"], ["Contact", "/contact"],
 ];
 export const photos = {
   lake: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=85",
@@ -182,7 +177,7 @@ export const pages: Record<
       ["Cold plunge", "Invigorating cold-water immersion."],
       [
         "Sweat lodges",
-        "Experiences are subject to appropriate facilitation, safety arrangements, permissions, and availability.",
+        "A possible future experience, subject to appropriate facilitation, safety arrangements, permissions, and availability. Not a current bookable program.",
       ],
       [
         "Meditation & reflection",
@@ -196,9 +191,9 @@ export const pages: Record<
   },
   gather: {
     eyebrow: "GATHER AT PARMA by Nibha",
-    title: "Some places are\nmade for gathering.",
+    title: "Different minds.\nCommon ground.",
     intro:
-      "An extraordinary setting for the people and moments that matter. Indoor and outdoor spaces for celebrations, retreats, and creative gatherings.",
+      "Where different minds, ideas, and experiences meet. Intimate gatherings, music, workshops, retreats, weddings, and celebrations — each beginning with a conversation.",
     image: photos.gathering,
     interest: "Private Event",
     cta: "Host your event at PARMA by Nibha",
@@ -217,7 +212,7 @@ export const pages: Record<
       ],
       [
         "Music & dance",
-        "Outdoor grounds with a potential dance floor area for approximately 500–1,000 people. This is a planning concept, not approved capacity. Capacity, use, permits, and safety arrangements must be verified.",
+        "Music, movement, and cultural exchange in a natural setting. Any gathering depends on verified capacity, appropriate permissions, sound arrangements, and safety planning.",
       ],
       [
         "Creative festivals",
@@ -231,9 +226,9 @@ export const pages: Record<
   },
   create: {
     eyebrow: "ARTISTS & MAKERS",
-    title: "Space to create.\nFreedom to explore.",
+    title: "Let imagination\nget its hands dirty.",
     intro:
-      "Let an idea take shape. PARMA by Nibha brings nature, private accommodation, and creative facilities together for artists, designers, makers, and craftspeople.",
+      "Wood, metal, thought, and possibility. A place for craftsmanship, artistic experimentation, and ideas that need room to take shape. Workshop access and creative stays are arranged individually.",
     image: photos.creative,
     interest: "Creative Workshop",
     cta: "Explore creative opportunities",

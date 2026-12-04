@@ -4,6 +4,7 @@ import { settingsDefault } from "@/lib/cms-shared";
 import { SocialLinks } from "@/components/public-cms";
 import type { Metadata } from "next";
 import { InquiryForm } from "@/components/inquiry-form";
+import { creativeDefaults } from "@/lib/creative-content";
 import { TreePine } from "lucide-react";
 export const metadata: Metadata = {
   title: "Contact & Inquire",
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export default async function Contact() {
   const settings = (await publishedOne("settings", "site")) || settingsDefault;
   const profiles = await published("social");
+  const narrative = { ...creativeDefaults, ...((await publishedOne("homepage", "home")) || {}) };
   return (
     <section className="section-pad contact-page">
       <div className="contact-page-top" />
@@ -21,16 +23,8 @@ export default async function Contact() {
           <span className="eyebrow">
             EVERY EXPERIENCE STARTS WITH A CONVERSATION
           </span>
-          <h1>
-            Let’s make
-            <br />
-            it <em>yours.</em>
-          </h1>
-          <p>
-            Whether you’re planning a quiet escape, an extended stay, a
-            celebration, or something entirely your own, we’d love to hear what
-            you have in mind.
-          </p>
+          <h1>{String(narrative.invitationTitle)}</h1>
+          <p>{String(narrative.invitationText)}</p>
           <div className="contact-context">
             <TreePine size={35} strokeWidth={1} />
             <span className="eyebrow" style={{ marginTop: 20 }}>

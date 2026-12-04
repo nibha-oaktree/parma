@@ -1,3 +1,6 @@
+import { publishedOne } from "@/lib/cms-server";
+import { creativeDefaults } from "@/lib/creative-content";
+import { PhilosophySection, HealingSection } from "@/components/creative-sections";
 import { FacilityCollection } from "@/components/public-cms";
 import type { Metadata } from "next";
 import { photos } from "@/lib/content";
@@ -8,7 +11,8 @@ export const metadata: Metadata = {
   description:
     "Explore 25 private acres near Nevada City: five residences, a five-acre lake, a koi pond, wellness facilities, and creative gathering spaces.",
 };
-export default function Estate() {
+export default async function Estate() {
+  const narrative = { ...creativeDefaults, ...((await publishedOne("homepage", "home")) || {}) };
   return (
     <>
       <PageHero
@@ -28,9 +32,9 @@ export default function Estate() {
             </h2>
           </div>
           <p>
-            Five private residences, a five-acre lake, immersive wellness
+            Five private residences, a five-acre lake, wellness
             experiences, creative workshops, camping, RV stays, and
-            extraordinary gathering spaces. Discover the many sides of PARMA by Nibha.
+            spaces to gather and create. Existing facilities, access, and any proposed experiences are confirmed individually.
           </p>
         </Reveal>
         <FacilityCollection />
@@ -48,6 +52,8 @@ export default function Estate() {
         </p>
         <Map />
       </section>
+      <PhilosophySection data={narrative} />
+      <HealingSection data={narrative} />
       <ContactSection />
     </>
   );

@@ -1,3 +1,6 @@
+import { publishedOne } from "@/lib/cms-server";
+import { creativeDefaults } from "@/lib/creative-content";
+import { ConceptSection, WellnessVision } from "@/components/creative-sections";
 import { publicResidences } from "@/lib/public-content";
 import { FacilityCollection, EventCalendar } from "@/components/public-cms";
 import { permanentRedirect } from "next/navigation";
@@ -34,6 +37,7 @@ export default async function Experience({
   if (section === "wellness") permanentRedirect("/restore");
   const p = pages[section];
   if (!p) notFound();
+  const narrative = { ...creativeDefaults, ...((await publishedOne("homepage", "home")) || {}) };
   return (
     <>
       <PageHero
@@ -116,6 +120,8 @@ export default async function Experience({
           property team.
         </p>
       </section>
+      {section === "restore" && <WellnessVision data={narrative} />}
+      {section === "create" && <ConceptSection data={narrative} />}
       {section === "gather" ? (
         <section className="section-pad event-form-section">
           <div>

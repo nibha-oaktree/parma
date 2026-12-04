@@ -5,7 +5,7 @@ import { SocialLinks } from "@/components/public-cms";
 import { SiteImage } from "@/components/site-image";
 import Link from "@/components/site-link";
 import { ArrowRight, ArrowUpRight, TreePine } from "lucide-react";
-import { nav, photos, inquiryHref } from "@/lib/content";
+import { nav, inquiryHref } from "@/lib/content";
 import { Reveal } from "./estate-ui";
 import { BrandMark } from "./brand-mark";
 import { InquiryForm } from "./inquiry-form";
@@ -21,7 +21,6 @@ export function Button({
   return (
     <Link className={`button ${light ? "button-light" : ""}`} href={href}>
       {children}
-      <ArrowUpRight size={17} />
     </Link>
   );
 }
@@ -64,7 +63,7 @@ export function PageHero({
 }) {
   return (
     <section className="page-hero">
-      <SiteImage
+      {!isStock(image) && image && <SiteImage
         className="hero-image"
         src={image}
         alt={
@@ -73,7 +72,7 @@ export function PageHero({
             : title.replaceAll("\n", " ")
         }
         fetchPriority="high"
-      />
+      />}
       <div className="hero-shade" />
       <div className="page-hero-content">
         <span className="eyebrow">PARMA by Nibha / {eyebrow}</span>
@@ -81,7 +80,7 @@ export function PageHero({
         <p>{intro}</p>
       </div>
       {isStock(image) && (
-        <span className="image-disclaimer">ILLUSTRATIVE STOCK PHOTOGRAPHY</span>
+        <span className="image-disclaimer">ESTATE PHOTOGRAPHY FORTHCOMING</span>
       )}
     </section>
   );
@@ -132,42 +131,32 @@ export async function ResidenceCards() {
     </div>
   );
 }
-export async function ContactSection({ form = false }: { form?: boolean }) {
+export async function ContactSection({ form = false, title, description }: { form?: boolean; title?: string; description?: string }) {
   const settings = (await publishedOne("settings", "site")) || settingsDefault;
   return (
     <section
       className={`contact-section ${form ? "with-form" : ""}`}
       id="inquire"
     >
-      <SiteImage
-        src={photos.forest}
-        alt="Forest atmosphere — illustrative stock placeholder"
-        loading="lazy"
-      />
+
       <div className="contact-shade" />
       <div className="contact-inner">
         <Reveal>
           <span className="eyebrow">THE BEGINNING OF SOMETHING DIFFERENT</span>
-          <h2>
-            Your experience
-            <br />
-            begins here.
-          </h2>
+          <h2>{title || "Bring your curiosity."}</h2>
           <p>
-            Whether you’re planning a quiet escape, an extended stay, a
-            celebration, or something entirely your own, we’d love to hear what
-            you have in mind.
+            {description || "A stay, an idea, a gathering, a collaboration. Tell us what you are imagining. We begin with a conversation."}
           </p>
           {!form && (
             <Button href="/contact" light>
-              Let’s make it yours
+              Begin a conversation
             </Button>
           )}
           <span className="contact-location">
             <TreePine size={15} />
             {String(settings.location)}
           </span>
-          <small>Background: illustrative stock placeholder</small>
+
         </Reveal>
         {form && (
           <InquiryForm
@@ -210,9 +199,9 @@ export async function Footer() {
         <div className="footer-end">
           <TreePine size={34} strokeWidth={1} />
           <p>
-            Stay. Create.
+            Question. Create.
             <br />
-            Gather. Transform.
+            Restore. Belong.
           </p>
         </div>
       </div>
@@ -234,7 +223,7 @@ export async function Footer() {
           <Link href="/terms">Terms & conditions</Link>
           <Link href="/accessibility">Accessibility</Link>
         </div>
-        <span>25 ACRES. ENDLESS POSSIBILITIES.</span>
+        <span>A PLACE IN PROGRESS.</span>
       </div>
     </footer>
   );

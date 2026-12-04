@@ -1,0 +1,9 @@
+import assert from 'node:assert/strict';
+import {applyCreativeUpgrade} from '../lib/creative-upgrade';
+const data={headline:'Owner headline',introText:'Owner introduction',heroImage:'/media/unchanged',sections:['!experiences','introduction','contact'],philosophyText:'Owner philosophy'};
+const home={draft:JSON.stringify(data),published:JSON.stringify({...data,introText:'Separate published introduction'}),version:7};
+const settings={draft:JSON.stringify({tagline:'Owner tagline',seoTitle:'Owner title',email:'owner@example.com'}),published:null,version:4};let marker=false;let updates=0;
+const db={prepare(sql:string){let args:unknown[]=[];const statement={bind(...a:unknown[]){args=a;return statement},async first(){if(sql.includes('content_revisions'))return marker?{id:args[0]}:null;return sql.includes('home_content')?home:settings},async run(){if(sql.startsWith('UPDATE home_content')){assert.equal(args[4],home.version);home.draft=String(args[0]);home.published=String(args[1]);home.version++;updates++}if(sql.includes('INTO content_revisions'))marker=true;return {meta:{changes:1}}}};return statement}} as unknown as D1Database;
+await applyCreativeUpgrade(db);const draft=JSON.parse(home.draft),published=JSON.parse(home.published);
+assert.equal(draft.headline,data.headline);assert.equal(draft.philosophyText,data.philosophyText);assert.equal(draft.heroImage,data.heroImage);assert.equal(published.introText,'Separate published introduction');assert.equal(draft.sections[0],'!experiences');assert(draft.sections.includes('healing'));assert.equal(draft.founderEnabled,false);assert.equal(draft.founderText,'');assert.equal(JSON.parse(settings.draft).tagline,'Owner tagline');assert.equal(settings.published,null);assert(marker);await applyCreativeUpgrade(db);assert.equal(updates,1);
+console.log('PASS one-time creative upgrade preserves owner copy, draft separation, media, hidden sections, settings, and future edits');

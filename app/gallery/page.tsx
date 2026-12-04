@@ -1,5 +1,4 @@
 import { ManagedGallery } from "@/components/public-cms";
-import { gallery as fallbackGallery } from "@/lib/content";
 import type { Metadata } from "next";
 import { Gallery } from "@/components/estate-ui";
 import { PageHero, ContactSection } from "@/components/site-sections";
@@ -19,12 +18,12 @@ export default async function GalleryPage() {
         intro={
           media.length
             ? "Photographs and films from life at PARMA by Nibha, selected by the estate team."
-            : "A glimpse of the atmosphere we’re creating. A visual moodboard while we prepare authentic photography of the estate."
+            : "Estate photography and films are forthcoming. This space will hold the real textures, people, and quiet moments of PARMA by Nibha."
         }
         image={photos.water}
       />
       <section className="section-pad">
-        <Gallery media={media.length ? media : fallbackGallery} />
+        <Gallery media={media} />
         <div className="video-placeholder">
           <span className="eyebrow">THE ESTATE IN MOTION</span>
           <p>
