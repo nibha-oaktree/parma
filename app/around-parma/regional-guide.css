@@ -180,3 +180,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.regional-activities-link {
+  display: inline-block;
+  margin: 0 0 32px;
+}

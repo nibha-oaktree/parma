@@ -1,4 +1,5 @@
 import { PageHero, ContactSection } from '@/components/site-sections';
+import Link from '@/components/site-link';
 import { publishedOne } from '@/lib/cms-server';
 import { nearbyDefaults } from '@/lib/nearby-content';
 import { guideChapters, guideSeasons } from '@/lib/regional-guide';
@@ -26,6 +27,7 @@ export default async function Around() {
         </nav>
         <div className="regional-wrap">
           <p className="regional-intro">Let PARMA be a place to return to after a day out. These destinations are independently run. Check current conditions, opening hours and reservations with each organizer.</p>
+          <Link className="underlined-link regional-activities-link" href="/activities">Explore the Sierra · Activities &amp; Experiences →</Link>
           {guideChapters.map(({ id, title, description, note, links }) => (
             <section className="regional-chapter" id={id} key={id} aria-labelledby={`${id}-title`}>
               <div>

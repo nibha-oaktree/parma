@@ -1,0 +1,209 @@
+.sierra-page .page-hero {
+  height: clamp(480px, 68svh, 720px);
+  min-height: 0;
+  padding: 0;
+}
+
+.sierra-page .page-hero-content {
+  position: absolute;
+  inset: auto 8% clamp(36px, 6vw, 75px);
+  z-index: 1;
+  padding: 0;
+}
+
+.sierra-page .page-hero-content h1 {
+  font-size: clamp(54px, 8vw, 112px);
+}
+
+.sierra-page .page-hero-content p {
+  font-size: clamp(15px, 1.45vw, 19px);
+  margin-bottom: 0;
+}
+
+.sierra-page .hero-shade {
+  background: linear-gradient(180deg, #14251d55 4%, #14251d20 35%, #14251de8 100%);
+}
+
+.sierra-wrap {
+  width: min(1160px, 87%);
+  margin-inline: auto;
+}
+
+.sierra-intro {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 24px;
+  align-items: start;
+  padding-block: clamp(26px, 5vw, 60px);
+}
+
+.sierra-intro p {
+  margin: 0;
+  max-width: 675px;
+  font-size: clamp(15px, 1.5vw, 18px);
+}
+
+.sierra-intro a,
+.sierra-links a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.sierra-nav {
+  border-block: 1px solid var(--line);
+}
+
+.sierra-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 26px;
+  margin: 0;
+  padding: 6px 0;
+  list-style: none;
+}
+
+.sierra-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+.sierra-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(25px, 4vw, 48px);
+  padding-block: clamp(32px, 5vw, 65px);
+}
+
+.sierra-card {
+  border: 1px solid #d1c9b8;
+  background: #eee9dd;
+}
+
+.sierra-card-image,
+.sierra-card-placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
+}
+
+.sierra-card-image {
+  object-fit: cover;
+}
+
+.sierra-card-placeholder {
+  display: grid;
+  place-content: center;
+  padding: 26px;
+  border-bottom: 1px solid #c7b79b;
+  background: #e4dac6;
+  text-align: center;
+}
+
+.sierra-card-placeholder span,
+.sierra-page .sierra-season {
+  color: #5c4b36;
+  font-size: 11px;
+  font-weight: 650;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+.sierra-card-placeholder p {
+  max-width: 290px;
+  margin: 6px auto 0;
+  color: #514836;
+  font: 23px/1.14 var(--serif);
+}
+
+.sierra-card-content {
+  padding: clamp(20px, 3.1vw, 36px);
+}
+
+.sierra-page .sierra-season {
+  margin-bottom: 8px;
+}
+
+.sierra-card h2 {
+  margin-bottom: 13px;
+  font-size: clamp(33px, 4.2vw, 58px);
+}
+
+.sierra-card details {
+  border-top: 1px solid #c8bead;
+}
+
+.sierra-card summary {
+  min-height: 44px;
+  padding-block: 9px;
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 650;
+}
+
+.sierra-page a:focus-visible,
+.sierra-card summary:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.sierra-copy {
+  padding-left: 21px;
+  margin-block: 6px 17px;
+}
+
+.sierra-copy li + li {
+  margin-top: 9px;
+}
+
+.sierra-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sierra-links a {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+  min-height: 44px;
+  border-top: 1px solid #c8bead;
+  font-size: 14px;
+}
+
+.sierra-video-note {
+  padding-bottom: 40px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.sierra-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .sierra-grid,
+  .sierra-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sierra-intro {
+    gap: 10px;
+  }
+
+  .sierra-nav ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 12px;
+  }
+}

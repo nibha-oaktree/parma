@@ -15,6 +15,7 @@ export type CmsEnv = {
   INQUIRY_TO_EMAIL?: string;
   RATE_LIMIT_SALT?: string;
   GOLD_COUNTRY_PREVIEW?: string;
+  ACTIVITIES_PREVIEW?: string;
 };
 export const runtime = () => env as unknown as CmsEnv;
 export const tables: Record<Resource, string> = {
@@ -92,13 +93,13 @@ export async function mediaReferences(id: string) {
   }
   return references;
 }
-export const publicMedia = cache(async (category?: string) => {
+export const publicMedia = cache(async (category?: string, album?: string, kind?: "image") => {
   try {
     const r = await database()
       .prepare(
-        `SELECT id,name,description,alt,category,album,mime,variants,featured,social_url,sort_order FROM media_assets WHERE is_public=1 ${category ? "AND category=?" : ""} ORDER BY featured DESC,sort_order ASC,created_at DESC LIMIT 60`,
+        `SELECT id,name,description,alt,category,album,mime,variants,featured,social_url,sort_order FROM media_assets WHERE is_public=1 ${category ? "AND category=?" : ""} ${album ? "AND album=?" : ""} ${kind === "image" ? "AND mime LIKE 'image/%'" : ""} ORDER BY featured DESC,sort_order ASC,created_at DESC LIMIT 60`,
       )
-      .bind(...(category ? [category] : []))
+      .bind(...[category, album].filter(Boolean))
       .all();
     return r.results;
   } catch {
