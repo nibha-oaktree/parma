@@ -1,11 +1,13 @@
 import type { MetadataRoute } from "next";
 import { site, nav } from "@/lib/content";
-import { published } from "@/lib/cms-server";
+import { published, publishedOne, runtime } from "@/lib/cms-server";
+import { hasFounderStory } from "@/lib/founder-story";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [houses, events, posts] = await Promise.all([
+  const [houses, events, posts, home] = await Promise.all([
     published("residences"),
     published("events"),
     published("journal"),
+    publishedOne("homepage", "home"),
   ]);
   const paths = new Set([
     "/", "/philosophy", "/healing-earth", "/around-parma", "/activities",
@@ -16,6 +18,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/privacy",
     "/terms",
     "/accessibility",
+    ...(runtime().FOUNDER_PREVIEW !== "1" && hasFounderStory(home) ? ["/meet-the-founder"] : []),
     ...houses.map((x) => `/stay/${x.id}`),
     ...events.map((x) => `/events/${x.data.slug}`),
     ...posts

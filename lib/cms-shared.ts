@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { creativeDefaults, creativeSections } from "./creative-content";
 import { residences, pages } from "./content";
+import { founderChapters } from "./founder-story";
 export const resources = [
   "homepage",
   "settings",
@@ -81,9 +82,9 @@ export const fieldSets: Record<Resource, Field[]> = {
     { key: "headline", label: "Main headline", type: "textarea" },
     ...Object.keys(creativeDefaults).map((key): Field => ({
       key,
-      label: ({aroundTitle:"Beyond PARMA heading",aroundText:"Beyond PARMA introduction",philosophyTitle:"Philosophy heading",philosophyText:"Brand philosophy",earthCare:"Earth Care",peopleCare:"People Care",fairShare:"Fair Share",healingTitle:"Healing Earth heading",healingText:"Healing Earth future vision",healingPossibilities:"Future Healing Earth possibilities",conceptTitle:"Future concept heading",conceptText:"Greenhouse tea sanctuary concept",wellnessTitle:"Wellness heading",wellnessText:"Wellness philosophy & verified access information",wellnessFuture:"Future wellness possibilities",founderEnabled:"Show Founder's Note",founderTitle:"Founder's Note heading",founderText:"Founder's Note (optional)",invitationTitle:"Invitation heading",invitationText:"Contact & collaboration invitation"} as Record<string,string>)[key],
-      type: key === "founderEnabled" ? "checkbox" : "textarea",
-      hint: key === "founderText" ? "Write in your own voice. Leave blank to keep this section hidden." : key.startsWith("concept") || key.startsWith("healing") || key === "wellnessFuture" ? "Future vision only. Do not describe an unconfirmed experience as operational or bookable." : undefined,
+      label: founderChapters.find(chapter => chapter.key === key)?.title ?? ({aroundTitle:"Beyond PARMA heading",aroundText:"Beyond PARMA introduction",philosophyTitle:"Philosophy heading",philosophyText:"Brand philosophy",earthCare:"Earth Care",peopleCare:"People Care",fairShare:"Fair Share",healingTitle:"Healing Earth heading",healingText:"Healing Earth future vision",healingPossibilities:"Future Healing Earth possibilities",conceptTitle:"Future concept heading",conceptText:"Greenhouse tea sanctuary concept",wellnessTitle:"Wellness heading",wellnessText:"Wellness philosophy & verified access information",wellnessFuture:"Future wellness possibilities",founderEnabled:"Show Founder's Note",founderTitle:"Founder's Note heading",founderText:"Founder's Note (optional)",founderStoryEnabled:"Show the full Founder page",invitationTitle:"Invitation heading",invitationText:"Contact & collaboration invitation"} as Record<string,string>)[key],
+      type: key === "founderEnabled" || key === "founderStoryEnabled" ? "checkbox" : "textarea",
+      hint: key === "founderText" ? "Write in your own voice. Leave blank to keep this section hidden." : key === "founderStoryEnabled" ? "Enable after approving all five chapters, then publish the homepage record." : key.startsWith("concept") || key.startsWith("healing") || key === "wellnessFuture" ? "Future vision only. Do not describe an unconfirmed experience as operational or bookable." : undefined,
     })),
 
     { key: "subtitle", label: "Subtitle" },

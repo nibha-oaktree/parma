@@ -2821,3 +2821,7 @@ footer {
 }
 .admin-gate-brand { font-size: 44px; margin-bottom: 28px; }
 .editable-headline .brand-lockup { margin-bottom: 0.12em; }
+
+.home-founder-link {
+  margin: 16px 0 0;
+}

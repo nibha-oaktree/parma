@@ -18,6 +18,12 @@ export const creativeDefaults = {
   founderEnabled: false,
   founderTitle: 'A note from Nibha.',
   founderText: '',
+  founderStoryEnabled: false,
+  founderLake: '',
+  founderHearts: '',
+  founderGathering: '',
+  founderSanctuary: '',
+  founderInvitation: '',
   invitationTitle: 'Bring your curiosity.',
   invitationText: 'A stay, an idea, a gathering, a collaboration. Tell us what you are imagining. Guests, artists, makers, practitioners, facilitators, and thoughtful proposals are welcome.',
 };
