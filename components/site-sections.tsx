@@ -55,11 +55,13 @@ export function PageHero({
   title,
   intro,
   image,
+  imageAlt,
 }: {
   eyebrow: string;
   title: string;
   intro: string;
   image: string;
+  imageAlt?: string;
 }) {
   return (
     <section className="page-hero">
@@ -69,7 +71,7 @@ export function PageHero({
         alt={
           isStock(image)
             ? "Illustrative landscape — temporary stock placeholder"
-            : title.replaceAll("\n", " ")
+            : imageAlt ?? title.replaceAll("\n", " ")
         }
         fetchPriority="high"
       />}
