@@ -16,6 +16,7 @@ export type CmsEnv = {
   RATE_LIMIT_SALT?: string;
   GOLD_COUNTRY_PREVIEW?: string;
   ACTIVITIES_PREVIEW?: string;
+  ESTATE_MAP_PREVIEW?: string;
 };
 export const runtime = () => env as unknown as CmsEnv;
 export const tables: Record<Resource, string> = {

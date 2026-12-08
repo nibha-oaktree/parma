@@ -1,0 +1,125 @@
+.estate-field-guide {
+  background: #f3ecdc;
+  color: #27392c;
+  padding-block: clamp(36px, 4.5vw, 64px);
+}
+
+.estate-field-wrap {
+  width: min(1160px, 88%);
+  margin-inline: auto;
+}
+
+.estate-field-heading {
+  margin-bottom: clamp(24px, 4vw, 42px);
+}
+
+.estate-field-guide .estate-field-kicker {
+  margin: 0 0 10px;
+  color: #624a2c;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.estate-field-heading h2 {
+  margin: 0 0 12px;
+  font-size: clamp(46px, 6.5vw, 88px);
+}
+
+.estate-field-guide p {
+  color: #394a3f;
+}
+
+.estate-field-heading > p:last-child {
+  max-width: 660px;
+  margin: 0;
+  font-size: clamp(15px, 1.3vw, 18px);
+}
+
+.estate-field-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(25px, 5vw, 62px);
+}
+
+.estate-field-plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #c9b695;
+}
+
+.estate-field-plate figcaption {
+  margin-top: 13px;
+  color: #394a3f;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.estate-field-index h3 {
+  margin: 0 0 12px;
+  font-size: clamp(33px, 3vw, 44px);
+}
+
+.estate-field-index p {
+  margin-bottom: 14px;
+  font-size: 14px;
+}
+
+.estate-field-index ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.estate-field-index li {
+  border-top: 1px solid #cbbda4;
+}
+
+.estate-field-index a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.estate-field-index a strong,
+.estate-field-index a > span > span {
+  display: block;
+}
+
+.estate-field-index a > span > span {
+  font-size: 13px;
+  color: #394a3f;
+}
+
+.estate-field-guide a:focus-visible {
+  outline: 2px solid #27392c;
+  outline-offset: 3px;
+}
+
+.estate-field-guide a:hover strong,
+.estate-field-future a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.estate-field-future {
+  margin-top: clamp(26px, 5vw, 50px);
+  padding: 20px 0 0;
+  border-top: 1px solid #cbbda4;
+}
+
+.estate-field-future p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 740px) {
+  .estate-field-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,4 +1,4 @@
-import { publishedOne } from "@/lib/cms-server";
+import { publishedOne, runtime } from "@/lib/cms-server";
 import { creativeDefaults } from "@/lib/creative-content";
 import { PhilosophySection, HealingSection } from "@/components/creative-sections";
 import { FacilityCollection } from "@/components/public-cms";
@@ -6,6 +6,7 @@ import type { Metadata } from "next";
 import { photos } from "@/lib/content";
 import { PageHero, ContactSection } from "@/components/site-sections";
 import { Map, Reveal } from "@/components/estate-ui";
+import { EstateFieldGuide } from "./estate-field-guide";
 export const metadata: Metadata = {
   title: "The Estate",
   description:
@@ -43,15 +44,19 @@ export default async function Estate() {
           property, and 24-hour backup generator capability during outages.
         </p>
       </section>
-      <section className="section-pad dark-section">
-        <span className="eyebrow">GET A FEEL FOR THE POSSIBILITIES</span>
-        <h2>A place to explore.</h2>
-        <p>
-          Select a point to discover the estate. This conceptual illustration
-          does not represent the actual property layout.
-        </p>
-        <Map />
-      </section>
+      {runtime().ESTATE_MAP_PREVIEW === "1" ? (
+        <EstateFieldGuide imageSrc="/_review/estate-field-journal.jpg" />
+      ) : (
+        <section className="section-pad dark-section">
+          <span className="eyebrow">GET A FEEL FOR THE POSSIBILITIES</span>
+          <h2>A place to explore.</h2>
+          <p>
+            Select a point to discover the estate. This conceptual illustration
+            does not represent the actual property layout.
+          </p>
+          <Map />
+        </section>
+      )}
       <PhilosophySection data={narrative} />
       <HealingSection data={narrative} />
       <ContactSection />
