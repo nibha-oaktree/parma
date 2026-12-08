@@ -127,7 +127,7 @@ export async function POST(request: Request) {
     };
     reference = id;
     saveAttempted = true;
-    const insertion = await e
+    await e
       .DB!.prepare(
         "INSERT INTO inquiries (id,created_at,name,email,interest,details,status,consent_at,privacy_version) VALUES (?,?,?,?,?,?,?,?,?)",
       )
@@ -143,7 +143,6 @@ export async function POST(request: Request) {
         "2026-10-23",
       )
       .run();
-    if (insertion.success === false) throw new Error("Inquiry save was not confirmed.");
     saved = true;
     const text = Object.entries(details)
       .filter(([k]) => k !== "consent")
@@ -178,11 +177,10 @@ export async function POST(request: Request) {
     } catch {
       emailAccepted = false;
     }
-    const statusUpdate = await e
+    await e
       .DB!.prepare("UPDATE inquiries SET status = ? WHERE id = ?")
       .bind(emailAccepted ? "email_accepted" : "email_failed", id)
       .run();
-    if (statusUpdate.success === false) throw new Error("Inquiry status update was not confirmed.");
     if (!emailAccepted)
       return reply(
         {
