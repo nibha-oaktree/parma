@@ -2,11 +2,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from '@/components/site-link';
 import { SiteImage } from '@/components/site-image';
-import { isStock, type ContentData } from '@/lib/cms-shared';
+import { homepageDefault, isStock, type ContentData } from '@/lib/cms-shared';
 /** Silent ambient film with an accessible stop control and a no-media fallback. */
 export function CinematicHero({data:d}:{data:ContentData}){
  const video=useRef<HTMLVideoElement>(null);const [playing,setPlaying]=useState(false),[failed,setFailed]=useState(false);
- const source=String(d.heroVideo||''),image=String(d.heroImage||'');const poster=image&&!isStock(image)?image:'';
+ const source=String(d.heroVideo||''),selectedImage=String(d.heroImage||'');
+ // Older saved CMS records can predate the approved homepage photograph.
+ const image=selectedImage.trim()?selectedImage:String(homepageDefault.heroImage||'');const poster=image&&!isStock(image)?image:'';
  useEffect(()=>{const player=video.current;if(!source||!player)return;const query=window.matchMedia('(prefers-reduced-motion: reduce)');const connection=(navigator as Navigator & {connection?:{saveData?:boolean}}).connection;
  const sync=()=>{if(query.matches||connection?.saveData){player.pause();return}player.play().catch(()=>setPlaying(false))};sync();query.addEventListener('change',sync);return()=>{query.removeEventListener('change',sync);player.pause()}},[source]);
  async function toggle(){const player=video.current;if(!player)return;if(player.paused){try{await player.play()}catch{setFailed(true)}}else player.pause()}
