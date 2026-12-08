@@ -3,7 +3,7 @@
 Updated: 8 December 2026
 
 ## Current state
-Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Sprint 005 reproduced the inquiry flow on isolated Workers/D1 and verified inbox access. Issue #1 remains open for owner review and live delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Nibha accepted Sprints 004 and 005 for their verified local scope only on 8 December 2026. Sprint 006 has a private gallery preview ready for review. Sprint 007 verified the gallery preparation locally. The final photo edit awaits owner selection and rights confirmation.
+Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Sprint 005 reproduced the inquiry flow on isolated Workers/D1 and verified inbox access. Issue #1 remains open for owner review and live delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Sprint 008 Contact improvements passed local verification and are ready for owner review in draft PR #11. Nibha accepted Sprints 004 and 005 for their verified local scope only on 8 December 2026. Sprint 006 has a private gallery preview ready for review. Sprint 007 verified the gallery preparation locally. The final photo edit awaits owner selection and rights confirmation.
 
 ## Existing features
 - PARMA by Nibha branding and editorial, responsive layouts.
@@ -51,7 +51,7 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 | Order | Priority | Work item | Board status | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Sprint 004 repair and Sprint 005 verification accepted for verified local scope | Separately authorized live delivery verification |
+| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Sprint 008 Contact branch ready for review | Approved public fallback and separately authorized live email setup and verification |
 | 2 | P1 | [Reproducible build and critical route regression](https://github.com/nibha-oaktree/parma/issues/2) | Backlog | Approved verification sprint |
 | 3 | P1 | [Property facts, offerings and policy copy](https://github.com/nibha-oaktree/parma/issues/3) | Awaiting owner input | Confirmed public facts and policy decisions |
 | 4 | P1 | [CMS access, drafts and persistence](https://github.com/nibha-oaktree/parma/issues/4) | Backlog | Other CMS workflow and permissions checks remain |
@@ -148,6 +148,20 @@ TypeScript, lint for the two touched files, the local production build and Git w
 
 The 8–12 photograph edit remains incomplete. Nibha needs to identify the approved shortlist files, confirm their website usage rights and provide or identify the missing chapter coverage. Use the exact private shortlist from Sprint 006. Application code and photos were not added to GitHub. Version 6 and draft PR #11 were outside this local work.
 
+## Sprint 008 — Make PARMA Contactable (8 December 2026)
+
+**Ready for owner review.** Updated existing [draft PR #11](https://github.com/nibha-oaktree/parma/pull/11). Review branch: `codex/sprint-004-inquiry-reliability`. Exact application commit: `801a774079066fd0585140806d99a04bd001c50e`. Merged current GitHub main `0c6faa57141f46b56aad57802f49c38fc8749649` into that feature branch without replacing the accepted Sprint 004 and 005 work. The PR remains draft and unmerged.
+
+- Contact keeps the existing PARMA introduction. Mobile reading order now puts the inquiry panel immediately after it, ahead of the practical details. The page explains that sending an inquiry does not reserve a stay or event. The existing navigation leads to Contact and topic and accommodation links retain their selections.
+- When availability is unknown or the form is unavailable, Contact shows an honest status instead of collecting guest details. Public email and phone links are read only from published Site settings and shown once when valid. The published settings currently contain neither. The page shows a clear unavailable state without inventing a channel. The published fallback can be populated once Nibha identifies an approved business contact.
+- Kept PR #11’s duplicate-submit guard, saved reference, safe retry, and saved-but-email-unconfirmed confirmation. The inquiry handler is byte-identical to the accepted PR revision. The cinematic hero, homepage source, and unfinished local gallery work were preserved.
+
+**Verified locally.** TypeScript, targeted ESLint, Git whitespace and the production build passed. All existing route smoke checks and all nine isolated Worker/D1 and inbox checks passed. Actual local browser checks at 1440 × 1000 and 390 × 844 confirmed the Contact layout without horizontal overflow, disconnected and failed availability states, valid synthetic mail/phone links rendered once, topic and accommodation preselection, required-field validation focus, retry after a confirmed unsaved response, saved-reference confirmation and the mobile saved-but-email-unconfirmed outcome. Desktop/mobile screenshots, a connected-form screenshot and a simulated confirmation screenshot are retained in the local sprint folder. The localhost preview uses disposable D1 and intercepted mock email.
+
+**Real email remains disconnected.** Production Sites metadata shows that `RESEND_API_KEY`, `INQUIRY_FROM_EMAIL` and `INQUIRY_TO_EMAIL` are absent. `RATE_LIMIT_SALT` is present, and production has the D1 `DB` binding and inquiry tables. Supply a sending key as a server secret, an approved sender on a domain verified in Resend, and an approved monitored management inbox via the server environment. The owner guide on the review branch records those exact requirements. No secret values or contact addresses were inspected or written to GitHub. No production configuration, hosting, DNS, deployment or real email action occurred. Version 6 remains live.
+
+**Recommended Sprint 009 — Verify a controlled production inquiry.** Up to 15 active minutes, GPT-6.2 High, medium complexity, under [#1](https://github.com/nibha-oaktree/parma/issues/1) and PR #11. Once Nibha approves the release, production settings, and a single controlled live inquiry, use the approved sender and inbox configuration and review the contact fallback if supplied. Deliver a sanitized receipt record. Acceptance requires the same inquiry reference in D1 and the guest acknowledgment, confirmed receipt in both the guest and management inboxes, and a working fallback if Nibha supplies one. Obtain separate owner approval before any production action. Sprint 009 has not started.
+
 ## Outstanding tasks
 1. Review the private shortlist and identify the approved photographs and their website usage rights. This is the remaining dependency for the Sprint 007 gallery edit.
 2. Draft PR #11 remains unmerged. Its release and any live delivery test require separate owner authorization.
@@ -199,6 +213,7 @@ No website design or functionality changes were made during synchronization or S
 Sprint 002 verification: current main was c00301787161ad720f54585ee268519b1cbe3207 before this documentation update. GitHub CLI confirmed zero repository webhooks, zero Actions workflows and zero deployments before the write. Only PROJECT-STATUS.md is changed by this sprint's commit; ten planning issues were created. No build, runtime CMS change, inquiry submission, dependency change, secret upload or deployment was performed. Earlier verification results above remain historical; they were not rerun in this planning sprint.
 
 Public-content review for Sprint 002: issues and the status update contain only public project scope, repository paths, priorities and verification criteria. No credentials, private guest records, raw media or confidential runtime values were added. This records the historical Sprint 002 stopping point; current Sprint 003 findings are above.
+
 
 
 
