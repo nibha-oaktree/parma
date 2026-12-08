@@ -3,7 +3,7 @@
 Updated: 8 December 2026
 
 ## Current state
-Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 investigation is ready for owner review; issue #1 remains open for repairs and real delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected; Sprint 004 remains unauthorized.
+Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Issue #1 remains open for owner review and delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Sprint 004 is ready for owner review.
 
 ## Existing features
 - PARMA by Nibha branding and editorial, responsive layouts.
@@ -51,7 +51,7 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 | Order | Priority | Work item | Board status | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Sprint 003 findings ready for owner review | Secure runtime configuration and explicit approval for a controlled live test |
+| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Sprint 004 repair ready for owner review | Isolated Workers/D1 and inbox validation, followed by separately authorized live delivery verification |
 | 2 | P1 | [Reproducible build and critical route regression](https://github.com/nibha-oaktree/parma/issues/2) | Backlog | Approved verification sprint |
 | 3 | P1 | [Property facts, offerings and policy copy](https://github.com/nibha-oaktree/parma/issues/3) | Awaiting owner input | Confirmed public facts and policy decisions |
 | 4 | P1 | [CMS access, drafts and persistence](https://github.com/nibha-oaktree/parma/issues/4) | Backlog | Isolated test environment/accounts |
@@ -64,7 +64,7 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 Existing gallery, events, Beyond PARMA and Healing Earth routes are implemented baselines; these issues request review, curation or bounded future scope, not replacement systems. Existing brand/creative direction and media inventory are prior-direction inputs, not newly completed Sprint 002 deliverables.
 
-Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No execution is currently in progress; Sprint 003 findings await owner review.
+Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No execution is currently in progress. Sprint 004 awaits owner review.
 
 ## Sprint 003 — From Curiosity to Reservation (8 December 2026)
 Status: Ready for owner review. Authorized 15-minute investigation only; no implementation fixes or new sprint started. Development role performed isolated checks; Program Manager reviewed the harness, reran all 13 checks and independently reproduced the post-save failure. Reviewed main: 8a181c8b9665f9b9bfcbcb807c3c2b95a4bcedb7. Relevant local source files matched GitHub blob hashes.
@@ -98,12 +98,26 @@ Actual Workers/D1 persistence, production admin authorization/UI, production ser
 ### Owner decisions
 Confirm inquiry recipient and operational owner; approve public fallback email/phone and any response-time wording (none assumed); confirm current versus future offerings, permitted inquiry categories and booking-confirmation process; approve a bounded repair sprint. Secure configuration and one controlled live delivery test require separate explicit authorization.
 
-### Follow-up proposal — Sprint 004, not authorized
+### Sprint 003 handoff — Sprint 004 proposal at the time
 15 active minutes; issue #1; GPT-6.2, High reasoning where available; medium complexity. Scope: fix post-save recovery/no-resubmit behavior and display the saved reference using the existing handler/form. Deliverables: focused source change, isolated regression evidence and reviewable mocked preview. Acceptance: a failure after persistence always gives an honest saved reference, does not encourage retry, and cannot accidentally resend from the same form; ordinary success/disconnected/502 behavior and existing brand/CMS remain intact. No real email, configuration changes or deployment. Nibha approval required before starting. Calendar-date and broader UX changes remain separately scoped follow-ups.
 
 
+## Sprint 004 — Make Every Inquiry Count (8 December 2026)
+
+**Ready for owner review.** The two-file repair is in [draft PR #11](https://github.com/nibha-oaktree/parma/pull/11), final review commit `fd1cede796b2c3d3ea2a55ba360c762a8c26e164`. The live site is Version 6.
+
+- A confirmed save always returns its inquiry reference, including when the final status update fails. Guests see whether an inquiry was saved, whether email could be confirmed, and guidance against resubmitting. Provider acceptance does not establish inbox delivery.
+- The form blocks a second submit while the first is in flight, moves keyboard focus to the result, and closes after a saved or uncertain result. It keeps guest entries and allows retry when the handler confirms that no save occurred.
+- Ten isolated handler checks passed using migration SQL on disposable SQLite and a mocked provider. They covered connected/disconnected availability, validation, success, provider rejection and network failure, final status write failure, failure before save, lost save acknowledgment, rate limiting, and persisted rows after database reopen.
+- The Program Manager exercised seven scenarios with the actual React form in an isolated local preview. Two rapid submit events produced one request. Saved and uncertain outcomes showed accurate guidance and removed the form. The confirmed unsaved error retained entries and allowed a successful retry. The disconnected form stayed disabled.
+- TypeScript, lint for both changed files, CMS checks, local production build, route smoke checks and the approved cinematic homepage image hash passed. The browser preview used simulated responses. No live email was sent and no production deployment or configuration change was performed.
+
+**Open in issue #1.** Actual Workers/D1 and authenticated inbox behavior remain unverified for this change. Live inquiry delivery remains disconnected at the last production verification. The availability indicator still checks configuration presence, and the earlier preview mismatch is unresolved. Same-form duplicate protection applies while that form remains open in the page. A reload or another tab starts a separate submission. Calendar-date validation remains a separate defect.
+
+**Proposed Sprint 005, awaiting Nibha’s approval.** Verify one synthetic inquiry in an isolated Workers/D1 environment and its existing admin inbox under [#1](https://github.com/nibha-oaktree/parma/issues/1) and [#4](https://github.com/nibha-oaktree/parma/issues/4). Allow up to 15 active minutes with GPT-6.2 and Medium reasoning, medium complexity. Scope is isolated verification with mocked email. Deliver a short evidence record. Acceptance requires the guest reference to match the D1 row and the authorized admin inbox entry, a saved failure to retain that reference, and the inbox to deny signed-out access. List any fixture or environment blockers. Live delivery and publication require separate authorization.
+
 ## Outstanding tasks
-1. Owner review of Sprint 003 findings and approval decision on proposed Sprint 004.
+1. Owner review of Sprint 004 draft PR and decision on the proposed Sprint 005.
 2. Confirm public facts, operational ownership and fallback contact as needed; keep credentials and guest records out of public GitHub.
 3. Complete separately approved inquiry/CMS readiness work. The homepage publication below is authorized and complete; live email tests, payments, domain changes and further deployments still require separate approval.
 
@@ -152,4 +166,5 @@ No website design or functionality changes were made during synchronization or S
 Sprint 002 verification: current main was c00301787161ad720f54585ee268519b1cbe3207 before this documentation update. GitHub CLI confirmed zero repository webhooks, zero Actions workflows and zero deployments before the write. Only PROJECT-STATUS.md is changed by this sprint's commit; ten planning issues were created. No build, runtime CMS change, inquiry submission, dependency change, secret upload or deployment was performed. Earlier verification results above remain historical; they were not rerun in this planning sprint.
 
 Public-content review for Sprint 002: issues and the status update contain only public project scope, repository paths, priorities and verification criteria. No credentials, private guest records, raw media or confidential runtime values were added. This records the historical Sprint 002 stopping point; current Sprint 003 findings are above.
+
 
