@@ -49,5 +49,12 @@ Credential-pattern and private-key scans covered candidate source files and all 
 
 ## GitHub connection
 Remote: https://github.com/nibha-oaktree/parma.git
-Branch: main
-Local source and status are committed. Push is blocked: no HTTPS GitHub credential is available, the SSH agent has no identities, and no trusted GitHub SSH host key is configured. No remote branch or GitHub commit URL has been created. Authenticate Git on this computer, then push main to origin. Do not place credentials in repository files or chat.
+Branch: main (tracking origin/main).
+Reviewed website commit: 0b30781af6c0e66097c321ff14e3e197aa7681b1.
+Synchronization: reviewed source commit successfully pushed using HTTPS as nibha-oaktree on 8 December 2026. Authentication blocker resolved. This follow-up updates project status only.
+
+Before push, checks found no repository webhooks, Actions workflows, GitHub Pages site, deployment history, or active local push hook. GitHub Actions is enabled but no workflow is present in the pushed source. No configured deployment trigger was found; no hosting or production deployment command was run.
+
+Public-file safeguards reconfirmed: 306 reachable historical blobs scanned with no credential-pattern/private-key findings; environment example values are blank; local environment files, databases, generated outputs and private runtime state remain ignored. This is a scoped review, not a guarantee against every possible secret format.
+
+No website design or functionality changes were made during synchronization. Sprint 002 remains unstarted. Stop for owner review.
