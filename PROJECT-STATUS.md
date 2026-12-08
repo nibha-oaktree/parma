@@ -3,7 +3,7 @@
 Updated: 8 December 2026
 
 ## Current state
-Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 has not started. Website code and functionality are preserved. Live deployment remains unauthorized.
+Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 investigation is ready for owner review; issue #1 remains open for repairs and real delivery verification. Website code and functionality are preserved. Live deployment remains unauthorized.
 
 ## Existing features
 - PARMA by Nibha branding and editorial, responsive layouts.
@@ -51,7 +51,7 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 | Order | Priority | Work item | Board status | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Proposed Sprint 003; awaiting approval | Secure runtime configuration and explicit approval for a controlled live test |
+| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Sprint 003 findings ready for owner review | Secure runtime configuration and explicit approval for a controlled live test |
 | 2 | P1 | [Reproducible build and critical route regression](https://github.com/nibha-oaktree/parma/issues/2) | Backlog | Approved verification sprint |
 | 3 | P1 | [Property facts, offerings and policy copy](https://github.com/nibha-oaktree/parma/issues/3) | Awaiting owner input | Confirmed public facts and policy decisions |
 | 4 | P1 | [CMS access, drafts and persistence](https://github.com/nibha-oaktree/parma/issues/4) | Backlog | Isolated test environment/accounts |
@@ -64,15 +64,48 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 Existing gallery, events, Beyond PARMA and Healing Earth routes are implemented baselines; these issues request review, curation or bounded future scope, not replacement systems. Existing brand/creative direction and media inventory are prior-direction inputs, not newly completed Sprint 002 deliverables.
 
-Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No work is currently in progress.
+Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No execution is currently in progress; Sprint 003 findings await owner review.
 
-## Next proposed sprint — not authorized
-Sprint 003: investigate inquiry availability and verification readiness (#1), targeting 15 minutes of active work. Start with local inspection, mocked/disconnected behavior and sanitized findings. Request specific owner authorization and controlled mailbox/runtime configuration before sending any real inquiry. Report a concrete result or blocker; do not deploy or begin other backlog items. Await owner approval before starting.
+## Sprint 003 — From Curiosity to Reservation (8 December 2026)
+Status: Ready for owner review. Authorized 15-minute investigation only; no implementation fixes or new sprint started. Development role performed isolated checks; Program Manager reviewed the harness, reran all 13 checks and independently reproduced the post-save failure. Reviewed main: 8a181c8b9665f9b9bfcbcb807c3c2b95a4bcedb7. Relevant local source files matched GitHub blob hashes.
+
+### Existing guest journey
+1. Header “Inquire / book”, homepage invitation and fixed inquiry entry lead to Contact. Residence links preselect category and house; Restore/Wellness, Gather and Create links preselect an interest. Gather also embeds the same form.
+2. Accommodation, wellness/retreat, private event, creative workshop/residency, General Inquiry and Other categories already exist. Name, email, interest, a message of at least 20 characters and privacy consent are required; phone, dates, guests, accommodation and source are optional. Wedding/private event/music selections reveal event date, setting, type and budget fields.
+3. Contact explicitly says rates, availability and specifications are confirmed individually; an inquiry does not reserve a stay/event. No prices, response deadline or availability promise was added.
+4. The form checks GET /api/inquiries. Disconnected state says it cannot save/send and disables submission. Connected submission validates, saves a record first, then attempts management and guest acknowledgment emails.
+5. Success thanks the guest; API returns a reference, but the form does not display it. Email acknowledgment explicitly distinguishes inquiry from confirmed reservation. On email failure, the saved reference and no-resubmit warning are shown, but the send button remains available.
+6. Admin source provides owner/admin-only inbox, search, category/stage filters, details, email status, private notes, stages new/contacted/pending/closed and CSV export (latest 2,000 matches). Replying uses mailto; this is a manual conversation workflow, not a reservation/payment system.
+
+### Verified evidence
+- 13 passing isolated checks: disconnected GET=false and POST=503 with no email; wrong-origin 403; invalid email, missing consent, honeypot and too-fast submission 400; configured GET=true; mocked success 200 with saved details/consent/privacy version and email_accepted status; mocked provider rejection and network exception 502 with retained email_failed records; sixth attempt 429; reopening SQLite retained five records/statuses.
+- Actual migration and handler SQL ran against a fresh file-backed SQLite database via a D1-shaped adapter. Cloudflare env was shimmed, and ALL email fetches were mocked. No runtime secrets or existing database records were read.
+- Browser review used the actual InquiryForm component bundled into an isolated localhost harness with mocked availability/submission and simplified styling. Confirmed Wellness Retreat and Private Event preselection, conditional event fields, disconnected disabled button, first-invalid-field focus, saved/email-unconfirmed warning and success rendering.
+- Program Manager reran the technical harness successfully. This is verified local SQL/handler behavior, not proof of actual Workers/D1 deployment or inbox delivery.
+
+### Defects and smallest recommendations
+1. P1 — Duplicate risk after save: inject failure in the final status UPDATE after INSERT and mocked provider acceptance. Result: HTTP 500, generic “Please try again later,” no reference, one retained row with status saved. A retry generates another UUID/idempotency key. Preserve saved reference and no-resubmit guidance for every failure after persistence; prevent accidental resubmission in the form. Consider submission idempotency if needed, without replacing the system.
+2. P2 — Impossible dates: validation accepts 2027-02-31 because Date.parse normalizes it. Validate actual calendar dates. Past-date policy remains an owner decision.
+3. Readiness limitation — connected means all config values are present; it does not check service health. A deliberately broken DB still gives connected=true, then POST=500. This does not establish the cause of the historical preview inconsistency, which remains unresolved.
+4. UX — Prefer owner-approved “Inquire” or “Begin a conversation” over “Inquire / book”; show the returned reference and “not a reservation” in success; retain entered details after errors. Simplify optional date/accommodation fields for general/creative inquiries after owner approval.
+5. Recovery — Disconnected state asks guests to return, while public email/phone defaults are empty. Display an approved public fallback contact if supplied; do not invent one. Distinguish connection-check/network failure from genuinely unconfigured services.
+6. Operations — Inbox can support a manual high-touch business if an accountable person monitors new, saved and email_failed records and replies outside the site. No automatic email retry, inbox reply composer or confirmed-reservation workflow was found. Add only what owner operations require.
+7. Content — “Sweat Lodge” is selectable despite being described elsewhere as future/non-bookable. Review selectable experiences against confirmed current offerings; mark future concept inquiries clearly. See #3. Interest/consent validation messages lack explicit aria-describedby associations in source; complete these in a bounded accessibility fix.
+
+### Unverified and blockers
+Actual Workers/D1 persistence, production admin authorization/UI, production service health, verified sender/domain, real management/guest inbox receipt and full styled desktop/mobile regression were not tested. Repository docs say email setup is incomplete; runtime configuration was not inspected, so its current live state is unknown. No live inquiry/email, production CMS mutation, dependency addition, website redesign, payment, paid service or deployment occurred. Historical availability inconsistency is not yet reproduced in its original runtime.
+
+### Owner decisions
+Confirm inquiry recipient and operational owner; approve public fallback email/phone and any response-time wording (none assumed); confirm current versus future offerings, permitted inquiry categories and booking-confirmation process; approve a bounded repair sprint. Secure configuration and one controlled live delivery test require separate explicit authorization.
+
+### Follow-up proposal — Sprint 004, not authorized
+15 active minutes; issue #1; GPT-6.2, High reasoning where available; medium complexity. Scope: fix post-save recovery/no-resubmit behavior and display the saved reference using the existing handler/form. Deliverables: focused source change, isolated regression evidence and reviewable mocked preview. Acceptance: a failure after persistence always gives an honest saved reference, does not encourage retry, and cannot accidentally resend from the same form; ordinary success/disconnected/502 behavior and existing brand/CMS remain intact. No real email, configuration changes or deployment. Nibha approval required before starting. Calendar-date and broader UX changes remain separately scoped follow-ups.
+
 
 ## Outstanding tasks
-1. Owner review of Sprint 002 results and decision on Sprint 003.
-2. Securely provide approved facts/test configuration as needed; never paste credentials or guest records into public issues.
-3. Complete approved readiness work before proposing launch. Live publication requires separate explicit owner approval.
+1. Owner review of Sprint 003 findings and approval decision on proposed Sprint 004.
+2. Confirm public facts, operational ownership and fallback contact as needed; keep credentials and guest records out of public GitHub.
+3. Complete authorized readiness work before launch; live delivery testing and deployment each require separate explicit approval.
 
 ## Public repository safeguards
 Credential-pattern and private-key scans covered candidate source files and all reachable historical blobs before push. No live credentials or private guest records were found in that scope. Environment examples contain blank values. Local environment files, databases, local runtime state, generated output and credentials are ignored. The original photo is not committed; the optimized derivative contains no retained source EXIF metadata. Future commits still require review.
@@ -91,4 +124,5 @@ No website design or functionality changes were made during synchronization or S
 
 Sprint 002 verification: current main was c00301787161ad720f54585ee268519b1cbe3207 before this documentation update. GitHub CLI confirmed zero repository webhooks, zero Actions workflows and zero deployments before the write. Only PROJECT-STATUS.md is changed by this sprint's commit; ten planning issues were created. No build, runtime CMS change, inquiry submission, dependency change, secret upload or deployment was performed. Earlier verification results above remain historical; they were not rerun in this planning sprint.
 
-Public-content review for Sprint 002: issues and the status update contain only public project scope, repository paths, priorities and verification criteria. No credentials, private guest records, raw media or confidential runtime values were added. Sprint 002 stops here for owner review; Sprint 003 is unstarted.
+Public-content review for Sprint 002: issues and the status update contain only public project scope, repository paths, priorities and verification criteria. No credentials, private guest records, raw media or confidential runtime values were added. This records the historical Sprint 002 stopping point; current Sprint 003 findings are above.
+
