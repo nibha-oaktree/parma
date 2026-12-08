@@ -3,7 +3,7 @@
 Updated: 8 December 2026
 
 ## Current state
-Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Issue #1 remains open for owner review and delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Sprint 004 is ready for owner review.
+Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Sprint 005 reproduced the inquiry flow on isolated Workers/D1 and verified inbox access. Issue #1 remains open for owner review and live delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Sprint 004 and Sprint 005 are ready for owner review.
 
 ## Existing features
 - PARMA by Nibha branding and editorial, responsive layouts.
@@ -51,10 +51,10 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 | Order | Priority | Work item | Board status | Dependency |
 | --- | --- | --- | --- | --- |
-| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Sprint 004 repair ready for owner review | Isolated Workers/D1 and inbox validation, followed by separately authorized live delivery verification |
+| 1 | P1 | [Inquiry availability, persistence and delivery](https://github.com/nibha-oaktree/parma/issues/1) | Sprint 004 repair and Sprint 005 verification ready for owner review | Separately authorized live delivery verification |
 | 2 | P1 | [Reproducible build and critical route regression](https://github.com/nibha-oaktree/parma/issues/2) | Backlog | Approved verification sprint |
 | 3 | P1 | [Property facts, offerings and policy copy](https://github.com/nibha-oaktree/parma/issues/3) | Awaiting owner input | Confirmed public facts and policy decisions |
-| 4 | P1 | [CMS access, drafts and persistence](https://github.com/nibha-oaktree/parma/issues/4) | Backlog | Isolated test environment/accounts |
+| 4 | P1 | [CMS access, drafts and persistence](https://github.com/nibha-oaktree/parma/issues/4) | Backlog | Other CMS workflow and permissions checks remain |
 | 5 | P2 | [Saved CMS hero photograph](https://github.com/nibha-oaktree/parma/issues/5) | Backlog | Isolated reproduction; approval before changing owner content |
 | 6 | P2 | [Authentic Life at PARMA gallery](https://github.com/nibha-oaktree/parma/issues/6) | Backlog | Owner-approved media and rights |
 | 7 | P2 | [Homepage video and brand-film/reel plan](https://github.com/nibha-oaktree/parma/issues/7) | Backlog | Owner-selected footage and creative approval |
@@ -64,7 +64,7 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 Existing gallery, events, Beyond PARMA and Healing Earth routes are implemented baselines; these issues request review, curation or bounded future scope, not replacement systems. Existing brand/creative direction and media inventory are prior-direction inputs, not newly completed Sprint 002 deliverables.
 
-Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No execution is currently in progress. Sprint 004 awaits owner review.
+Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No execution is currently in progress. Sprint 004 and Sprint 005 await owner review.
 
 ## Sprint 003 — From Curiosity to Reservation (8 December 2026)
 Status: Ready for owner review. Authorized 15-minute investigation only; no implementation fixes or new sprint started. Development role performed isolated checks; Program Manager reviewed the harness, reran all 13 checks and independently reproduced the post-save failure. Reviewed main: 8a181c8b9665f9b9bfcbcb807c3c2b95a4bcedb7. Relevant local source files matched GitHub blob hashes.
@@ -112,12 +112,21 @@ Confirm inquiry recipient and operational owner; approve public fallback email/p
 - The Program Manager exercised seven scenarios with the actual React form in an isolated local preview. Two rapid submit events produced one request. Saved and uncertain outcomes showed accurate guidance and removed the form. The confirmed unsaved error retained entries and allowed a successful retry. The disconnected form stayed disabled.
 - TypeScript, lint for both changed files, CMS checks, local production build, route smoke checks and the approved cinematic homepage image hash passed. The route smoke test used source defaults because the disposable site preview did not have CMS tables. SQLite persistence was verified separately in the handler harness. The browser preview used simulated responses. No live email was sent and no production deployment or configuration change was performed.
 
-**Open in issue #1.** Actual Workers/D1 and authenticated inbox behavior remain unverified for this change. Live inquiry delivery remains disconnected at the last production verification. The availability indicator still checks configuration presence, and the earlier preview mismatch is unresolved. Same-form duplicate protection applies while that form remains open in the page. A reload or another tab starts a separate submission. Calendar-date validation remains a separate defect.
+**Open in issue #1.** Sprint 005 verified local Workers/D1 and inbox API behavior. Production sign-in and inbox delivery remain unverified. Live inquiry delivery remains disconnected at the last production verification. The availability indicator still checks configuration presence, and the earlier preview mismatch is unresolved. Same-form duplicate protection applies while that form remains open in the page. A reload or another tab starts a separate submission. Calendar-date validation remains a separate defect.
 
-**Proposed Sprint 005, awaiting Nibha’s approval.** Verify one synthetic inquiry in an isolated Workers/D1 environment and its existing admin inbox under [#1](https://github.com/nibha-oaktree/parma/issues/1) and [#4](https://github.com/nibha-oaktree/parma/issues/4). Allow up to 15 active minutes with GPT-6.2 and Medium reasoning, medium complexity. Scope is isolated verification with mocked email. Deliver a short evidence record. Acceptance requires the guest reference to match the D1 row and the authorized admin inbox entry, a saved failure to retain that reference, and the inbox to deny signed-out access. List any fixture or environment blockers. Live delivery and publication require separate authorization.
+## Sprint 005 — Verify the inquiry inbox (8 December 2026)
+
+**Ready for owner review.** Ran the compiled Worker for [draft PR #11](https://github.com/nibha-oaktree/parma/pull/11) at `fd1cede796b2c3d3ea2a55ba360c762a8c26e164` in local Miniflare/workerd. Both repository migrations ran against a fresh local D1 fixture. The test runtime intercepted all outbound requests and simulated the email service.
+
+- All nine checks passed. The guest response, saved D1 row, authorized inbox result, and both intercepted email payloads used the same inquiry reference. The three synthetic rows survived a runtime restart.
+- The owner and administrator could read the matching inbox record. Signed-out, editor, and unassigned identities received HTTP 403 with no inquiry data. The signed-out page showed the sign-in screen. The owner could change a synthetic conversation stage, and the editor was denied that action.
+- Simulated provider rejection returned HTTP 502 with the saved reference and the inbox showed `email_failed`. An injected D1 failure on the final status update also returned HTTP 502 with the original reference and no-resubmit guidance. The row stayed visible in the inbox with status `saved`.
+- Availability was true with the isolated configuration and false when the mock mail configuration was removed. This does not establish the cause of the older preview inconsistency.
+
+The local test supplied synthetic identities at the Worker’s platform boundary and checked the rendered admin page and inbox API. Production sign-in, the authenticated browser workflow, real sender configuration and inbox delivery remain unverified. These checks cover the inquiry portion of issue #4. Draft and media workflows and backup/restore remain open. No deployment, live email, or production configuration change took place.
 
 ## Outstanding tasks
-1. Owner review of Sprint 004 draft PR and decision on the proposed Sprint 005.
+1. Owner review of draft PR #11 and the Sprint 005 evidence.
 2. Confirm public facts, operational ownership and fallback contact as needed; keep credentials and guest records out of public GitHub.
 3. Complete separately approved inquiry/CMS readiness work. The homepage publication below is authorized and complete; live email tests, payments, domain changes and further deployments still require separate approval.
 
@@ -166,6 +175,7 @@ No website design or functionality changes were made during synchronization or S
 Sprint 002 verification: current main was c00301787161ad720f54585ee268519b1cbe3207 before this documentation update. GitHub CLI confirmed zero repository webhooks, zero Actions workflows and zero deployments before the write. Only PROJECT-STATUS.md is changed by this sprint's commit; ten planning issues were created. No build, runtime CMS change, inquiry submission, dependency change, secret upload or deployment was performed. Earlier verification results above remain historical; they were not rerun in this planning sprint.
 
 Public-content review for Sprint 002: issues and the status update contain only public project scope, repository paths, priorities and verification criteria. No credentials, private guest records, raw media or confidential runtime values were added. This records the historical Sprint 002 stopping point; current Sprint 003 findings are above.
+
 
 
 
