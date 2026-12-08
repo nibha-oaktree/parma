@@ -1,0 +1,14 @@
+/** Visitor information points to the managing organisations; no assumed estate travel times. */
+export const nearbyPlaces = [
+ {name:'Sierra Buttes',kind:'Hiking / mountain landscapes',season:'Snow-free season',text:'Rugged peaks, long views, and mountain trails. Plan a hike to suit your experience and check snow and trail conditions before setting out.',url:'https://explore.pcta.org/trips/sierra-city-to-the-sierra-buttes-fire-lookout',source:'Pacific Crest Trail Association'},
+ {name:'Edwards Crossing',kind:'South Yuba River / walking',season:'Conditions vary',text:'A historic river crossing and a starting point for exploring the South Yuba landscape on foot. Check access and river conditions with the land manager.',url:'https://www.blm.gov/visit/south-yuba-recreation-area',source:'Bureau of Land Management'},
+ {name:'Scotts Flat Lake',kind:'Kayaking / lake days',season:'Seasonal access & rentals',text:'Make time for a paddle, a picnic, or a walk through the forest beside the water. Kayak availability and day-use access are managed separately from PARMA.',url:'https://www.nidwater.com/activities-at-scotts-flat-lake-area',source:'Nevada Irrigation District'},
+ {name:'Bullards Bar Reservoir',kind:'Kayaking / shoreline trails',season:'Water levels & access vary',text:'Explore coves by kayak or paddleboard, or spend a day on the forested shoreline trails. Check current launch access and recreation information before travelling.',url:'https://www.yubawater.org/253/New-Bullards-Bar',source:'Yuba Water Agency'},
+ {name:'Tahoe National Forest',kind:'Forest trails / wider Sierra',season:'Choose a route for the season',text:'Follow your curiosity into the northern Sierra: forest walks, longer hikes, and places to pause in the mountains. Use current maps and check forest alerts when planning.',url:'https://www.fs.usda.gov/r05/tahoe',source:'US Forest Service'},
+ {name:'Donner Summit',kind:'Skiing / snowboarding',season:'Winter · subject to snow & resort operations',text:'A seasonal mountain outing for ski and snowboard days. Check resort operations, weather, and road conditions before making plans; these activities are off the estate.',url:'https://www.sugarbowl.com/',source:'Sugar Bowl Resort'},
+ {name:'Nevada City',kind:'Arts / independent culture',season:'All year · venue hours vary',text:'Historic streets, independent shops, cafés, galleries, and live music. Spend an afternoon discovering the area’s artists, makers, and independent spirit.',url:'https://www.nevadacitychamber.com/m/arts-entertainment/',source:'Nevada City Chamber of Commerce'},
+];
+export const nearbyDefaults = {
+ aroundTitle:'Beyond PARMA.',
+ aroundText:'River crossings and quiet trails. Kayaks on open water. Mountain snow and independent little towns. There is a wider world to discover in the foothills and the Sierra.',
+};

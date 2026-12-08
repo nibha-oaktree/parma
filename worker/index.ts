@@ -1,3 +1,4 @@
+import { ensureNearbyUpgrade } from '../lib/nearby-upgrade';
 import handler from "vinext/server/fetch-handler";
 import { ensureCreativeUpgrade } from "../lib/creative-upgrade";
 import { ensureBrandUpgrade } from "../lib/brand-upgrade";
@@ -28,6 +29,7 @@ const worker = {
     return runWithConnectorBinding(binding, async () => {
       await ensureBrandUpgrade((env as unknown as { DB?: D1Database }).DB);
       await ensureCreativeUpgrade((env as unknown as { DB?: D1Database }).DB);
+      await ensureNearbyUpgrade((env as unknown as { DB?: D1Database }).DB);
       const response=await handler.fetch(request,env,ctx);
       const path=new URL(request.url).pathname;
       if(path==='/admin'||path.startsWith('/admin/')||path.startsWith('/api/admin/')){

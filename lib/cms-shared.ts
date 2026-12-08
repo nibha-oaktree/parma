@@ -79,7 +79,7 @@ export const fieldSets: Record<Resource, Field[]> = {
     { key: "headline", label: "Main headline", type: "textarea" },
     ...Object.keys(creativeDefaults).map((key): Field => ({
       key,
-      label: ({philosophyTitle:"Philosophy heading",philosophyText:"Brand philosophy",earthCare:"Earth Care",peopleCare:"People Care",fairShare:"Fair Share",healingTitle:"Healing Earth heading",healingText:"Healing Earth future vision",healingPossibilities:"Future Healing Earth possibilities",conceptTitle:"Future concept heading",conceptText:"Greenhouse tea sanctuary concept",wellnessTitle:"Wellness heading",wellnessText:"Wellness philosophy & verified access information",wellnessFuture:"Future wellness possibilities",founderEnabled:"Show Founder's Note",founderTitle:"Founder's Note heading",founderText:"Founder's Note (optional)",invitationTitle:"Invitation heading",invitationText:"Contact & collaboration invitation"} as Record<string,string>)[key],
+      label: ({aroundTitle:"Beyond PARMA heading",aroundText:"Beyond PARMA introduction",philosophyTitle:"Philosophy heading",philosophyText:"Brand philosophy",earthCare:"Earth Care",peopleCare:"People Care",fairShare:"Fair Share",healingTitle:"Healing Earth heading",healingText:"Healing Earth future vision",healingPossibilities:"Future Healing Earth possibilities",conceptTitle:"Future concept heading",conceptText:"Greenhouse tea sanctuary concept",wellnessTitle:"Wellness heading",wellnessText:"Wellness philosophy & verified access information",wellnessFuture:"Future wellness possibilities",founderEnabled:"Show Founder's Note",founderTitle:"Founder's Note heading",founderText:"Founder's Note (optional)",invitationTitle:"Invitation heading",invitationText:"Contact & collaboration invitation"} as Record<string,string>)[key],
       type: key === "founderEnabled" ? "checkbox" : "textarea",
       hint: key === "founderText" ? "Write in your own voice. Leave blank to keep this section hidden." : key.startsWith("concept") || key.startsWith("healing") || key === "wellnessFuture" ? "Future vision only. Do not describe an unconfirmed experience as operational or bookable." : undefined,
     })),
@@ -91,7 +91,7 @@ export const fieldSets: Record<Resource, Field[]> = {
       key: "heroVideo",
       label: "Hero video",
       type: "media",
-      hint: "Choose a video. Keep an image as the loading poster.",
+      hint: "Choose an estate video for the silent looping hero. Keep an estate photograph as its loading poster. Reduced-motion visitors can start the film manually.",
     },
     { key: "introTitle", label: "Introduction heading", type: "textarea" },
     { key: "introText", label: "Introduction text", type: "textarea" },
@@ -392,7 +392,7 @@ export const homepageDefault: ContentData = {
   headline: "What if it could\nbe different?",
   subtitle: "An evolving world of nature, art, ideas, and human connection.",
   positioning: "A LIVING EXPERIMENT",
-  heroImage: "",
+  heroImage: "/estate-media/DJI_0236-HDR-2400.jpg",
   heroVideo: "",
   introTitle:
     "Some places are meant to be\ndiscovered, not defined.",

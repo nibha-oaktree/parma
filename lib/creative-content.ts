@@ -1,5 +1,7 @@
+import { nearbyDefaults } from './nearby-content';
 /** Editorial copy supplied by the founder's creative brief. No operational or biographical claims. */
 export const creativeDefaults = {
+  ...nearbyDefaults,
   philosophyTitle: 'A way of thinking.\nA world in the making.',
   philosophyText: 'PARMA takes its name from permaculture, not the Italian city. Its ethics — Earth Care, People Care, and Fair Share — offer a way to think about how this place evolves.\n\nHow we work with the land. What we make from what already exists. How we make room for each other. These are questions to live with, rather than a finished set of answers.',
   earthCare: 'Working with the land, paying attention to what it needs, and learning as we go.',
@@ -19,4 +21,4 @@ export const creativeDefaults = {
   invitationTitle: 'Bring your curiosity.',
   invitationText: 'A stay, an idea, a gathering, a collaboration. Tell us what you are imagining. Guests, artists, makers, practitioners, facilitators, and thoughtful proposals are welcome.',
 };
-export const creativeSections = ['introduction','experiences','philosophy','healing','concept','life','founder','contact'];
+export const creativeSections = ['introduction','experiences','philosophy','healing','concept','life','founder','around','contact'];

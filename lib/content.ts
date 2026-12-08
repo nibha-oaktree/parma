@@ -1,6 +1,6 @@
 export const site = {
   name: "PARMA by Nibha",
-  origin: "https://parma-nature-estate.nibha-swarup11.chatgpt.site",
+  origin: "https://parma-nature-estate.nibha-swarup.chatgpt.site",
   location: "Sierra Nevada foothills, California",
   email: "",
 };

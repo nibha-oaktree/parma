@@ -48,3 +48,16 @@ yarn-error.log*
 
 # Preserved dependency cache while moving out of the synced Documents folder
 /.node_modules-sync-backup/
+
+# Confidential local data and credentials
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*
+*.log
+*.key
+*.p12
+*.pfx
+credentials.json
+service-account*.json
+/local-backups/

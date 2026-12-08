@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     published("journal"),
   ]);
   const paths = new Set([
-    "/", "/philosophy", "/healing-earth",
+    "/", "/philosophy", "/healing-earth", "/around-parma",
     ...nav.map((x) => x[1]),
     "/camp-rv",
     "/gallery",
