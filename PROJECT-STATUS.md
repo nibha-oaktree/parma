@@ -3,7 +3,7 @@
 Updated: 8 December 2026
 
 ## Current state
-Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Sprint 005 reproduced the inquiry flow on isolated Workers/D1 and verified inbox access. Issue #1 remains open for owner review and live delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Nibha accepted Sprints 004 and 005 for their verified local scope only on 8 December 2026. Sprint 006 has a private gallery preview ready for review.
+Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Sprint 005 reproduced the inquiry flow on isolated Workers/D1 and verified inbox access. Issue #1 remains open for owner review and live delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Nibha accepted Sprints 004 and 005 for their verified local scope only on 8 December 2026. Sprint 006 has a private gallery preview ready for review. Sprint 007 verified the gallery preparation locally. The final photo edit awaits owner selection and rights confirmation.
 
 ## Existing features
 - PARMA by Nibha branding and editorial, responsive layouts.
@@ -56,7 +56,7 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 | 3 | P1 | [Property facts, offerings and policy copy](https://github.com/nibha-oaktree/parma/issues/3) | Awaiting owner input | Confirmed public facts and policy decisions |
 | 4 | P1 | [CMS access, drafts and persistence](https://github.com/nibha-oaktree/parma/issues/4) | Backlog | Other CMS workflow and permissions checks remain |
 | 5 | P2 | [Saved CMS hero photograph](https://github.com/nibha-oaktree/parma/issues/5) | Backlog | Isolated reproduction; approval before changing owner content |
-| 6 | P2 | [Authentic Life at PARMA gallery](https://github.com/nibha-oaktree/parma/issues/6) | Sprint 006 preview ready for review | Gallery approval, rights confirmation and missing scenes |
+| 6 | P2 | [Authentic Life at PARMA gallery](https://github.com/nibha-oaktree/parma/issues/6) | Sprint 007 preparation verified locally | Owner photo selection, rights confirmation and missing scenes |
 | 7 | P2 | [Homepage video and brand-film/reel plan](https://github.com/nibha-oaktree/parma/issues/7) | Backlog | Owner-selected footage and creative approval |
 | 8 | P3 | [The Living Landscape / Beyond PARMA](https://github.com/nibha-oaktree/parma/issues/8) | Later discovery | Review existing routes and owner scope |
 | 9 | P3 | [Seasonal events](https://github.com/nibha-oaktree/parma/issues/9) | Later backlog | Confirmed event details; use existing CMS |
@@ -64,7 +64,7 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 
 Existing gallery, events, Beyond PARMA and Healing Earth routes are implemented baselines; these issues request review, curation or bounded future scope, not replacement systems. Existing brand/creative direction and media inventory are prior-direction inputs, not newly completed Sprint 002 deliverables.
 
-Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No execution is currently in progress. Sprints 004 and 005 were accepted for their verified local scope. Sprint 006 awaits owner review.
+Board workflow: Backlog / Awaiting owner input → Approved sprint → In progress → Owner review → Done. Move work only when its actual state changes; close issues with evidence and owner acceptance where required. No execution is currently in progress. Sprints 004 and 005 were accepted for their verified local scope. Sprint 006 awaits owner review. Sprint 007 is waiting on photo selection and website usage rights.
 
 ## Sprint 003 — From Curiosity to Reservation (8 December 2026)
 Status: Ready for owner review. Authorized 15-minute investigation only; no implementation fixes or new sprint started. Development role performed isolated checks; Program Manager reviewed the harness, reran all 13 checks and independently reproduced the post-save failure. Reviewed main: 8a181c8b9665f9b9bfcbcb807c3c2b95a4bcedb7. Relevant local source files matched GitHub blob hashes.
@@ -138,10 +138,18 @@ The proposed sequence moves from estate scale to everyday life: The Land (aerial
 
 Application code and production content were untouched. Version 6 remains live and the inquiry repair in draft PR #11 remains unmerged. Only sanitized documentation was written to GitHub.
 
-**Proposed Sprint 007 — Finish the first gallery edit.** Allow 15 active minutes with GPT-6.2 and Medium reasoning at medium complexity, using [issue #6](https://github.com/nibha-oaktree/parma/issues/6). After Nibha confirms selected files and their rights, curate 8–12 photographs from the verified inventory, prepare captions, alt text and responsive derivatives, and present them through the existing gallery in an isolated preview. Acceptance requires confirmed provenance and gallery permission, all five chapters accurately represented, a coherent sequence, distinct caption and alt text, metadata-free derivatives, and verified desktop/mobile filters and keyboard lightbox navigation. Nibha’s approval is required before starting. Publication is a separate decision.
+## Sprint 007 — Gallery preparation (8 December 2026)
+
+**Partial. Awaiting owner photo selection and website usage rights.** Nibha authorized continuing the local gallery work. The current repository contains the previously approved aerial as its sole estate photograph. The published CMS inventory still contains no media. The private commissioned archive shortlist still requires per-image approval and confirmation of rights for website use.
+
+The isolated checkout contains a two-file preparation patch for the existing Gallery. It supports separate captions and alt text, optional chapter filters, a clear empty category, and stable cards when a category contains several photographs. Lightbox arrow navigation keeps the current control focused, and Escape returns focus to the thumbnail. The CMS mapping remains as it was. The preparation patch remains local.
+
+TypeScript, lint for the two touched files, the local production build and Git whitespace checks passed. Desktop and 390 × 844 browser checks passed for filters, a repeated category, separate caption and alt text, and lightbox navigation and focus. The repeated-category fixture used two sizes of the same approved aerial solely to check interactions. The owner preview still shows one photograph.
+
+The 8–12 photograph edit remains incomplete. Nibha needs to identify the approved shortlist files, confirm their website usage rights and provide or identify the missing chapter coverage. Use the exact private shortlist from Sprint 006. Application code and photos were not added to GitHub. Version 6 and draft PR #11 were outside this local work.
 
 ## Outstanding tasks
-1. Owner review of the Sprint 006 private preview and shortlist. Confirm gallery rights, selected candidates and the remaining shots.
+1. Review the private shortlist and identify the approved photographs and their website usage rights. This is the remaining dependency for the Sprint 007 gallery edit.
 2. Draft PR #11 remains unmerged. Its release and any live delivery test require separate owner authorization.
 3. Confirm public facts, operational ownership and fallback contact as needed; keep credentials and guest records out of public GitHub.
 4. Complete separately approved inquiry/CMS readiness work. The homepage publication below is authorized and complete; live email tests, payments, domain changes and further deployments still require separate approval.
@@ -191,6 +199,7 @@ No website design or functionality changes were made during synchronization or S
 Sprint 002 verification: current main was c00301787161ad720f54585ee268519b1cbe3207 before this documentation update. GitHub CLI confirmed zero repository webhooks, zero Actions workflows and zero deployments before the write. Only PROJECT-STATUS.md is changed by this sprint's commit; ten planning issues were created. No build, runtime CMS change, inquiry submission, dependency change, secret upload or deployment was performed. Earlier verification results above remain historical; they were not rerun in this planning sprint.
 
 Public-content review for Sprint 002: issues and the status update contain only public project scope, repository paths, priorities and verification criteria. No credentials, private guest records, raw media or confidential runtime values were added. This records the historical Sprint 002 stopping point; current Sprint 003 findings are above.
+
 
 
 
