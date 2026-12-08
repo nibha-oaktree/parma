@@ -14,6 +14,7 @@ export type CmsEnv = {
   INQUIRY_FROM_EMAIL?: string;
   INQUIRY_TO_EMAIL?: string;
   RATE_LIMIT_SALT?: string;
+  GOLD_COUNTRY_PREVIEW?: string;
 };
 export const runtime = () => env as unknown as CmsEnv;
 export const tables: Record<Resource, string> = {

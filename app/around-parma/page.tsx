@@ -2,11 +2,12 @@ import { PageHero, ContactSection } from '@/components/site-sections';
 import { publishedOne } from '@/lib/cms-server';
 import { nearbyDefaults } from '@/lib/nearby-content';
 import { guideChapters, guideSeasons } from '@/lib/regional-guide';
+import { GoldCountry } from './gold-country';
 import './regional-guide.css';
 
 export const metadata = {
   title: 'Beyond PARMA — A guide to the Sierra foothills',
-  description: 'A seasonal guide to the world beyond PARMA, from Ananda Village and the South Yuba River to Sierra skiing, Nevada City arts and guided fungi education.',
+  description: 'A seasonal guide to the world beyond PARMA, from Ananda Village and the South Yuba River to Sierra skiing, Gold Country history and food, and guided fungi education.',
 };
 
 export default async function Around() {
@@ -19,6 +20,7 @@ export default async function Around() {
         <nav aria-label="Explore this guide" className="regional-nav">
           <ul className="regional-wrap">
             {guideChapters.map(({ id, title }) => <li key={id}><a href={`#${id}`}>{title}</a></li>)}
+            <li><a href="#old-souls-wild-hearts">Old Souls &amp; Wild Hearts</a></li>
             <li><a href="#the-four-seasons">The Four Seasons</a></li>
           </ul>
         </nav>
@@ -39,6 +41,7 @@ export default async function Around() {
             </section>
           ))}
         </div>
+        <GoldCountry />
         <section className="regional-seasons" id="the-four-seasons" aria-labelledby="regional-seasons-title">
           <div className="regional-wrap">
             <h2 id="regional-seasons-title">The Four Seasons</h2>

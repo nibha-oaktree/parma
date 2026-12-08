@@ -43,6 +43,7 @@ export const eventCategories = [
   "Community Events",
   "Artist Residencies",
 ];
+export const littleBlackBookCategory = "Little Black Book";
 export const journalCategories = [
   "Property Updates",
   "Creative Projects",
@@ -53,6 +54,7 @@ export const journalCategories = [
   "Nature Photography",
   "Art & Creativity", "Architecture & Design", "Permaculture", "Conscious Living",
   "Healing & Wellbeing", "Environmental Regeneration", "Independent Thinking", "Conversations",
+  littleBlackBookCategory,
 ];
 export type Field = {
   key: string;
