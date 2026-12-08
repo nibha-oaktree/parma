@@ -3,7 +3,7 @@
 Updated: 8 December 2026
 
 ## Current state
-Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 investigation is ready for owner review; issue #1 remains open for repairs and real delivery verification. Website code and functionality are preserved. Live deployment remains unauthorized.
+Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 investigation is ready for owner review; issue #1 remains open for repairs and real delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected; Sprint 004 remains unauthorized.
 
 ## Existing features
 - PARMA by Nibha branding and editorial, responsive layouts.
@@ -33,9 +33,9 @@ Verification completed in the local browser:
 
 ## Known defects and verification limits
 - Inquiry availability displayed inconsistently in initial versus later local observations. Email delivery and configuration remain unverified.
-- Existing saved CMS records with an empty hero field need the selected photograph set through the admin; the source default does not override saved owner content.
+- Publication compatibility fix: missing/blank legacy hero fields now render the approved aerial photograph without rewriting CMS records; explicit nonempty photo selections and video settings remain authoritative. The wider CMS review in issue #5 remains outstanding.
 - Local CMS records/media uploads are deliberately excluded from Git. A source checkout does not contain production guest data or runtime CMS state.
-- Full production build, exhaustive regression and production CMS permissions/delivery tests are outstanding.
+- Production build passed for the published version. Exhaustive regression and signed-in production CMS permissions/delivery tests remain outstanding.
 - Property facts, accommodation specifications, access, rates, availability and future-experience claims require owner confirmation.
 
 ## Sprint 002 — completed
@@ -105,7 +105,34 @@ Confirm inquiry recipient and operational owner; approve public fallback email/p
 ## Outstanding tasks
 1. Owner review of Sprint 003 findings and approval decision on proposed Sprint 004.
 2. Confirm public facts, operational ownership and fallback contact as needed; keep credentials and guest records out of public GitHub.
-3. Complete authorized readiness work before launch; live delivery testing and deployment each require separate explicit approval.
+3. Complete separately approved inquiry/CMS readiness work. The homepage publication below is authorized and complete; live email tests, payments, domain changes and further deployments still require separate approval.
+
+## Sprint 001 publication — completed, 8 December 2026
+Nibha explicitly approved publication to the existing live PARMA website. This was a bounded publication task, not authorization for Sprint 004 or unrelated inquiry repairs.
+
+- Live URL: https://parma-nature-estate.nibha-swarup.chatgpt.site
+- Existing Site identity and public audience retained; no slug/domain/access-policy change, paid service, payment integration or email configuration change.
+- Published version: 6 (appgprj_6adb1a8f3dcc8191b62e365eb3616a01~appgver_9644caf361888191a56feb43d4382853).
+- Source commit: d6f0910c9757bf88945c697fffd89222913525a3, synchronized to official GitHub and the existing Site source repository.
+- Deployment: appgdep_6b17c9975da88191a314266fd52b4168; native status succeeded at 2026-12-08 09:10:59 UTC (16:10:59 Asia/Bangkok).
+
+### Approved asset and bounded compatibility fix
+Verified the authentic 2400×1798 aerial photograph at public/estate-media/DJI_0236-HDR-2400.jpg. Publicly served SHA-256 matches the approved local file: 583ea3e45449d7ac94d74539065b8badc3971e130ead754e7d22ae3e7b6234b8.
+
+The only new application source change in this publication was a rendering fallback in components/cinematic-hero.tsx: absent, blank or whitespace-only saved heroImage uses the approved homepage photograph. Explicit nonempty photographs and existing video configuration remain authoritative. The fallback does not write CMS data. Five isolated actual-component render cases passed, including custom photograph/video preservation and unchanged input objects. The approved branding, composition, copy and controls were retained.
+
+### Build and public verification
+- TypeScript, CMS unit/content checks, Git whitespace and all existing local HTTP route checks passed. Final production build and Sites archive packaging passed using official Node 22.22.0 after resolving a local bundled-runtime native-module incompatibility; no package/dependency inputs changed.
+- Desktop 1440×1000 and mobile 390×844 reviewed locally and on the public website. Approved photo loaded at natural width 2400; document scroll width matched each viewport. Hero text/buttons, lake framing and mobile fixed inquiry bar remained visible. Mobile menu and Contact destination checked locally.
+- Unauthenticated public GET requests returned 200 for homepage, Estate, Stay, Create, Gather, Restore, Journal, Contact, admin sign-in page, availability endpoint and approved image. Homepage contains the cinematic hero and approved image URL; admin still requires sign-in.
+- Public /api/inquiries reports connected=false, and the form shows its disconnected notice/disabled button. No real inquiry, live email or booking was enabled or submitted.
+
+### CMS preservation evidence and exception
+Existing D1 DB and R2 BUCKET bindings and schema files were retained; no database reset, destructive migration, manual CMS publication or media mutation was performed. The pre-existing worker startup routine ensureNearbyUpgrade did run on the first public request: home_content version changed from 1 to 2 with updated_by=beyond-parma-v1. It adds missing regional defaults and a visible Beyond PARMA section when absent. This was existing application behavior in the approved source, not a newly authored regional redesign, but the homepage CMS record was not byte-for-byte unchanged.
+
+Development independently reviewed that routine: existing values override defaults; draft and published data are processed separately; existing hidden regional sections and concurrent edits are preserved. The database tool truncates large JSON fields, so complete before/after field equivalence could not be independently established. No claim of fully unchanged CMS records is made. Signed-in production admin operations and exhaustive end-to-end behavior remain unverified.
+
+Publication and verification are complete. Stop here; no further sprint or deployment is authorized by this task.
 
 ## Public repository safeguards
 Credential-pattern and private-key scans covered candidate source files and all reachable historical blobs before push. No live credentials or private guest records were found in that scope. Environment examples contain blank values. Local environment files, databases, local runtime state, generated output and credentials are ignored. The original photo is not committed; the optimized derivative contains no retained source EXIF metadata. Future commits still require review.
