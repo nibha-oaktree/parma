@@ -1,28 +1,45 @@
 "use client";
 import Link from "@/components/site-link";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
+import { Check, LoaderCircle } from "lucide-react";
 import { interests } from "@/lib/content";
 import { inquirySchema } from "@/lib/inquiry-validation";
 export function InquiryForm({
   defaultInterest = "",
   compact = false,
+  publicContact,
   houses=["House 1","House 2","House 3","House 4","House 5"],
 }: {
   defaultInterest?: string;
   compact?: boolean;
+  publicContact?: { email?: string; phone?: string };
   houses?: string[];
 }) {
   const [interest, setInterest] = useState(defaultInterest);
   const [accommodation, setAccommodation] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<
-    "idle" | "loading" | "success" | "error"
+    "idle" | "loading" | "success" | "saved" | "uncertain" | "error"
   >("idle");
   const [notice, setNotice] = useState("");
+  const [reference, setReference] = useState("");
+  // A ref closes the gap before React commits its loading/terminal state.
+  const submissionLocked = useRef(false);
   const [connected, setConnected] = useState<boolean | null>(null);
+  const [availabilityError, setAvailabilityError] = useState(false);
+  const publicEmail = (publicContact?.email || "").trim();
+  const publicPhone = (publicContact?.phone || "").trim();
+  const phoneTarget = publicPhone.replace(/[^+0-9]/g, "");
+  const hasEmail = /^[^\s@<>:]+@[^\s@<>:]+\.[^\s@<>:]+$/.test(publicEmail);
+  const hasPhone = /^[+0-9().\s-]+$/.test(publicPhone) && /^\+?[0-9]{3,15}$/.test(phoneTarget);
+  const hasPublicContact = hasEmail || hasPhone;
   const started = useRef(0);
   const formRef = useRef<HTMLFormElement>(null);
+  const confirmationRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (status === "success" || status === "saved" || status === "uncertain")
+      confirmationRef.current?.focus();
+  }, [status]);
   useEffect(() => {
     started.current = Date.now();
     const timer = setTimeout(() => {
@@ -33,9 +50,15 @@ export function InquiryForm({
       if (house) setAccommodation(house);
     }, 0);
     fetch("/api/inquiries")
-      .then((r) => r.json() as Promise<{ connected: boolean }>)
-      .then((d) => setConnected(d.connected))
-      .catch(() => setConnected(false));
+      .then(async (r) => {
+        if (!r.ok) throw new Error("Inquiry availability could not be checked.");
+        const data = (await r.json()) as { connected?: unknown };
+        if (typeof data.connected !== "boolean")
+          throw new Error("Inquiry availability could not be checked.");
+        return data.connected;
+      })
+      .then(setConnected)
+      .catch(() => setAvailabilityError(true));
     return () => clearTimeout(timer);
   }, []);
   const event = [
@@ -45,7 +68,7 @@ export function InquiryForm({
   ].includes(interest);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (status === "loading") return;
+    if (submissionLocked.current || connected !== true) return;
     const values = Object.fromEntries(new FormData(e.currentTarget));
     const result = inquirySchema.safeParse({
       ...values,
@@ -68,6 +91,7 @@ export function InquiryForm({
       );
       return;
     }
+    submissionLocked.current = true;
     setErrors({});
     setStatus("loading");
     try {
@@ -76,22 +100,34 @@ export function InquiryForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(result.data),
       });
-      const body = (await r.json()) as { error?: string; message: string };
-      if (!r.ok)
-        throw new Error(
-          body.error || "Your inquiry could not be sent. Please try again.",
-        );
-      setStatus("success");
-      setNotice(body.message);
-    } catch (err) {
-      setStatus("error");
-      setNotice(
-        err instanceof Error
-          ? err.message
-          : "Your inquiry was not sent. Please try again.",
-      );
+      const body = (await r.json()) as {
+        error?: string;
+        message?: string;
+        saved?: boolean | null;
+        reference?: string;
+      };
+      if (body.saved === true && body.reference) {
+        setReference(body.reference);
+        setStatus(r.ok ? "success" : "saved");
+        setNotice(body.message || body.error || "Your inquiry has been saved.");
+        return;
+      }
+      if (body.saved === false && !r.ok) {
+        submissionLocked.current = false;
+        setStatus("error");
+        setNotice(body.error || "Your inquiry has not been saved or sent. Please try again later.");
+        return;
+      }
+      // An incomplete response can follow a successful save. Do not invite a retry.
+      setReference(body.reference || "");
+      setStatus("uncertain");
+      setNotice(body.message || body.error || "We could not confirm whether your inquiry was saved.");
+    } catch {
+      setStatus("uncertain");
+      setNotice("The connection was interrupted. Your inquiry may have been saved.");
     }
   }
+
   function field(label: string, name: string, type = "text", required = false) {
     return (
       <label>
@@ -122,21 +158,37 @@ export function InquiryForm({
       </label>
     );
   }
-  if (status === "success")
+  if (status === "success" || status === "saved" || status === "uncertain")
     return (
-      <div className="form-success" role="status">
-        <Check size={38} />
-        <h3>Thank you for reaching out.</h3>
+      <div className="form-success" ref={confirmationRef} tabIndex={-1} role={status === "uncertain" ? "alert" : "status"}>
+        {status !== "uncertain" && <Check size={38} />}
+        <h3>{status === "uncertain" ? "Let’s check your inquiry." : status === "saved" ? "Your inquiry has been saved." : "Thank you for reaching out."}</h3>
         <p>{notice}</p>
-        <button
-          className="button"
-          onClick={() => {
-            setStatus("idle");
-            started.current = Date.now();
-          }}
-        >
-          Send another inquiry <ArrowUpRight size={16} />
-        </button>
+        {reference && <p>Inquiry reference: <strong>{reference}</strong></p>}
+        <p>Please do not submit this inquiry again. The property team can check its status if needed.</p>
+        <p className="fineprint">{status === "uncertain" ? "No reservation was confirmed." : "This is an inquiry acknowledgment, not a confirmed reservation."}</p>
+      </div>
+    );
+  if (publicContact !== undefined && connected !== true)
+    return (
+      <div className={`inquiry-form inquiry-availability ${compact ? "compact" : ""}`}>
+        <div className="connection-notice inquiry-availability-status" role="status">
+          <h2>{availabilityError ? "We couldn’t check online inquiries." : connected === false ? "Online inquiries are not open yet." : "Checking online inquiries…"}</h2>
+          {connected === false || availabilityError ? (
+            <>
+              <p>{hasPublicContact
+                ? "You can reach the estate team using the contact details below."
+                : "Thank you for thinking of PARMA. Please check back later."}</p>
+              <p>No inquiry has been saved or sent.</p>
+            </>
+          ) : <p>A moment while we check whether the form is available.</p>}
+        </div>
+        {(connected === false || availabilityError) && hasPublicContact && (
+          <div className="contact-details">
+            {hasEmail && <a href={`mailto:${encodeURIComponent(publicEmail)}`}>Email PARMA: {publicEmail}</a>}
+            {hasPhone && <a href={`tel:${phoneTarget}`}>Call PARMA: {publicPhone}</a>}
+          </div>
+        )}
       </div>
     );
   return (
@@ -150,9 +202,17 @@ export function InquiryForm({
         <span className="eyebrow">TELL US WHAT YOU HAVE IN MIND</span>
         <p>A few details to begin a conversation.</p>
       </div>
-      {connected === false && (
+      {publicContact !== undefined && hasPublicContact && (
+        <div className="contact-details">
+          {hasEmail && <a href={`mailto:${encodeURIComponent(publicEmail)}`}>Email PARMA: {publicEmail}</a>}
+          {hasPhone && <a href={`tel:${phoneTarget}`}>Call PARMA: {publicPhone}</a>}
+        </div>
+      )}
+      {publicContact === undefined && (connected === false || availabilityError) && (
         <div className="connection-notice" role="status">
-          Online inquiries are not available yet. This form cannot send or save your message. Please return once inquiries open.
+          {availabilityError
+            ? "We couldn’t check online inquiries. Please return later to check whether the form is available. No inquiry has been saved or sent."
+            : "Online inquiries are not available yet. This form cannot send or save your message. Please return once inquiries open."}
         </div>
       )}
       <div className="form-grid">
@@ -265,7 +325,7 @@ export function InquiryForm({
       <button
         className="button submit-button"
         type="submit"
-        disabled={status === "loading" || connected === false}
+        disabled={status === "loading" || connected !== true}
       >
         {status === "loading" ? (
           <>

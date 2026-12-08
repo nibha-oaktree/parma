@@ -64,6 +64,8 @@ Owners and administrators can search/filter inquiries, open contact details and 
 
 **Email delivery is not yet connected.** A Resend API key, verified sender, and management destination were not provided. Until those are configured, public submissions show a clear error and do not claim to be received. Database and media storage are provisioned separately and do not require an email provider.
 
+To offer a direct fallback, enter an owner-approved business email or phone under **Site settings**. These fields are public and separate from the server-only notification addresses. The Contact page can show the fallback while the online form is unavailable.
+
 Once delivery is configured, inquiries are saved in D1 first, with management/guest emails sent through the provider. Provider acceptance is not a guarantee of inbox placement. A failed email attempt retains the saved inquiry, records `email_failed`, and shows an honest saved-but-not-delivered error. Check such records in the inbox; an automatic retry queue is not included.
 
 ## People and permissions
@@ -88,9 +90,11 @@ Server-only runtime configuration:
 | --- | --- | --- |
 | `ADMIN_OWNER_EMAIL` | Verified ChatGPT email allowed to bootstrap the owner role | Configured as a secret |
 | `RATE_LIMIT_SALT` | Hashes inquiry request-address identifiers | Configured as a secret |
-| `RESEND_API_KEY` | Transactional email provider key | Still required |
-| `INQUIRY_FROM_EMAIL` | Sender address on a verified sending domain | Still required |
-| `INQUIRY_TO_EMAIL` | Management notification destination | Still required |
+| `RESEND_API_KEY` | Resend key with sending permission for the approved sender domain | Missing at Sprint 008 inspection |
+| `INQUIRY_FROM_EMAIL` | Owner-approved sender address on a [domain verified in Resend](https://resend.com/docs/dashboard/domains/introduction) | Missing at Sprint 008 inspection |
+| `INQUIRY_TO_EMAIL` | Owner-approved and monitored management inbox | Missing at Sprint 008 inspection |
+
+The inquiry handler also requires the existing D1 `DB` binding with the `inquiries` and `inquiry_rate_limits` tables. With separately approved setup and publication, verify one controlled inquiry in D1, the management inbox, and a controlled guest inbox. Provider acceptance alone does not verify receipt. The production check for Sprint 008 confirmed key presence only. Store the [sending key](https://resend.com/docs/dashboard/api-keys/introduction) in the production environment as a secret and keep the sender and recipient server-side.
 
 Set runtime values with Sites environment controls, then deploy the saved version to apply the new environment revision. Never place secrets in public settings, browser code, the hosting manifest, or `NEXT_PUBLIC_*` variables. No custom domain or automatic social API integration is configured.
 
