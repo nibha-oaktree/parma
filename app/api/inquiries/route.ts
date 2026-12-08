@@ -34,30 +34,31 @@ export async function POST(request: Request) {
   const origin = request.headers.get("origin");
   if (!origin || origin !== new URL(request.url).origin)
     return reply(
-      { error: "Please submit your inquiry from this website." },
+      { saved: false, error: "Please submit your inquiry from this website." },
       403,
     );
   if (!request.headers.get("content-type")?.includes("application/json"))
-    return reply({ error: "Expected a JSON inquiry." }, 415);
+    return reply({ saved: false, error: "Expected a JSON inquiry." }, 415);
   if (Number(request.headers.get("content-length") || 0) > 22000)
-    return reply({ error: "Your inquiry is too long." }, 413);
+    return reply({ saved: false, error: "Your inquiry is too long." }, 413);
   let input: unknown;
   try {
     const raw = await request.text();
     if (raw.length > 22000)
-      return reply({ error: "Your inquiry is too long." }, 413);
+      return reply({ saved: false, error: "Your inquiry is too long." }, 413);
     input = JSON.parse(raw);
   } catch {
-    return reply({ error: "Please check your inquiry details." }, 400);
+    return reply({ saved: false, error: "Please check your inquiry details." }, 400);
   }
   const parsed = inquirySchema.safeParse(input);
   if (!parsed.success)
-    return reply({ error: parsed.error.issues[0].message }, 400);
+    return reply({ saved: false, error: parsed.error.issues[0].message }, 400);
   const data = parsed.data;
   const now = Date.now();
   if (now - data.startedAt < 2500 || now - data.startedAt > 86400000)
     return reply(
       {
+        saved: false,
         error:
           "Please take a moment to review your details, then try again. If this page has been open for a day, refresh it first.",
       },
@@ -66,11 +67,16 @@ export async function POST(request: Request) {
   if (!connected(e))
     return reply(
       {
+        saved: false,
         error:
           "Inquiry delivery is not yet connected. Your inquiry has not been saved or sent. Please return once the property team has completed setup.",
       },
       503,
     );
+  let reference: string | undefined;
+  let saveAttempted = false;
+  let saved = false;
+  let emailAccepted = false;
   try {
     const address = request.headers.get("cf-connecting-ip") || "local-preview";
     const hash = await crypto.subtle.digest(
@@ -95,6 +101,7 @@ export async function POST(request: Request) {
     if (!limit || limit.count > 5)
       return Response.json(
         {
+          saved: false,
           error:
             "You have sent several inquiries recently. Please try again in one hour.",
         },
@@ -118,7 +125,9 @@ export async function POST(request: Request) {
       setting: data.setting,
       budget: data.budget,
     };
-    await e
+    reference = id;
+    saveAttempted = true;
+    const insertion = await e
       .DB!.prepare(
         "INSERT INTO inquiries (id,created_at,name,email,interest,details,status,consent_at,privacy_version) VALUES (?,?,?,?,?,?,?,?,?)",
       )
@@ -134,11 +143,12 @@ export async function POST(request: Request) {
         "2026-10-23",
       )
       .run();
+    if (insertion.success === false) throw new Error("Inquiry save was not confirmed.");
+    saved = true;
     const text = Object.entries(details)
       .filter(([k]) => k !== "consent")
       .map(([k, v]) => `${k}: ${v}`)
       .join("\n");
-    let delivered = false;
     try {
       const response = await fetch("https://api.resend.com/emails/batch", {
         method: "POST",
@@ -164,31 +174,64 @@ export async function POST(request: Request) {
         ]),
         signal: AbortSignal.timeout(15000),
       });
-      delivered = response.ok;
+      emailAccepted = response.ok;
     } catch {
-      delivered = false;
+      emailAccepted = false;
     }
-    await e
+    const statusUpdate = await e
       .DB!.prepare("UPDATE inquiries SET status = ? WHERE id = ?")
-      .bind(delivered ? "email_accepted" : "email_failed", id)
+      .bind(emailAccepted ? "email_accepted" : "email_failed", id)
       .run();
-    if (!delivered)
+    if (statusUpdate.success === false) throw new Error("Inquiry status update was not confirmed.");
+    if (!emailAccepted)
       return reply(
         {
+          saved: true,
+          reference: id,
+          emailAccepted: false,
+          message: "Your inquiry has been saved, but email delivery could not be confirmed.",
           error: `Your inquiry has been saved (reference ${id}), but email delivery could not be confirmed. Please do not submit it again. The property team must check the inquiry database and retry the notification.`,
         },
         502,
       );
     return reply({
+      saved: true,
+      emailAccepted: true,
       message:
         "Thank you for reaching out to PARMA by Nibha. We’ve received your inquiry and look forward to connecting with you.",
       reference: id,
     });
   } catch {
+    if (saved)
+      return reply(
+        {
+          saved: true,
+          reference,
+          emailAccepted,
+          message: emailAccepted
+            ? "Your inquiry has been saved. The email service accepted the notifications, but we could not update its delivery status."
+            : "Your inquiry has been saved, but email delivery could not be confirmed.",
+          error: emailAccepted
+            ? `Your inquiry has been saved (reference ${reference}) and the email service accepted the notifications, but we could not update its delivery status. Please do not submit it again. This is not a confirmed reservation.`
+            : `Your inquiry has been saved (reference ${reference}), but email delivery could not be confirmed. Please do not submit it again. This is not a confirmed reservation.`,
+        },
+        502,
+      );
+    if (saveAttempted)
+      return reply(
+        {
+          saved: null,
+          reference,
+          message: "We could not confirm whether your inquiry was saved.",
+          error: `We could not confirm whether your inquiry was saved (reference ${reference}). Please do not submit it again until the property team has checked this reference. This is not a confirmed reservation.`,
+        },
+        500,
+      );
     return reply(
       {
+        saved: false,
         error:
-          "We could not finish processing your inquiry. Delivery has not been confirmed. Please try again later.",
+          "Your inquiry has not been saved or sent. Please try again later.",
       },
       500,
     );
