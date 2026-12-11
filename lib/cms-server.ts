@@ -18,6 +18,8 @@ export type CmsEnv = {
   ACTIVITIES_PREVIEW?: string;
   ESTATE_MAP_PREVIEW?: string;
   FOUNDER_PREVIEW?: string;
+  COMMUNITY_PREVIEW?: string;
+  COMMUNITY_MEMORY?: string;
 };
 export const runtime = () => env as unknown as CmsEnv;
 export const tables: Record<Resource, string> = {

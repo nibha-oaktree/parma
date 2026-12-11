@@ -1,3 +1,5 @@
+import { CommunityOpening, CommunityStory, CommunityInvitation } from "@/components/living-community";
+import { hasFounderStory } from "@/lib/founder-story";
 import { publishedOne } from "@/lib/cms-server";
 import { creativeDefaults } from "@/lib/creative-content";
 import { ConceptSection, WellnessVision } from "@/components/creative-sections";
@@ -12,7 +14,6 @@ import {
   PageHero,
   Button,
   ContactSection,
-  Photo,
 } from "@/components/site-sections";
 import { Reveal } from "@/components/estate-ui";
 import { InquiryForm } from "@/components/inquiry-form";
@@ -38,20 +39,27 @@ export default async function Experience({
   const p = pages[section];
   if (!p) notFound();
   const narrative = { ...creativeDefaults, ...((await publishedOne("homepage", "home")) || {}) };
+  const community = section === "create" || section === "gather" ? section : null;
+  const founder = hasFounderStory(narrative);
   return (
     <>
-      <PageHero
+      {community ? (
+        <>
+          <CommunityOpening chapter={community} />
+          <CommunityStory chapter={community} founder={founder} />
+        </>
+      ) : <PageHero
         eyebrow={p.eyebrow}
         title={p.title}
         intro={p.intro}
         image={p.image}
-      />
-      <section className="section-pad">
+      />}
+      <section className="section-pad" id={community ? "spaces" : undefined}>
         <Reveal className="feature-intro">
           <div>
-            <span className="eyebrow">YOUR PARMA by Nibha EXPERIENCE</span>
+            <span className="eyebrow">{community ? "Spaces & possibilities" : "YOUR PARMA by Nibha EXPERIENCE"}</span>
             <h2>
-              {section === "camp-rv"
+              {community ? p.title : section === "camp-rv"
                 ? "Camp under\nthe Sierra sky."
                 : section === "restore"
                   ? "Make room\nfor stillness."
@@ -135,20 +143,18 @@ export default async function Experience({
               Tell us about your occasion, your people, and the atmosphere
               you’re imagining. We’ll begin with a conversation.
             </p>
-            <Photo src={p.image} alt="Event atmosphere" />
+
           </div>
           <InquiryForm
             defaultInterest="Private Event"
             houses={(await publicResidences()).map((h) => h.name)}
           />
         </section>
-      ) : (
+      ) : section !== "create" && (
         <section className="section-pad dark-section">
           <span className="eyebrow">A LITTLE SPACE CHANGES EVERYTHING</span>
           <h2>
-            {section === "create"
-              ? "Your next chapter\nstarts with an idea."
-              : section === "camp-rv"
+            {section === "camp-rv"
                 ? "A quieter place\nto park or pitch."
                 : "Take your time.\nFind your rhythm."}
           </h2>
@@ -172,7 +178,7 @@ export default async function Experience({
         </section>
       )}
       {section === "gather" && <EventCalendar />}
-      <ContactSection />
+      {community ? <CommunityInvitation founder={founder} /> : <ContactSection />}
     </>
   );
 }

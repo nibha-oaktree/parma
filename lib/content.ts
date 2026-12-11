@@ -196,7 +196,7 @@ export const pages: Record<
       "Where different minds, ideas, and experiences meet. Intimate gatherings, music, workshops, retreats, weddings, and celebrations — each beginning with a conversation.",
     image: photos.gathering,
     interest: "Private Event",
-    cta: "Host your event at PARMA by Nibha",
+    cta: "Ask about a gathering",
     items: [
       [
         "Weddings",
@@ -228,7 +228,7 @@ export const pages: Record<
     eyebrow: "ARTISTS & MAKERS",
     title: "Let imagination\nget its hands dirty.",
     intro:
-      "Wood, metal, thought, and possibility. A place for craftsmanship, artistic experimentation, and ideas that need room to take shape. Workshop access and creative stays are arranged individually.",
+      "Wood, metal, thought, and possibility. A place for craftsmanship, artistic experimentation, and ideas that need room to take shape. Ask about a space or propose a project. Workshop access and creative stays need individual confirmation.",
     image: photos.creative,
     interest: "Creative Workshop",
     cta: "Explore creative opportunities",
@@ -248,7 +248,7 @@ export const pages: Record<
       ],
       [
         "Workshops & collaborations",
-        "Creative workshops, educational gatherings, and collaborative projects by arrangement.",
+        "We welcome proposals for workshops and creative exchanges. A program and dates would need to be agreed together.",
       ],
       [
         "Working safely",

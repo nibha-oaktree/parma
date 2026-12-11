@@ -1,0 +1,107 @@
+.community-opening {
+  --copper: #d5b485;
+  background: radial-gradient(ellipse at 79% 48%, #454e37 0%, transparent 46%), #1d2a23;
+  color: #f5f0e5;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  padding: clamp(140px, 11vw, 185px) 7vw 0;
+  column-gap: 3vw;
+  overflow: hidden;
+}
+.community-gather {
+  --copper: #e7b894;
+  background: radial-gradient(ellipse at 77% 48%, #69483c 0%, transparent 49%), #29211f;
+}
+.community-opening .community-label, .community-label {
+  margin: 0 0 1.7rem;
+  font: 500 .77rem/1.6 var(--sans);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.community-opening .community-label, .community-opening em { color: var(--copper); }
+.community-lead h1 {
+  margin: 0 0 1.8rem;
+  font-size: clamp(3.6rem, 7.35vw, 8.6rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+}
+.community-lead > p:last-child {
+  max-width: 46ch;
+  color: #eee9dd;
+  font-size: clamp(1rem, 1.18vw, 1.2rem);
+  line-height: 1.75;
+  margin: 0;
+}
+.community-plate { width: 100%; max-width: 600px; justify-self: center; color: var(--copper); }
+.community-index {
+  grid-column: 1/-1;
+  margin-top: clamp(42px, 5vw, 88px);
+  display: flex;
+  gap: 1rem 3.8vw;
+  border-top: 1px solid #f5f0e54d;
+  padding: 1.25rem 0;
+  flex-wrap: wrap;
+  font-size: .94rem;
+}
+.community-index a { display: flex; align-items: center; min-height: 44px; }
+.community-index a:last-child { color: var(--copper); margin-left: auto; }
+.community-index a:hover, .community-index a:focus-visible, .community-essay p a { text-decoration: underline; text-underline-offset: .3em; }
+.community-essay, .community-archives, .community-invitation { padding: clamp(64px, 7.5vw, 130px) 7vw; }
+.community-essay {
+  display: grid;
+  grid-template-columns: 1fr 1.04fr;
+  gap: 8vw;
+  border-bottom: 1px solid var(--line);
+}
+.community-essay h2 { max-width: 12ch; }
+.community-essay p:not(.community-label), .community-archives > p:not(.community-label), .community-invitation > p:not(.community-label) {
+  font-size: 1.04rem;
+  line-height: 1.8;
+  max-width: 58ch;
+  color: #44483f;
+}
+.community-essay > div + div p:first-child { font: 400 clamp(1.7rem,2.35vw,2.7rem)/1.24 var(--serif); color: var(--ink); letter-spacing: -.015em; }
+.community-archives { background: #ded7c8; }
+.community-frames {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 2rem 0 0;
+}
+.community-frames li {
+  min-height: clamp(150px, 15vw, 270px);
+  border: 1px solid #a69a85;
+  padding: 1.3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font: 400 clamp(1.75rem,2.3vw,2.8rem)/1.1 var(--serif);
+}
+.community-frames span { font: 500 .75rem/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+.community-frames img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.community-frames figcaption { margin-top: .7rem; overflow-wrap: anywhere; }
+.community-invitation { text-align: center; background: var(--forest); color: var(--paper); }
+.community-invitation .community-label { color: #dec29d; }
+.community-invitation > p:not(.community-label) { color: inherit; margin-inline: auto; }
+.community-invitation > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2.4rem; }
+.community-invitation .editorial-link:hover { color: #dec29d; }
+@media(max-width: 800px) {
+  .community-opening { grid-template-columns: 1fr; padding-top: 125px; }
+  .community-opening .community-label { max-width: 32ch; margin-bottom: 1.2rem; }
+  .community-lead h1 { font-size: clamp(2.8rem, 12.6vw, 5rem); margin-bottom: 1.3rem; }
+  .community-plate { width: min(62vw, 285px); margin: 1.1rem auto; }
+  .community-index { margin-top: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .3rem .65rem; font-size: .875rem; padding: .8rem 0 1.4rem; }
+  .community-index a:last-child { margin-left: 0; }
+  .community-essay { grid-template-columns: 1fr; gap: 1.8rem; }
+  .community-essay h2 { margin: 0; }
+  .community-frames { grid-template-columns: 1fr 1fr; gap: .65rem; }
+  .community-frames li { padding: .85rem; font-size: 1.45rem; overflow-wrap: anywhere; }
+}
+@media(max-width: 370px) {
+  .community-frames { grid-template-columns: 1fr; }
+}
+.community-essay p.community-review:not(.community-label) { font-size: .875rem; border-left: 2px solid var(--bronze); padding-left: 1rem; }
