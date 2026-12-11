@@ -1,8 +1,11 @@
 # PARMA by Nibha — Project status
 
-Updated: 8 December 2026
+Updated: 11 December 2026
 
 ## Current state
+**Sprint 015 is ready for private owner review.** The integrated candidate includes Create and Gather, the Founder review and earlier integrated work. Version 6 remains the last recorded public release. On 11 December the public inquiry availability check returned `connected=false`. A working contact route remains a launch priority. No deployment was made.
+
+### Previous milestones
 Pre-launch website. Owner accepted Sprint 001 and authorized Sprint 002 on 8 December 2026. Sprint 002 is complete: prioritized issues and the markdown roadmap below establish GitHub product tracking. Sprint 003 identified an inquiry recovery defect, and Sprint 004 implemented and verified the repair in a draft PR. Sprint 005 reproduced the inquiry flow on isolated Workers/D1 and verified inbox access. Issue #1 remains open for owner review and live delivery verification. Nibha explicitly authorized publication of the accepted Sprint 001 cinematic homepage on 8 December 2026. Version 6 is published and publicly verified at the existing PARMA URL. Inquiry delivery remains disconnected. Sprint 008 Contact improvements passed local verification and are ready for owner review in draft PR #11. Nibha accepted Sprints 004 and 005 for their verified local scope only on 8 December 2026. Sprint 006 has a private gallery preview ready for review. Sprint 007 verified the gallery preparation locally. The final photo edit awaits owner selection and rights confirmation. Sprint 009 Beyond PARMA is ready for owner review on a feature branch. Sprint 010’s estate map artistic concept is ready for owner review. Guest-map geography and access are pending in #12. Sprint 011 Old Souls & Wild Hearts is ready for owner review on a branch based on Sprint 009. Sprint 012 Explore the Sierra is ready for owner review on a branch based on Sprint 011. Sprint 013 brings those website improvements and the inquiry draft into one review-only branch. Sprint 014 adds a private first-person founder page for editorial approval on a branch based on the integration.
 
 ## Existing features
@@ -56,11 +59,11 @@ P1 = pre-launch verification/content blockers; P2 = CMS configuration and creati
 | 3 | P1 | [Property facts, offerings and policy copy](https://github.com/nibha-oaktree/parma/issues/3) | Awaiting owner input | Confirmed public facts and policy decisions |
 | 4 | P1 | [CMS access, drafts and persistence](https://github.com/nibha-oaktree/parma/issues/4) | Backlog | Other CMS workflow and permissions checks remain |
 | 5 | P2 | [Saved CMS hero photograph](https://github.com/nibha-oaktree/parma/issues/5) | Backlog | Isolated reproduction; approval before changing owner content |
-| 6 | P2 | [Authentic Life at PARMA gallery](https://github.com/nibha-oaktree/parma/issues/6) | Sprint 007 preparation verified locally | Owner photo selection, rights confirmation and missing scenes |
+| 6 | P2 | [Authentic Life at PARMA gallery](https://github.com/nibha-oaktree/parma/issues/6) | Gallery preparation verified locally. Sprint 015 archive layout ready for review | Owner photo selection, usage rights and archive credits |
 | 7 | P2 | [Homepage video, brand-film/reel and destination snippets](https://github.com/nibha-oaktree/parma/issues/7) | Backlog | Owner-selected footage and creative approval |
 | 8 | P3 | [The Living Landscape / Beyond PARMA](https://github.com/nibha-oaktree/parma/issues/8) | Regional guide, Gold Country and Activities preview ready for owner review | Approve copy and photographs. Regional map and directory expansion remain in discovery. |
-| 9 | P3 | [Seasonal events](https://github.com/nibha-oaktree/parma/issues/9) | Later backlog | Confirmed event details; use existing CMS |
-| 10 | P3 | [Healing Earth](https://github.com/nibha-oaktree/parma/issues/10) | Future discovery | Owner offering/claims decisions |
+| 9 | P3 | [Seasonal events](https://github.com/nibha-oaktree/parma/issues/9) | Create and Gather ready for review. Community programming remains in discovery | Confirmed event details and permissions. Use existing CMS |
+| 10 | P3 | [Healing Earth](https://github.com/nibha-oaktree/parma/issues/10) | Future discovery, including the sweat lodge concept | Owner decisions on offerings, permissions and safety |
 | 11 | P3 | [Hand-illustrated estate map](https://github.com/nibha-oaktree/parma/issues/12) | Concept ready for owner review | Verified overhead base; owner-approved labels and guest access |
 | 12 | P2 | [Meet the Founder](https://github.com/nibha-oaktree/parma/issues/13) | Private draft ready for owner review | Nibha’s verified story, previous mushroom project details and approved photos |
 | 13 | P2 | [Bring Your Own Adventure arrangements](https://github.com/nibha-oaktree/parma/issues/14) | Backlog | Owner-confirmed access, capacity and restrictions. Dirt biking remains in discovery. |
@@ -249,6 +252,19 @@ Related issue [#13](https://github.com/nibha-oaktree/parma/issues/13).
 - Review branch [`codex/sprint-014-meet-the-founder`](https://github.com/nibha-oaktree/parma/tree/codex/sprint-014-meet-the-founder), exact [commit `aad2b89c89684ab9485633bdc37869000c438200`](https://github.com/nibha-oaktree/parma/commit/aad2b89c89684ab9485633bdc37869000c438200), based on integrated Sprint 013 `5d784ed7cc16e9bb76a7fb14ae2a3ed78a9488c6`. The cinematic hero source and approved asset were preserved. No website deployment or production CMS edit occurred.
 
 **Owner review pending:** Confirm the timeline, lake age and water source, connection between lakes, cause and scope of the damage, rehabilitation credits, wildlife chronology, festival and collaboration details, the prior mushroom project, and photo rights. Confirm which current activities may be described publicly. Sweat lodges remain a future idea. Dirt biking is recorded for future review in [#14](https://github.com/nibha-oaktree/parma/issues/14).
+
+## Sprint 015 — The Living Community of PARMA (11 December 2026)
+
+**Ready for Nibha’s review.** No matching implementation was found in the active workspace or the GitHub branches. Work resumed from Sprint 014 `aad2b89` with the subsequent project record from main `f8cfe93`. The earlier integrated candidate, existing branches and draft PR #11 remain intact.
+
+- [Review branch](https://github.com/nibha-oaktree/parma/tree/codex/sprint-015-living-community) at [`623fd6436363765359d1a4be552cbfa4a6e9cb91`](https://github.com/nibha-oaktree/parma/commit/623fd6436363765359d1a4be552cbfa4a6e9cb91).
+- Create introduces *For the Hearts That Dare* and *The Creative Collective*. Gather introduces *Music Beyond Borders* and *The PARMA Archives*. Both invite community ideas through the existing Contact route. The facilities, event calendar, guest inquiry handling and approved homepage remain in place.
+- Archive selection uses up to six public, featured images with alt text from the CMS category COMMUNITY and album PARMA Archives. Artist history awaiting confirmation, six empty media placements, the Founder draft and the estate illustration are confined to the private review. No new photographs, films, bookings or public program dates were added.
+- Verified a locked dependency install, Vinext build, TypeScript, CMS, creative, brand and regional tests. After building, run `node scripts/test-community.mjs` to check both ordinary and review modes with disposable records. The checks cover archive inclusion, private and unfeatured exclusions, missing alt text, wrong albums, video exclusion, withdrawal, anonymous admin denial, community links and disconnected delivery.
+- The isolated site served the homepage and 13 guest routes. The Founder page returned 404 before enabling the complete local fixture. The private preview showed all five chapters. Browser checks covered Create and Gather at 1440, 390 and 320 CSS pixels with no horizontal overflow. Tested the mobile transition from Create to Gather, archive jumps, the Contact notice and the 2400px aerial. Desktop and mobile captures and the loopback preview were returned privately to Nibha.
+- [#6](https://github.com/nibha-oaktree/parma/issues/6) tracks archive permissions. [#9](https://github.com/nibha-oaktree/parma/issues/9) tracks possible residencies, international collaborations, music and sound, creative workshops and community participation. [#10](https://github.com/nibha-oaktree/parma/issues/10) tracks future sweat lodge considerations. Dirt biking is already tracked in [#14](https://github.com/nibha-oaktree/parma/issues/14). These are planning items only.
+
+**Before release** — Confirm founder and festival wording, permissions and archive selections. Resolve guest contact in [#1](https://github.com/nibha-oaktree/parma/issues/1). Review the legacy hostname in page metadata and structured data against the current public URL as part of [#3](https://github.com/nibha-oaktree/parma/issues/3). Property facts, policies, production CMS checks and separate launch approval remain outstanding. No production data was edited, no email was sent, and no website code was merged into main.
 
 ## Outstanding tasks
 1. Review the private shortlist and identify the approved photographs and their website usage rights. This is the remaining dependency for the Sprint 007 gallery edit.
