@@ -1351,7 +1351,13 @@ footer {
 .contact-page-grid {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
-  gap: 10%;
+  grid-template-rows: min-content 1fr;
+  column-gap: 10%;
+}
+.contact-form-region {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  min-width: 0;
 }
 .contact-page h1 {
   font-size: clamp(64px, 6vw, 90px);
@@ -1360,10 +1366,38 @@ footer {
 .contact-page .inquiry-form {
   background: #e8eade;
 }
-.contact-page .contact-aside {
-  position: sticky;
-  top: 120px;
+.contact-page .inquiry-availability {
   align-self: start;
+  padding: clamp(24px, 5vw, 56px);
+}
+.contact-page .inquiry-availability-status {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+.contact-page .inquiry-availability-status h2 {
+  margin: 0 0 16px;
+  font-size: clamp(34px, 4vw, 54px);
+  line-height: 1.05;
+}
+.contact-page .inquiry-availability-status p {
+  margin: 0 0 12px;
+}
+.contact-page .inquiry-availability .contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 22px;
+  overflow-wrap: anywhere;
+}
+.contact-page .inquiry-availability .contact-details a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
 }
 .contact-aside > p {
   font-size: 13px;
@@ -1715,13 +1749,16 @@ footer {
   }
   .contact-page-grid {
     grid-template-columns: 1fr;
-    gap: 40px;
+    grid-template-rows: none;
+    gap: 32px;
   }
-  .contact-page .contact-aside {
-    position: static;
+  .contact-form-region {
+    grid-column: auto;
+    grid-row: auto;
   }
-  .contact-context {
+  .contact-page .contact-context {
     max-width: 550px;
+    margin-top: 0;
   }
   .event-form-section {
     grid-template-columns: 1fr;

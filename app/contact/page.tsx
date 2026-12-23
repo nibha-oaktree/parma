@@ -25,42 +25,36 @@ export default async function Contact() {
           </span>
           <h1>{String(narrative.invitationTitle)}</h1>
           <p>{String(narrative.invitationText)}</p>
-          <div className="contact-context">
-            <TreePine size={35} strokeWidth={1} />
-            <span className="eyebrow" style={{ marginTop: 20 }}>
-              FIND US IN THE FOOTHILLS
-            </span>
-            <p>
-              {String(settings.location)}
-              <br />
-              Sierra Nevada foothills.
-              <br />
-              Exact address and arrival details are confirmed directly.
-            </p>
-            <span className="eyebrow">A NOTE BEFORE YOU INQUIRE</span>
-            <p>
-              Rates, availability, house specifications, and event arrangements
-              are confirmed individually. Sending an inquiry does not reserve a
-              stay or event.
-            </p>
-            <div className="contact-details">
-              {settings.email && (
-                <a href={`mailto:${settings.email}`}>
-                  {String(settings.email)}
-                </a>
-              )}
-              {settings.phone && (
-                <a
-                  href={`tel:${String(settings.phone).replace(/[^+0-9]/g, "")}`}
-                >
-                  {String(settings.phone)}
-                </a>
-              )}
-              <SocialLinks profiles={profiles} />
-            </div>
+        </div>
+        <div className="contact-form-region">
+          <InquiryForm
+            houses={(await publicResidences()).map((h) => h.name)}
+            publicContact={{
+              email: String(settings.email || ""),
+              phone: String(settings.phone || ""),
+            }}
+          />
+        </div>
+        <div className="contact-context">
+          <TreePine size={35} strokeWidth={1} />
+          <span className="eyebrow" style={{ marginTop: 20 }}>
+            FIND US IN THE FOOTHILLS
+          </span>
+          <p>
+            {String(settings.location)}
+            <br />
+            Exact address and arrival details are confirmed directly.
+          </p>
+          <span className="eyebrow">A NOTE BEFORE YOU INQUIRE</span>
+          <p>
+            Rates, availability, house specifications, and event arrangements
+            are confirmed individually. Sending an inquiry does not reserve a
+            stay or event.
+          </p>
+          <div className="contact-details">
+            <SocialLinks profiles={profiles} />
           </div>
         </div>
-        <InquiryForm houses={(await publicResidences()).map((h) => h.name)} />
       </div>
     </section>
   );
