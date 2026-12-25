@@ -20,6 +20,7 @@ export type CmsEnv = {
   FOUNDER_PREVIEW?: string;
   COMMUNITY_PREVIEW?: string;
   COMMUNITY_MEMORY?: string;
+  SEASONS_PREVIEW?: string;
 };
 export const runtime = () => env as unknown as CmsEnv;
 export const tables: Record<Resource, string> = {

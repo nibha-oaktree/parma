@@ -1,3 +1,4 @@
+import { seasonalReview, SeasonalPlate } from "@/components/seasonal-archive";
 import Link from "@/components/site-link";
 import type { Metadata } from "next";
 import { photos, inquiryHref } from "@/lib/content";
@@ -42,7 +43,8 @@ export default function Stay() {
         eyebrow="STAY"
         title={"Settle into\nsomething different."}
         intro="Five private residences. A weekend, a season, or a gathering of your favorite people. Find your own rhythm at PARMA by Nibha."
-        image={photos.cabin}
+        image={seasonalReview() ? "/_review/seasons/house-1200.webp" : photos.cabin}
+        imageAlt={seasonalReview() ? "Snow around a house and a spreading tree, from the estate archive" : undefined}
       />
       <section className="section-pad">
         <Reveal>
@@ -56,6 +58,7 @@ export default function Stay() {
             full details are available.
           </p>
         </Reveal>
+        {seasonalReview() && <SeasonalPlate slot="kitchen" caption="An evening in the kitchen. From the private archive." />}
         <ResidenceCards />
         <div className="camp-stay-callout">
           <div>

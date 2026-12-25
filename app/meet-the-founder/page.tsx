@@ -1,3 +1,5 @@
+import { seasonalReview } from "@/components/seasonal-archive";
+import { SeasonalImage } from "@/components/seasonal-photos";
 import { notFound } from 'next/navigation';
 import { EditorialText } from '@/components/creative-sections';
 import { SiteImage } from '@/components/site-image';
@@ -41,7 +43,7 @@ export default async function Founder() {
             <h1 id="founder-title">It Began with a Lake</h1>
             <p className="founder-deck">The story of how I came to PARMA, what the land taught me, and the people I hope will make something here with me.</p>
           </div>
-          {review && <Placement>Nibha’s portrait</Placement>}
+          {review && (seasonalReview() ? <div className="season-portrait"><SeasonalImage slot="founder" /><p>Private portrait study · Identity and permission pending</p></div> : <Placement>Nibha’s portrait</Placement>)}
         </div>
       </header>
 

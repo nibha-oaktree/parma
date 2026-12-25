@@ -1,3 +1,4 @@
+import { seasonalReview, SeasonalPlate } from "@/components/seasonal-archive";
 import { publishedOne, runtime } from "@/lib/cms-server";
 import { creativeDefaults } from "@/lib/creative-content";
 import { PhilosophySection, HealingSection } from "@/components/creative-sections";
@@ -20,7 +21,8 @@ export default async function Estate() {
         eyebrow="THE ESTATE"
         title={"25 acres.\nA world of your own."}
         intro="A private nature estate in the Sierra Nevada foothills. A landscape for living, making, gathering, and simply being."
-        image={photos.forest}
+        image={seasonalReview() ? "/_review/seasons/estate-1200.webp" : photos.forest}
+        imageAlt={seasonalReview() ? "Evergreens reflected in the lake on a still morning" : undefined}
       />
       <section className="section-pad">
         <Reveal className="feature-intro">
@@ -38,6 +40,7 @@ export default async function Estate() {
             spaces to gather and create. Existing facilities, access, and any proposed experiences are confirmed individually.
           </p>
         </Reveal>
+        {seasonalReview() && <SeasonalPlate slot="water" caption="December at the water’s edge." />}
         <FacilityCollection />
         <p className="fineprint">
           25 private acres, five residences, concrete roads throughout the

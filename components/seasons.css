@@ -1,0 +1,101 @@
+body:has(.snow-cover) .navigation:not(.scrolled):not(.is-open) {
+  background:transparent;
+  border-color:#ffffff40;
+  text-shadow:0 1px 7px #08161270;
+}
+body:has(.snow-cover) .nav-inquire {border-radius:0}
+.season-print,.season-print img {display:block;width:100%;height:100%;object-fit:cover}
+.snow-cover {
+  position:relative; isolation:isolate; overflow:hidden; color:#fffdf5;
+  background:#303d3b; height:100svh; min-height:640px; max-height:1300px;
+}
+.snow-frame,.snow-cover:after {position:absolute;inset:0;z-index:-1}
+.snow-frame img {object-position:50% 61%}
+.snow-cover:after {
+  content:"";background:linear-gradient(180deg,rgba(10,22,24,.58),transparent 29%,transparent 75%,rgba(13,24,23,.56)),
+    linear-gradient(105deg,rgba(10,19,19,.58),rgba(25,34,34,.25) 40%,transparent 73%);
+}
+.snow-cover .snow-title {position:absolute;left:6.8%;top:27%;width:86%}
+.snow-title h1 {
+  font-family:var(--serif);font-size:clamp(64px,min(7.25vw,11.8svh),130px);
+  letter-spacing:-.045em;line-height:1;margin:22px 0 35px;color:inherit;font-weight:400;
+}
+.snow-title h1 em {color:#fff7e7;font-weight:400}
+.folio-note,.snow-scroll {
+  font-family:var(--sans);font-size:.76rem;letter-spacing:.18em;line-height:1.55;
+  text-transform:uppercase;font-weight:500;color:inherit;
+}
+.snow-title .folio-note {margin:0;display:flex;align-items:center;gap:14px;color:white}
+.snow-title .folio-note span {font-size:25px;letter-spacing:0;line-height:1}
+.snow-action {
+  background:#faf7ec;color:#213128;display:inline-flex;gap:24px;align-items:center;
+  min-height:50px;padding:13px 25px;border-radius:40px;font-size:.96rem;
+  transition:background .25s;
+}
+.snow-action:hover {background:#eedabc}
+.snow-foot {position:absolute;bottom:4.7%;left:6.8%;right:6.8%;display:flex;align-items:center;justify-content:space-between}
+.snow-control,.snow-control>span,.snow-scroll {display:flex;align-items:center;gap:12px}
+.snow-control>span {font-size:.85rem;letter-spacing:.12em;margin-right:14px;font-variant-numeric:tabular-nums}
+.snow-control i,.snow-scroll span {height:1px;width:60px;background:currentColor;opacity:.78}
+.snow-scroll {font-size:.7rem;min-height:44px}
+.snow-control button,.season-viewer button {border-radius:50%;width:48px;height:48px;border:1px solid #fff9;display:grid;place-items:center;background:#17251e22;color:white}
+.snow-control button:hover,.season-viewer button:hover {background:#faf7ec;color:var(--forest)}
+.winter-letter,.winter-company,.folio {padding:clamp(70px,8vw,148px) 7vw;background:var(--paper);color:var(--ink);scroll-margin-top:68px}
+.winter-letter,.winter-company {display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:7vw}
+.winter-letter .season-print {aspect-ratio:5/6}
+.winter-company {grid-template-columns:1.1fr 1fr .75fr;gap:4vw;background:var(--deep);color:var(--paper)}
+.winter-company .season-print {aspect-ratio:4/5}
+.winter-company .season-print:last-child {align-self:end;aspect-ratio:1;margin-bottom:-12vw}
+.winter-letter h2,.winter-company h2,.folio h2,.folio h1 {font:400 clamp(48px,5.7vw,94px)/1.05 var(--serif);letter-spacing:-.035em;color:inherit;margin:24px 0}
+.winter-letter p,.winter-company p {color:inherit;font-size:1.1rem;max-width:40ch;margin:0 0 20px}
+.folio-heading {max-width:1000px}
+.folio-page {padding-top:clamp(146px,15vw,210px)}
+.album-switch {display:flex;gap:clamp(14px,4vw,70px);border-bottom:1px solid var(--line);margin:24px 0 36px}
+.album-switch button {background:none;border:0;border-bottom:2px solid transparent;color:#595e53;padding:12px 0;font-size:1rem;min-height:48px}
+.album-switch button[aria-pressed=true],.album-switch button:hover {border-bottom-color:var(--ink);color:var(--ink)}
+.album-spread {display:grid;grid-template-columns:1.32fr 1fr;gap:clamp(28px,4vw,72px);align-items:start}
+.album-spread figure:first-child:nth-last-child(3) {grid-row:span 2}
+.album-spread figure:first-child:nth-last-child(3) button {aspect-ratio:4/5}
+.album-spread figure:only-child {grid-column:1/-1}
+.album-spread button {display:block;position:relative;background:#30372d;width:100%;aspect-ratio:4/3;border:0;padding:0;overflow:hidden;cursor:zoom-in}
+.album-spread button svg {position:absolute;right:15px;bottom:15px;color:white;filter:drop-shadow(1px 1px 3px #131710)}
+.album-spread img {transition:transform .6s ease}
+.album-spread button:hover img {transform:scale(1.025)}
+.album-spread figcaption,.seasonal-plate figcaption,.season-portrait p {font-family:var(--serif);font-style:italic;line-height:1.3;font-size:clamp(20px,1.7vw,30px);margin:12px 0 0;color:inherit}
+.folio-page>a {margin-top:50px}
+.seasonal-plate {width:100%;margin:40px 0 60px}
+.seasonal-plate .season-print {height:clamp(270px,48vw,750px)}
+.season-portrait .season-print {aspect-ratio:4/5;height:auto}
+.season-portrait p {font:normal .875rem/1.6 var(--sans);color:#eee5d6}
+.season-viewer {margin:auto;border:0;background:#141a16;color:white;width:100vw;max-width:100%;height:100dvh;max-height:100dvh;padding:65px 4% 20px}
+.season-viewer::backdrop {background:#111}
+body:has(.season-viewer[open]) {overflow:hidden}
+.season-viewer .season-print {height:calc(100dvh - 160px)}
+.season-viewer img {object-fit:contain}
+.season-viewer .season-close {position:absolute;top:12px;right:4%}
+.season-viewer>div {display:flex;align-items:center;justify-content:space-between;text-align:center;gap:14px;max-width:720px;margin:14px auto 0}
+.season-viewer button {flex:none}
+.season-viewer span {font:italic 1.35rem/1.2 var(--serif)}
+@media(max-width:760px){
+  .snow-cover {min-height:650px}
+  .snow-cover .snow-title {top:21%;left:6%;width:90%}
+  .snow-frame img {object-position:38% center}
+  .snow-cover:after {background:linear-gradient(180deg,#0b1b20a8,#0f1e2566 37%,transparent 61%,#14212418 71%,#0f191cc7)}
+  .snow-title h1 {font-size:clamp(40px,11.3vw,76px);line-height:1.04;margin:18px 0 25px}
+  .snow-title .folio-note {font-size:.65rem;letter-spacing:.16em}
+  .snow-action {font-size:.91rem;padding:11px 18px;min-height:46px;gap:15px}
+  .snow-scroll {font-size:0;gap:0;width:1px}
+  .snow-scroll span {display:none}
+  .snow-foot {bottom:78px;left:6%;right:6%;justify-content:space-between}
+  .snow-control {width:100%}
+  .snow-control>span {margin-right:auto}
+  .winter-letter,.winter-company,.album-spread {grid-template-columns:1fr;gap:34px}
+  .winter-company .season-print:last-child {width:74%;margin:-60px 0 0 auto}
+  .winter-company>div {grid-row:1}
+  .album-switch {justify-content:space-between;gap:5px}
+  .album-switch button {font-size:.92rem}
+  .album-spread figure:first-child:nth-last-child(3) button {aspect-ratio:1}
+  .season-viewer span {font-size:1.1rem}
+  .seasonal-plate .season-print {height:auto;aspect-ratio:1}
+}
+@media(prefers-reduced-motion:reduce){.album-spread img {transition:none}}

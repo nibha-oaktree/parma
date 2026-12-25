@@ -1,3 +1,4 @@
+import { seasonalReview, SeasonalPlate } from "@/components/seasonal-archive";
 import Link from "@/components/site-link";
 import { SiteImage } from "@/components/site-image";
 import { publicMedia, runtime } from "@/lib/cms-server";
@@ -65,7 +66,8 @@ async function Archives() {
           {Boolean(image.description) && <figcaption>{String(image.description)}</figcaption>}
         </figure>)}
       </div>}
-      {review && !images.length && <ul className="community-frames">
+      {seasonalReview() && <SeasonalPlate slot="gathering" caption="A few friends under the trees. From the community album." />}
+      {review && !seasonalReview() && !images.length && <ul className="community-frames">
         {placements.map(label => <li key={label}><span>Private placement</span>{label}</li>)}
       </ul>}
       {!review && !images.length && <p>We’ll share only the pieces that artists and guests give us permission to show.</p>}

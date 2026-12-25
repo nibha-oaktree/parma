@@ -1,3 +1,4 @@
+import { seasonalReview, SeasonsGallery } from "@/components/seasonal-archive";
 import { ManagedGallery } from "@/components/public-cms";
 import type { Metadata } from "next";
 import { Gallery } from "@/components/estate-ui";
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
     "Explore a visual moodboard for PARMA by Nibha: nature, private residences, camping, wellness, events, and creative spaces. Estate photography coming soon.",
 };
 export default async function GalleryPage() {
+  if (seasonalReview()) return <><SeasonsGallery standalone /><ContactSection /></>;
   const media = await ManagedGallery();
   return (
     <>
