@@ -394,13 +394,13 @@ export const homepageDefault: ContentData = {
   ...creativeDefaults,
   headline: "What if it could\nbe different?",
   subtitle: "An evolving world of nature, art, ideas, and human connection.",
-  positioning: "A LIVING EXPERIMENT",
+  positioning: "A home for curious minds.",
   heroImage: "/estate-media/DJI_0236-HDR-2400.jpg",
   heroVideo: "",
   introTitle:
     "Some places are meant to be\ndiscovered, not defined.",
   introText:
-    "Where wilderness meets imagination. Where old things find new purpose. Where conversations wander, ideas take shape, and the ordinary begins to feel unfamiliar.\n\nA place to question, create, restore, and belong.",
+    "Where wilderness meets imagination. Where conversations wander, ideas take shape, and the ordinary begins to feel unfamiliar.\n\nA place to question, create, restore, and belong.",
   primaryLabel: "Enter the estate",
   primaryUrl: "/estate",
   secondaryLabel: "Our way of thinking",
@@ -414,7 +414,7 @@ Restore | An invitation to slow down, reconnect, and renew. | /restore | `,
 };
 export const settingsDefault: ContentData = {
   name: "PARMA by Nibha",
-  tagline: "A LIVING EXPERIMENT",
+  tagline: "A home for curious minds.",
   email: "",
   phone: "",
   location: "Sierra Nevada foothills, near Nevada City, California",

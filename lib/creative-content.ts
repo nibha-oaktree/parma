@@ -3,7 +3,7 @@ import { nearbyDefaults } from './nearby-content';
 export const creativeDefaults = {
   ...nearbyDefaults,
   philosophyTitle: 'A way of thinking.\nA world in the making.',
-  philosophyText: 'PARMA takes its name from permaculture, not the Italian city. Its ethics — Earth Care, People Care, and Fair Share — offer a way to think about how this place evolves.\n\nHow we work with the land. What we make from what already exists. How we make room for each other. These are questions to live with, rather than a finished set of answers.',
+  philosophyText: 'PARMA takes its name from permaculture — a philosophy of living in harmony with the land. In the wild beauty of the Sierra Nevada foothills, we imagine a place that belongs to the forest, not one carved apart from it.\n\nOur intention is to give more than we take: to work with the raw beauty of nature, create with care, and make room for people, ideas, and possibilities to flourish together.',
   earthCare: 'Working with the land, paying attention to what it needs, and learning as we go.',
   peopleCare: 'Making room for rest, independent thought, shared work, and a sense of belonging.',
   fairShare: 'Considering how resources, knowledge, and opportunities can circulate more generously.',
@@ -15,9 +15,9 @@ export const creativeDefaults = {
   wellnessTitle: 'Nothing to prove.\nRoom to feel.',
   wellnessText: 'Rest can be simple: a quieter morning, time beside the water, an afternoon without a screen. There is room here for solitude, creative expression, and the kind of conversation that helps you feel connected.\n\nSauna, steam, and cold plunge are part of the estate’s infrastructure. Operation, access, and suitability must be confirmed with the property team before making plans.',
   wellnessFuture: 'Digital quiet. Meditation. Movement. Sound and music. Tea rituals, nourishing meals, and creative exploration. These are possibilities for future gatherings, not a currently scheduled program.',
-  founderEnabled: false,
-  founderTitle: 'A note from Nibha.',
-  founderText: '',
+  founderEnabled: true,
+  founderTitle: 'A note from the founder',
+  founderText: 'Restoring a century-old lake taught me more about interconnectedness than any philosophy could have in theory.\n\nRather than imposing our ideas on nature, what if we worked with the intelligence that already exists within it?\n\nThis question continues to shape PARMA — not only in how we approach the land, but also in how we create, collaborate, and coexist.\n\nI see PARMA as an evolving space for people who share that curiosity.',
   founderStoryEnabled: false,
   founderLake: '',
   founderHearts: '',
@@ -27,4 +27,4 @@ export const creativeDefaults = {
   invitationTitle: 'Bring your curiosity.',
   invitationText: 'A stay, an idea, a gathering, a collaboration. Tell us what you are imagining. Guests, artists, makers, practitioners, facilitators, and thoughtful proposals are welcome.',
 };
-export const creativeSections = ['introduction','experiences','philosophy','healing','concept','life','founder','around','contact'];
+export const creativeSections = ['introduction','experiences','philosophy','founder','healing','concept','life','around','contact'];

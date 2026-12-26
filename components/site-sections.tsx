@@ -1,4 +1,4 @@
-import { published, publishedOne } from "@/lib/cms-server";
+import { published, publishedOne, runtime } from "@/lib/cms-server";
 import { publicResidences } from "@/lib/public-content";
 import { isStock, settingsDefault } from "@/lib/cms-shared";
 import { SocialLinks } from "@/components/public-cms";
@@ -172,7 +172,19 @@ export async function ContactSection({ form = false, title, description }: { for
 }
 export async function Footer() {
   const settings = (await publishedOne("settings", "site")) || settingsDefault;
-  const profiles = await published("social");
+  const profiles = [...await published("social")];
+  // Private review only. Leave published profiles and owner visibility controls intact.
+  if (runtime().SEASONS_PREVIEW === "1" && !profiles.some(({ data }) => data.platform === "Instagram")) {
+    profiles.push({
+      id: "review-instagram",
+      data: {
+        name: "@parmabynibha",
+        platform: "Instagram",
+        url: "https://www.instagram.com/parmabynibha/",
+        enabled: true,
+      },
+    });
+  }
   return (
     <footer>
       <div className="footer-top">
