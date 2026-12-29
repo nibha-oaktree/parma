@@ -1,3 +1,4 @@
+import { VisitorLink } from "@/components/visitor-link";
 import { publishedOne, runtime } from "@/lib/cms-server";
 import { site } from "@/lib/content";
 
@@ -23,7 +24,7 @@ export default async function Home() {
       <section className="estate-width estate-lead">
         <h1>25 acres, a lake that came back, and five homes in the Sierra foothills</h1>
         <p>{name} is in {site.location}.</p>
-        <a className="estate-action" href="/estate">See the estate</a>
+        <VisitorLink className="estate-action" href="/estate">See the estate</VisitorLink>
         <img src={aerial} alt="An aerial view of the land and lake at PARMA" fetchPriority="high" />
       </section>
       <div className="estate-wash">
@@ -36,7 +37,7 @@ export default async function Home() {
         <div>
           <h2>It began with an empty lake</h2>
           <p>The lake was dry when we got this land in 2020. We repaired it and waited for the rain.</p>
-          <a className="estate-outline" href="/journal">Read the story</a>
+          <VisitorLink className="estate-outline" href="/journal">Read the story</VisitorLink>
         </div>
       </section>
       <section className="estate-explore">
@@ -47,13 +48,13 @@ export default async function Home() {
               <LandPhoto slot="house" alt="Snow beneath the trees beside a home at PARMA" />
               <h3>Five homes</h3>
               <p>Four two-bedroom houses and The Studio.</p>
-              <a className="estate-outline" href="/stay">See the homes</a>
+              <VisitorLink className="estate-outline" href="/stay">See the homes</VisitorLink>
             </article>
             <article>
               <LandPhoto slot="spring" alt="Sunlight on a shallow stream between trees" />
               <h3>Things to do</h3>
               <p>On the land, and nearby with local friends.</p>
-              <a className="estate-outline" href="/experiences">See experiences</a>
+              <VisitorLink className="estate-outline" href="/experiences">See experiences</VisitorLink>
             </article>
           </div>
         </div>
@@ -61,7 +62,7 @@ export default async function Home() {
       <section className="estate-wash">
         <div className="estate-width estate-hello">
           <h2>Curious about {name.split(" by ")[0]}?</h2>
-          <a className="estate-action" href="/contact">Get in touch</a>
+          <VisitorLink className="estate-action" href="/contact">Get in touch</VisitorLink>
         </div>
       </section>
     </div>

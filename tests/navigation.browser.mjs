@@ -3,7 +3,12 @@
  * Every transition uses a real native click; no DOM click injection or HTTP checks.
  * Only reads production. Local sign-in fixture is explicitly loopback-only.
  */
-export const publicRoutes = ['/', '/estate', '/gather', '/create', '/restore', '/stay', '/journal', '/contact'];
+export const publicRoutes = ['/'];
+export const previousRoutes = [
+  '/estate', '/stay', '/experiences', '/services', '/activities', '/restore', '/wellness',
+  '/create', '/gather', '/camp-rv', '/events', '/gallery', '/journal', '/philosophy',
+  '/meet-the-founder', '/healing-earth', '/around-parma', '/contact', '/privacy', '/terms', '/accessibility',
+];
 export const adminRoutes = ['/admin', ...['homepage','media','residences','facilities','events','journal','social','inquiries','settings','users'].map(x=>`/admin/${x}`)];
 const state = tab => tab.getAXState({emit:false,disableDiffing:true});
 function indexOf(tree, predicate) {
@@ -32,27 +37,24 @@ export async function clickPath(tab,path,{last=false}={}) {
  await tab.click(Number(line.trim().match(/^\d+/)[0]));
  return assertPage(tab,path);
 }
-export async function runPublic(tab,{mobile=false}={}) {
- const results=[];
- for(const path of publicRoutes.filter(p=>p!='/')) {
-  if(mobile) {
-   const tree=await state(tab);
-   await tab.click(indexOf(tree,l=>l.includes('button')&&l.includes('Open menu')));
-   const open=await state(tab);
-   if(!open.includes('Mobile navigation')) throw new Error('Mobile menu failed to open');
-  }
-  await clickPath(tab,path);
-  results.push({path,result:'clicked and rendered'});
-  await tab.back(); await assertPage(tab,'/');
+export async function runPublic(tab, {mobile=false}={}) {
+ const tree = await assertPage(tab, '/');
+ if (mobile) {
+   await tab.click(indexOf(tree, line => line.includes('button') && line.includes('Open menu')));
  }
- for(const path of ['/camp-rv','/gallery','/events','/privacy','/terms','/accessibility']) {
-  await clickPath(tab,path,{last:true}); results.push({path,result:'footer clicked and rendered'});
-  await tab.back(); await assertPage(tab,'/');
+ const menu = await state(tab);
+ if (!menu.includes('Coming next')) throw Error('Missing menu explanation');
+ if (menu.split('\n').some(line => line.includes('link ') &&
+     previousRoutes.some(path => line.includes('Value: ') && line.split('Value: ')[1].split(/[?#\s]/)[0].endsWith(path)))) {
+   throw Error('Hidden page still linked');
  }
- await clickPath(tab,'/contact'); await tab.back(); await assertPage(tab,'/');
- await tab.forward(); await assertPage(tab,'/contact');
- await tab.reload(); await assertPage(tab,'/contact');
- return results;
+ const rows=[];
+ for (const path of previousRoutes) {
+   await tab.goto(new URL(path, await tab.url()).href);
+   await assertPage(tab,'/');
+   rows.push({path,result:'returned to Home'});
+ }
+ return rows;
 }
 export async function signInLocal(tab) {
  const tree=await state(tab);

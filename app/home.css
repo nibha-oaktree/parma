@@ -109,3 +109,27 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
   .estate-home h1 {font-size:clamp(36px,10.7vw,54px)}
   body:has(.estate-mast) {padding-bottom:0}
 }
+
+.estate-pending,.estate-next {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  color:#626661;
+  font:500 15px/1.35 var(--sans);
+  cursor:default;
+}
+.estate-next {color:var(--forest);font-weight:650}
+.estate-pending.estate-action,.estate-pending.estate-outline {
+  background:transparent;
+  color:#626661;
+  border:1px solid #a9aca4;
+}
+.estate-mast nav .estate-pending {font-size:clamp(14px,1.3vw,15px)}
+.estate-mast nav {gap:clamp(13px,1.5vw,22px)}
+.estate-next {white-space:nowrap}
+.estate-mast nav .estate-action {padding-inline:18px}
+.estate-base .estate-pending {color:#575d56}
+.estate-home .estate-pending {font-size:16px}
+@media (max-width:939px) {
+  .estate-mast nav .estate-pending {font-size:17px}
+}

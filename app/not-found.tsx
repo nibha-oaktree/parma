@@ -4,15 +4,9 @@ export default function NotFound() {
     <section className="not-found">
       <div className="legal-banner" />
       <span className="eyebrow">A LITTLE OFF THE PATH / 404</span>
-      <h1>
-        Let’s find
-        <br />
-        your way back.
-      </h1>
-      <p>
-        This page isn’t part of the estate. There’s still plenty to explore.
-      </p>
-      <Button href="/">Return to PARMA by Nibha</Button>
+      <h1>Page not found</h1>
+      <p>This address does not match a page at PARMA.</p>
+      <Button href="/">Return to Home</Button>
     </section>
   );
 }

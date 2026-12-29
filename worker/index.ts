@@ -1,9 +1,27 @@
+import { isPreviousPage, isFinished } from "../lib/visitor-pages";
+import { published } from "../lib/cms-server";
+import { pages } from "../lib/content";
 import { ensureNearbyUpgrade } from '../lib/nearby-upgrade';
 import handler from "vinext/server/fetch-handler";
 import { ensureCreativeUpgrade } from "../lib/creative-upgrade";
 import { ensureBrandUpgrade } from "../lib/brand-upgrade";
 import { runWithConnectorBinding } from "../lib/connector-context";
 import type { ConnectorBinding } from "../lib/connector-contract.mjs";
+
+async function previousDestination(path: string) {
+  if (isFinished(path)) return false;
+  if (isPreviousPage(path)) return true;
+  if (Object.hasOwn(pages, path.slice(1))) return true;
+  const detail = /^\/(stay|events|journal)\/([^/]+)$/.exec(path);
+  if (!detail) return false;
+  const [, section, slug] = detail;
+  if (section === "stay") {
+    return (await published("residences")).some(row => row.id === slug);
+  }
+  return (await published(section === "events" ? "events" : "journal")).some(({ data }) =>
+    data.slug === slug && (section !== "journal" || String(data.date) <= new Date().toISOString().slice(0, 10))
+  );
+}
 
 const worker = {
   fetch(request: Request, env: Cloudflare.Env, ctx: ExecutionContext<{ CONNECTORS?: ConnectorBinding }>) {
@@ -27,11 +45,19 @@ const worker = {
       };
     }
     return runWithConnectorBinding(binding, async () => {
+      // Keep the CMS, owner previews, files and API endpoints on their normal paths.
+      const requested = new URL(request.url).pathname;
+      const path = requested.replace(/\/+$/, "") || "/";
+      if (["GET", "HEAD"].includes(request.method) && await previousDestination(path.replace(/\/index\.html$/, ""))) {
+        return new Response(null, { status: 307, headers: {
+          Location: "/", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex",
+        } });
+      }
       await ensureBrandUpgrade((env as unknown as { DB?: D1Database }).DB);
       await ensureCreativeUpgrade((env as unknown as { DB?: D1Database }).DB);
       await ensureNearbyUpgrade((env as unknown as { DB?: D1Database }).DB);
       const response=await handler.fetch(request,env,ctx);
-      const path=new URL(request.url).pathname;
+
       if(path==='/admin'||path.startsWith('/admin/')||path.startsWith('/api/admin/')){
         const secured=new Response(response.body,response);
         secured.headers.set('Cache-Control','private, no-store, max-age=0');

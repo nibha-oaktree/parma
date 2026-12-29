@@ -1,6 +1,9 @@
 import type { ContentData } from "@/lib/cms-shared";
 import { nav } from "@/lib/content";
 
+import { VisitorLink } from "./visitor-link";
+import { isFinished } from "@/lib/visitor-pages";
+
 const legal = [["Privacy", "/privacy"], ["Terms", "/terms"], ["Accessibility", "/accessibility"]];
 
 function SocialButtons({ links, rail = false }: { links: string[][]; rail?: boolean }) {
@@ -41,7 +44,9 @@ export function Footer({ settings }: { settings: ContentData }) {
         <div className="estate-width">
           <p>{String(settings.location)}</p>
           <nav aria-label="Footer navigation">
-            {[...nav, ...legal].map(([label, href]) => <a href={href} key={label}>{label}</a>)}
+            {[...nav, ...legal.filter(([, path]) => isFinished(path))].map(([label, href]) => (
+              <VisitorLink href={href} key={label}>{label}</VisitorLink>
+            ))}
           </nav>
           <SocialButtons links={links} />
         </div>
