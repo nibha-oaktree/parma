@@ -8,7 +8,6 @@ export const dynamic = "force-dynamic";
 const facts = [["25", "acres"], ["5 acres", "of lake"], ["1 acre", "of koi pond"], ["5", "homes"]];
 const aerial = "/estate-media/DJI_0236-HDR-2400.jpg";
 
-const dryLakeLabel = "AI-generated image";
 const reviewPhotos = "/_review/seasons";
 
 function LandPhoto({ slot, alt }: { slot: string; alt: string }) {
@@ -36,13 +35,10 @@ export default async function Home() {
       <section className="estate-width estate-lake">
         {runtime().SEASONS_PREVIEW === "1" && (
           <div className="estate-comparison">
-            <figure>
-              <img alt={`${dryLakeLabel} of the lake when it was dry`}
-                loading="lazy" src="/_review/lake/before.jpg"
-                srcSet="/_review/lake/before-640.jpg 640w, /_review/lake/before.jpg 1200w"
-                sizes="(max-width: 939px) 86vw, 550px" />
-              <figcaption>{dryLakeLabel}</figcaption>
-            </figure>
+            <img alt="The empty lake bed, recreated"
+              loading="lazy" src="/_review/lake/before.jpg"
+              srcSet="/_review/lake/before-640.jpg 640w, /_review/lake/before.jpg 1200w"
+              sizes="(max-width: 939px) 86vw, 550px" />
             <img
               alt="Evergreens reflected in the lake at PARMA"
               src={`${reviewPhotos}/estate-2200.webp`}

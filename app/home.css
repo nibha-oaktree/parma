@@ -177,8 +177,6 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
 .estate-lake>.estate-comparison {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,32px)}
 .estate-lake:has(.estate-comparison) {grid-template-columns:1fr}
 .estate-lake .estate-comparison + div {align-items:center;text-align:center;padding-bottom:clamp(36px,5vw,72px)}
-.estate-lake figure {margin:0}
-.estate-lake figcaption {margin-top:10px;color:#52564d;font:400 15px/1.5 var(--sans)}
 .estate-land {border-top:1px solid var(--line)}
 .estate-home .estate-land img {aspect-ratio:21/9;margin-top:30px}
 @media(max-width:939px) {
