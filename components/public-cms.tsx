@@ -134,7 +134,7 @@ export function LifeSection({
 }
 export async function FacilityCollection({ group }: { group?: string }) {
   const items = (await published("facilities")).filter(
-    (x) => !group || x.data.group === group,
+    (x) => group ? x.data.group === group : !x.id.startsWith("visit-"),
   );
   return (
     <div className="feature-list">

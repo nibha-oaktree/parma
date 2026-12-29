@@ -1,3 +1,4 @@
+import { collectionIds, illustrations, offerings } from "./offerings";
 import { z } from "zod";
 import { creativeDefaults, creativeSections } from "./creative-content";
 import { residences, pages } from "./content";
@@ -157,13 +158,14 @@ export const fieldSets: Record<Resource, Field[]> = {
     { key: "price", label: "Pricing, only when confirmed" },
   ],
   facilities: [
-    { key: "name", label: "Facility name" },
+    { key: "name", label: "Facility or offering name" },
+    { key: "position", label: "Order within section (lower numbers appear first)", type: "number" },
     { key: "description", label: "Description", type: "textarea" },
     {
       key: "group",
       label: "Public section",
       type: "select",
-      options: ["estate", "restore", "camp-rv", "gather", "create"],
+      options: ["estate", "restore", "camp-rv", "gather", "create", ...collectionIds],
     },
     { key: "image", label: "Featured photograph", type: "media" },
     { key: "gallery", label: "Photographs", type: "gallery" },
@@ -333,9 +335,10 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
     price: text,
   }),
   facilities: z.object({
+    position: num.optional(),
     name: text.min(1),
     description: text,
-    group: z.enum(["estate", "restore", "camp-rv", "gather", "create"]),
+    group: z.enum(["estate", "restore", "camp-rv", "gather", "create", ...collectionIds] as [string, ...string[]]),
     image,
     gallery: z.array(image).max(30),
     amenities: text,
@@ -513,11 +516,11 @@ export function defaults(
       [
         "cultivation",
         "Mushroom cultivation",
-        "Space dedicated to growing mushrooms and cultivation practices.",
+        "Learn how to grow culinary mushrooms, from preparing the growing medium to caring for a crop.",
         "create",
       ],
     ];
-    return list.map(([id, name, description, group]) => ({
+    const existing = list.map(([id, name, description, group]) => ({
       id,
       data: {
         name,
@@ -542,6 +545,16 @@ export function defaults(
         inquiryLabel: "Inquire about this experience",
       },
     }));
+    // Keep the original cultivation record and its permissions on Create.
+    return [...existing, ...offerings.filter(item => item.id !== "cultivation").map((item, index) => ({
+      id: item.id,
+      data: {
+        ...item, position: (index + 1) * 10,
+        image: illustrations[item.id] ? "/illustrations/" + illustrations[item.id][0] + ".jpg" : "",
+        gallery: [], amenities: "", availability: "", rules: "",
+        inquiryLabel: "Ask about this",
+      },
+    }))];
   }
   return [];
 }
@@ -560,7 +573,7 @@ export function blank(resource: Resource): ContentData {
 }
 export const labelFor = (record: ContentRecord) =>
   String(record.draft.name || record.draft.title || record.id);
-export const isStock = (src: string) => src.includes("images.unsplash.com");
+export const isStock = (src: string) => src.includes("images.unsplash.com") || src.startsWith("/illustrations/");
 export function validateForPublish(resource: Resource, data: ContentData) {
   if (resource === "events") {
     if (!data.lawfulConfirmed)

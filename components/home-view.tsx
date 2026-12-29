@@ -1,3 +1,4 @@
+import { VisitBand } from "./visit-guide";
 import { SiteImage } from '@/components/site-image';
 import Link from '@/components/site-link';
 import { Reveal, FAQ } from '@/components/estate-ui';
@@ -38,5 +39,5 @@ export function HomeView({home,life=[]}:{home:ContentData;life?:Record<string,un
   dual:<WellnessVision data={d}/>,gather:<section className="creative-pad creative-gather"><div className="creative-kicker">IN GOOD COMPANY</div><h2>Different minds.<br/>Common ground.</h2><p>Intimate gatherings, music, workshops, retreats, weddings, and cultural exchange. Every arrangement begins with a conversation.</p><Link className="editorial-link" href="/gather">Bring your people</Link></section>,
   faq:<section className="creative-pad"><div className="creative-kicker">A FEW PRACTICAL THINGS</div><h2>Before you find your way here.</h2><FAQ/></section>,
  };
- return <div className="creative-world">{winter ? <WinterCover/> : <CinematicHero data={hero}/>}{(Array.isArray(d.sections)?d.sections:creativeSections).filter(key=>!key.startsWith('!')).map(key=><div className="home-section-wrap" key={key}>{sections[key]}</div>)}</div>;
+ return <div className="creative-world">{winter ? <WinterCover/> : <CinematicHero data={hero}/>}{(Array.isArray(d.sections)?d.sections:creativeSections).filter(key=>!key.startsWith('!')).map(key=><div className="home-section-wrap" key={key}>{sections[key]}{key==="experiences" && <><VisitBand page="services"/><VisitBand page="experiences"/></>}</div>)}</div>;
 }

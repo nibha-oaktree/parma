@@ -934,6 +934,7 @@ function AdminField({
     return (
       <div className="admin-field">
         <span>{field.label}</span>
+        {text.startsWith("/illustrations/") && <small>Illustrative stock · Pexels {text.split("/").pop()?.split(".")[0]} · Replace with an approved image</small>}
         {text && (
           <div className="chosen-media">
             {field.key.toLowerCase().includes("video") ? (

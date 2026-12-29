@@ -201,6 +201,7 @@ export async function Footer() {
         <nav aria-label="Footer navigation">
           {[
             ...nav,
+            ["Restore", "/restore"],
             ["Beyond PARMA", "/around-parma"],
             ["Camp & RV", "/camp-rv"],
             ["Gallery", "/gallery"],

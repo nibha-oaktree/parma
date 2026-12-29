@@ -173,6 +173,7 @@ export function InquiryForm({
     return (
       <div className={`inquiry-form inquiry-availability ${compact ? "compact" : ""}`}>
         <div className="connection-notice inquiry-availability-status" role="status">
+          {interest && <p aria-live="polite">Your interest · <strong>{interest}</strong></p>}
           <h2>{availabilityError ? "We couldn’t check online inquiries." : connected === false ? "Online inquiries are not open yet." : "Checking online inquiries…"}</h2>
           {connected === false || availabilityError ? (
             <>

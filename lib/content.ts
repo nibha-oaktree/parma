@@ -1,3 +1,4 @@
+import { offerings } from "./offerings";
 export const site = {
   name: "PARMA by Nibha",
   origin: "https://parma-nature-estate.nibha-swarup.chatgpt.site",
@@ -5,8 +6,9 @@ export const site = {
   email: "",
 };
 export const nav = [
-  ["Home", "/"], ["The estate", "/estate"], ["Stay", "/stay"],
-  ["Create", "/create"], ["Gather", "/gather"], ["Restore", "/restore"],
+  ["Estate", "/estate"], ["Stay", "/stay"],
+  ["Experiences", "/experiences"], ["Services", "/services"],
+  ["Gather", "/gather"], ["Create", "/create"],
   ["Journal", "/journal"], ["Contact", "/contact"],
 ];
 export const photos = {
@@ -25,7 +27,8 @@ export const photos = {
   nature:
     "https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1400&q=85",
 };
-export const interests = [
+export const interests: string[] = [
+  ...new Set(offerings.filter(item => item.group !== "independent").map(item => item.interest)),
   "Short-Term House Rental",
   "Long-Term House Rental",
   "Entire Estate Rental",

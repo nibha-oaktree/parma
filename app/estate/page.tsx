@@ -2,6 +2,7 @@ import { seasonalReview, SeasonalPlate } from "@/components/seasonal-archive";
 import { publishedOne, runtime } from "@/lib/cms-server";
 import { creativeDefaults } from "@/lib/creative-content";
 import { PhilosophySection, HealingSection } from "@/components/creative-sections";
+import { GardenEntry } from "@/components/visit-guide";
 import { FacilityCollection } from "@/components/public-cms";
 import type { Metadata } from "next";
 import { photos } from "@/lib/content";
@@ -41,6 +42,7 @@ export default async function Estate() {
           </p>
         </Reveal>
         {seasonalReview() && <SeasonalPlate slot="water" caption="December at the water’s edge." />}
+        <GardenEntry />
         <FacilityCollection />
         <p className="fineprint">
           25 private acres, five residences, concrete roads throughout the
