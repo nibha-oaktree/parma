@@ -1,12 +1,69 @@
-import { HomeView } from "@/components/home-view";
-import { publishedOne, publicMedia } from "@/lib/cms-server";
-import { homepageDefault } from "@/lib/cms-shared";
+import { publishedOne, runtime } from "@/lib/cms-server";
+import { site } from "@/lib/content";
+
 export const dynamic = "force-dynamic";
-export default async function Home() {
+
+const facts = [["25", "acres"], ["5 acres", "of lake"], ["1 acre", "of koi pond"], ["5", "homes"]];
+const aerial = "/estate-media/DJI_0236-HDR-2400.jpg";
+
+function LandPhoto({ slot, alt }: { slot: string; alt: string }) {
+  if (runtime().SEASONS_PREVIEW !== "1") return null;
   return (
-    <HomeView
-      home={(await publishedOne("homepage", "home")) || homepageDefault}
-      life={await publicMedia("COMMUNITY")}
-    />
+    <img alt={alt} loading="lazy" src={`/_review/seasons/${slot}-1200.webp`}
+      srcSet={`/_review/seasons/${slot}-640.webp 640w, /_review/seasons/${slot}-1200.webp 1200w`}
+      sizes="(max-width: 900px) 90vw, 520px" />
+  );
+}
+
+export default async function Home() {
+  const settings = await publishedOne("settings", "site");
+  const name = String(settings?.name || site.name);
+  return (
+    <div className="estate-home">
+      <section className="estate-width estate-lead">
+        <h1>25 acres, a lake that came back, and five homes in the Sierra foothills</h1>
+        <p>{name} is in {site.location}.</p>
+        <a className="estate-action" href="/estate">See the estate</a>
+        <img src={aerial} alt="An aerial view of the land and lake at PARMA" fetchPriority="high" />
+      </section>
+      <div className="estate-wash">
+        <dl className="estate-width estate-facts">
+          {facts.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+        </dl>
+      </div>
+      <section className="estate-width estate-lake">
+        <LandPhoto slot="estate" alt="Evergreens reflected in the still lake at PARMA" />
+        <div>
+          <h2>It began with an empty lake</h2>
+          <p>The lake was dry when we got this land in 2020. We repaired it and waited for the rain.</p>
+          <a className="estate-outline" href="/journal">Read the story</a>
+        </div>
+      </section>
+      <section className="estate-explore">
+        <div className="estate-width">
+          <h2>Look around</h2>
+          <div className="estate-pair">
+            <article>
+              <LandPhoto slot="house" alt="Snow beneath the trees beside a home at PARMA" />
+              <h3>Five homes</h3>
+              <p>Four two-bedroom houses and The Studio.</p>
+              <a className="estate-outline" href="/stay">See the homes</a>
+            </article>
+            <article>
+              <LandPhoto slot="spring" alt="Sunlight on a shallow stream between trees" />
+              <h3>Things to do</h3>
+              <p>On the land, and nearby with local friends.</p>
+              <a className="estate-outline" href="/experiences">See experiences</a>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section className="estate-wash">
+        <div className="estate-width estate-hello">
+          <h2>Curious about {name.split(" by ")[0]}?</h2>
+          <a className="estate-action" href="/contact">Get in touch</a>
+        </div>
+      </section>
+    </div>
   );
 }

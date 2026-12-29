@@ -13,7 +13,7 @@ import { ArrowUpRight } from "lucide-react";
 export const metadata: Metadata = {
   title: "Stay — Five Private Residences",
   description:
-    "Explore five private residences at PARMA by Nibha near Nevada City. Inquire about vacation rentals, long-term living, group accommodation, and exclusive estate stays.",
+    "Explore five private residences at PARMA by Nibha in Nevada City, California.",
 };
 const types = [
   [

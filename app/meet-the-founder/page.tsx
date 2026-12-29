@@ -58,7 +58,9 @@ export default async function Founder() {
           <section className="founder-chapter" key={key} id={id} aria-labelledby={index === 0 ? 'founder-title' : `${id}-title`}>
             <div className="founder-copy">
               {index > 0 && <h2 id={`${id}-title`}>{title}</h2>}
-              <EditorialText text={data[key]} />
+              <EditorialText text={key === "founderLake"
+                ? String(data[key]).replace(/^About seven years ago,/, "In 2020,")
+                : data[key]} />
               {key === 'founderSanctuary' && (
                 <ul className="founder-pillars" aria-label="PARMA’s seven pillars">
                   {pillars.map(pillar => <li key={pillar}>{pillar}.</li>)}
@@ -102,7 +104,6 @@ export default async function Founder() {
             )}
             {review && key === 'founderSanctuary' && (
               <div className="founder-placements">
-                <Placement>Nibha’s previous mushroom project · Story and photos pending confirmation</Placement>
               </div>
             )}
           </section>
@@ -111,7 +112,7 @@ export default async function Founder() {
         {review && (
           <aside className="founder-confirmation" aria-labelledby="founder-confirmation-title">
             <h2 id="founder-confirmation-title">Confirm before publication</h2>
-            <p>Check the timeline, lake age and water source, relationships between the lakes, cause and scope of damage, repair credits and wildlife observations. Confirm the past festival details, artist origins, and all image and name permissions. The previous mushroom project needs its own verified details.</p>
+            <p>Check the timeline, lake age and water source, relationships between the lakes, cause and scope of damage, repair credits and wildlife observations. Confirm the past festival details, artist origins, and all image and name permissions.</p>
           </aside>
         )}
         <Link className="editorial-link founder-return" href="/">← Return to PARMA</Link>

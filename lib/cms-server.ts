@@ -2,6 +2,7 @@ import { env } from "cloudflare:workers";
 import { cache } from "react";
 import {
   defaults,
+  settingsDefault,
   type Resource,
   type ContentRecord,
   type ContentData,
@@ -82,7 +83,10 @@ export const published = cache(
   },
 );
 export async function publishedOne(resource: Resource, id?: string) {
-  return (await published(resource)).find((x) => !id || x.id === id)?.data;
+  const row = (await published(resource)).find((x) => !id || x.id === id)?.data;
+  if (resource !== "settings") return row;
+  // Upgrade legacy settings at read time, preserving explicitly cleared profiles.
+  return { ...settingsDefault, ...row, location: settingsDefault.location };
 }
 export async function mediaReferences(id: string) {
   const needle = `/media/${id}`;

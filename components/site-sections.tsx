@@ -1,13 +1,13 @@
-import { published, publishedOne, runtime } from "@/lib/cms-server";
+import { published, publishedOne } from "@/lib/cms-server";
 import { publicResidences } from "@/lib/public-content";
 import { isStock, settingsDefault } from "@/lib/cms-shared";
-import { SocialLinks } from "@/components/public-cms";
+
 import { SiteImage } from "@/components/site-image";
 import Link from "@/components/site-link";
 import { ArrowRight, ArrowUpRight, TreePine } from "lucide-react";
-import { nav, inquiryHref } from "@/lib/content";
+import { inquiryHref } from "@/lib/content";
 import { Reveal } from "./estate-ui";
-import { BrandMark } from "./brand-mark";
+
 import { InquiryForm } from "./inquiry-form";
 export function Button({
   children,
@@ -170,79 +170,5 @@ export async function ContactSection({ form = false, title, description }: { for
         )}
       </div>
     </section>
-  );
-}
-export async function Footer() {
-  const settings = (await publishedOne("settings", "site")) || settingsDefault;
-  const profiles = [...await published("social")];
-  // Private review only. Leave published profiles and owner visibility controls intact.
-  if (runtime().SEASONS_PREVIEW === "1" && !profiles.some(({ data }) => data.platform === "Instagram")) {
-    profiles.push({
-      id: "review-instagram",
-      data: {
-        name: "@parmabynibha",
-        platform: "Instagram",
-        url: "https://www.instagram.com/parmabynibha/",
-        enabled: true,
-      },
-    });
-  }
-  return (
-    <footer>
-      <div className="footer-top">
-        <div>
-          <Link className="footer-brand" href="/">
-            <BrandMark name={String(settings.name)} />
-          </Link>
-          <p>
-            A living creative sanctuary in the
-            <br />
-            Sierra Nevada foothills.
-          </p>
-        </div>
-        <nav aria-label="Footer navigation">
-          {[
-            ...nav,
-            ["Restore", "/restore"],
-            ["Beyond PARMA", "/around-parma"],
-            ["Camp & RV", "/camp-rv"],
-            ["Gallery", "/gallery"],
-            ["Events", "/events"],
-          ].map(([name, url]) => (
-            <Link key={url} href={url}>
-              {name}
-            </Link>
-          ))}
-        </nav>
-        <div className="footer-end">
-          <TreePine size={34} strokeWidth={1} />
-          <p>
-            Question. Create.
-            <br />
-            Restore. Belong.
-          </p>
-        </div>
-      </div>
-      <div className="footer-contact">
-        {settings.email && (
-          <a href={`mailto:${settings.email}`}>{String(settings.email)}</a>
-        )}
-        {settings.phone && (
-          <a href={`tel:${String(settings.phone).replace(/[^+0-9]/g, "")}`}>
-            {String(settings.phone)}
-          </a>
-        )}
-        <SocialLinks profiles={profiles} />
-      </div>
-      <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} {String(settings.name)}. All rights reserved.</span>
-        <div>
-          <Link href="/privacy">Privacy policy</Link>
-          <Link href="/terms">Terms & conditions</Link>
-          <Link href="/accessibility">Accessibility</Link>
-        </div>
-        <span>A PLACE IN PROGRESS.</span>
-      </div>
-    </footer>
   );
 }

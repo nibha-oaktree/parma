@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { site, nav } from "@/lib/content";
+import { nav } from "@/lib/content";
 import { published, publishedOne, runtime } from "@/lib/cms-server";
 import { hasFounderStory } from "@/lib/founder-story";
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -9,6 +9,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     published("journal"),
     publishedOne("homepage", "home"),
   ]);
+  const settings = await publishedOne("settings", "site");
   const paths = new Set([
     "/", "/philosophy", "/healing-earth", "/around-parma", "/activities",
     ...nav.map((x) => x[1]),
@@ -28,7 +29,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       .map((x) => `/journal/${x.data.slug}`),
   ]);
   return [...paths].map((path) => ({
-    url: site.origin + path,
+    url: new URL(String(settings?.webAddress)).origin + path,
     changeFrequency: "weekly" as const,
     priority: path === "/" ? 1 : 0.7,
   }));

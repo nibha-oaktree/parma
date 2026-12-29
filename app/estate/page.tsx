@@ -12,7 +12,7 @@ import { EstateFieldGuide } from "./estate-field-guide";
 export const metadata: Metadata = {
   title: "The Estate",
   description:
-    "Explore 25 private acres near Nevada City: five residences, a five-acre lake, a koi pond, wellness facilities, and creative gathering spaces.",
+    "Explore 25 private acres in Nevada City, California: five residences, a five-acre lake, a koi pond, wellness facilities, and creative gathering spaces.",
 };
 export default async function Estate() {
   const narrative = { ...creativeDefaults, ...((await publishedOne("homepage", "home")) || {}) };

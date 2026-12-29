@@ -7,7 +7,7 @@ import './activities.css';
 
 export const metadata = {
   title: 'Explore the Sierra — Activities & Experiences',
-  description: 'Start in North San Juan on the San Juan Ridge and explore the Sierra foothills, Gold Country, the Lost Sierra, Sierraville and Lake Tahoe from PARMA.',
+  description: 'Start in Nevada City, California and explore the Sierra foothills, Gold Country, the Lost Sierra, Sierraville and Lake Tahoe from PARMA.',
 };
 
 export default async function Activities() {
@@ -23,7 +23,7 @@ export default async function Activities() {
         <PageHero
           eyebrow="ACTIVITIES & EXPERIENCES"
           title="Explore the Sierra"
-          intro="Begin in North San Juan, on the San Juan Ridge in Nevada County, California. Give yourself time for the country around PARMA."
+          intro="Begin in Nevada City, California. Give yourself time for the country around PARMA."
           image="/estate-media/DJI_0236-HDR-2400.jpg"
           imageAlt="Aerial view of PARMA’s lake and surrounding Sierra foothill woodland"
         />

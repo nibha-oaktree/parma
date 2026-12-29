@@ -13,7 +13,7 @@ export const activityCollections: ActivityCollection[] = [
     id: 'life-on-the-ridge',
     title: 'Life on the Ridge',
     season: 'Year-round · check seasonal access',
-    intro: 'Begin close to home in North San Juan. On the San Juan Ridge, a garden visit, a schoolhouse gathering and an afternoon by the Yuba can each set a different pace.',
+    intro: 'Begin in Nevada City, California. On the San Juan Ridge, a garden visit, a schoolhouse gathering and an afternoon by the Yuba can each set a different pace.',
     activities: [
       'Visit Ananda Village and ask about access to Crystal Hermitage Gardens. Check the North Columbia Schoolhouse calendar for arts, storytelling and community events.',
       'Walk through historic North Bloomfield at Malakoff Diggins. Check the park’s recommended approach and current access before leaving.',

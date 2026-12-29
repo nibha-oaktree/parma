@@ -1,7 +1,7 @@
 import { collectionIds, illustrations, offerings } from "./offerings";
 import { z } from "zod";
 import { creativeDefaults, creativeSections } from "./creative-content";
-import { residences, pages } from "./content";
+import { site, residences, pages } from "./content";
 import { founderChapters } from "./founder-story";
 export const resources = [
   "homepage",
@@ -122,15 +122,14 @@ export const fieldSets: Record<Resource, Field[]> = {
   ],
   settings: [
     { key: "stayStatus", label: "Stays", type: "select", options: ["Not open yet", "Open"] },
-    { key: "name", label: "Estate name" },
+    { key: "name", label: "Site name" },
+    { key: "webAddress", label: "Website address", hint: "Full public HTTPS address used for sharing and search." },
+    { key: "instagramUrl", label: "Instagram profile address" },
+    { key: "facebookUrl", label: "Facebook page address" },
+    { key: "whatsappNumber", label: "WhatsApp number", hint: "Include the country code. Leave blank to hide." },
     { key: "tagline", label: "Tagline" },
     { key: "email", label: "Public contact email", type: "email" },
     { key: "phone", label: "Public contact phone" },
-    {
-      key: "location",
-      label: "General location",
-      hint: "Use a general location; do not enter a private street address.",
-    },
     { key: "logo", label: "Logo", type: "media" },
     { key: "favicon", label: "Favicon", type: "media" },
     { key: "seoTitle", label: "Default SEO title" },
@@ -275,6 +274,17 @@ const url = z
   );
 const num = z.union([z.number().finite().min(0).max(100000), z.literal("")]);
 const image = url;
+function socialAddress(host: string) {
+  return text.refine(value => {
+    if (!value) return true;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password &&
+        [host, "www." + host].includes(url.host) && url.pathname !== "/";
+    } catch { return false; }
+  }, "Use a full HTTPS profile link on " + host + ".");
+}
+
 const common = { name: text.optional(), title: text.optional() };
 export const schemas: Record<Resource, z.ZodType<ContentData>> = {
   homepage: z.object({
@@ -315,7 +325,15 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
     tagline: text,
     email: z.union([z.string().email(), z.literal("")]),
     phone: text,
-    location: text,
+    location: text.default(site.location),
+    webAddress: z.string().trim().url().refine(value => {
+      if (!URL.canParse(value)) return false;
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password && url.href === url.origin + "/";
+    }, "Use the public HTTPS address without a page path.").default(site.origin),
+    instagramUrl: socialAddress("instagram.com").default(site.instagram),
+    facebookUrl: socialAddress("facebook.com").default(""),
+    whatsappNumber: text.refine(value => !value || /^\+?[1-9]\d{6,14}$/.test(value.replace(/[ ().-]/g, "")), "Include the country code and phone number.").default(""),
     logo: image,
     favicon: image,
     seoTitle: text,
@@ -419,16 +437,19 @@ Restore | An invitation to slow down, reconnect, and renew. | /restore | `,
 };
 export const settingsDefault: ContentData = {
   stayStatus: "Not open yet",
-  name: "PARMA by Nibha",
+  name: site.name,
+  webAddress: site.origin,
+  instagramUrl: site.instagram,
+  facebookUrl: "",
+  whatsappNumber: "",
   tagline: "A home for curious minds.",
   email: "",
   phone: "",
-  location: "Sierra Nevada foothills, near Nevada City, California",
+  location: site.location,
   logo: "",
   favicon: "",
-  seoTitle: "PARMA by Nibha — What if it could be different?",
-  seoDescription:
-    "An evolving world of nature, art, ideas, and human connection. Explore 25 acres in the Sierra Nevada foothills at PARMA by Nibha.",
+  seoTitle: site.name,
+  seoDescription: site.location,
 };
 export function defaults(
   resource: Resource,

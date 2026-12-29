@@ -1,16 +1,20 @@
 import { offerings } from "./offerings";
+import { BRAND_NAME } from "./brand";
 export const site = {
-  name: "PARMA by Nibha",
+  name: BRAND_NAME,
   origin: "https://parma-nature-estate.nibha-swarup.chatgpt.site",
-  location: "Sierra Nevada foothills, California",
+  location: "Nevada City, California",
+  instagram: "https://www.instagram.com/parmabynibha/",
   email: "",
 };
 export const nav = [
-  ["Estate", "/estate"], ["Stay", "/stay"],
-  ["Experiences", "/experiences"], ["Services", "/services"],
-  ["Gather", "/gather"], ["Create", "/create"],
-  ["Journal", "/journal"], ["Contact", "/contact"],
-];
+  ["The Estate", "/estate"],
+  ["Homes", "/stay"],
+  ["Experiences", "/experiences"],
+  ["Story", "/journal"],
+  ["Get in touch", "/contact"],
+  ["Reservations", "/contact"],
+] as const;
 export const photos = {
   lake: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=85",
   forest:

@@ -44,111 +44,48 @@ export function Reveal({
     </motion.div>
   );
 }
-export function Navigation({
-  openForStays = false,
-  name = "PARMA by Nibha",
-  logo = "",
-  tagline = "A LIVING CREATIVE SANCTUARY",
-}: {
-  openForStays?: boolean;
-  name?: string;
-  logo?: string;
-  tagline?: string;
-}) {
+function MenuLinks({ close }: { close?: () => void }) {
+  return nav.map(([label, href], index) => (
+    <Link key={label} href={href} onClick={close}
+      className={index === nav.length - 1 ? "estate-action" : undefined}>
+      {label}
+    </Link>
+  ));
+}
+
+export function Navigation({ name, logo }: { name: string; logo: string }) {
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
-    const update = () => setScrolled(window.scrollY > 40);
-    update();
-    window.addEventListener("scroll", update, { passive: true });
-    return () => window.removeEventListener("scroll", update);
+    const wide = matchMedia("(min-width: 940px)");
+    const close = () => setOpen(false);
+    wide.addEventListener("change", close);
+    return () => wide.removeEventListener("change", close);
   }, []);
-  useEffect(() => {
-    if (!open) return;
-    const old = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const menu = document.querySelector<HTMLElement>("#mobile-nav");
-    const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-    menu?.querySelector<HTMLElement>("a")?.focus();
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
-      if (e.key === "Tab") {
-        const links = Array.from(
-          menu?.querySelectorAll<HTMLElement>("a") || [],
-        );
-        const first = links[0],
-          last = links[links.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          toggle?.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          toggle?.focus();
-        } else if (document.activeElement === toggle) {
-          e.preventDefault();
-          (e.shiftKey ? last : first)?.focus();
-        }
-      }
-    };
-    window.addEventListener("keydown", escape);
-    return () => {
-      document.body.style.overflow = old;
-      window.removeEventListener("keydown", escape);
-      toggle?.focus();
-    };
-  }, [open]);
   return (
     <>
-      <Link className="skip" href="#main">
-        Skip to content
-      </Link>
-      <header
-        className={`navigation ${scrolled ? "scrolled" : ""} ${open ? "is-open" : ""}`}
-      >
-        <Link className="wordmark" href="/" aria-label="PARMA by Nibha home">
-          {logo ? (
-            <SiteImage className="nav-logo" src={logo} alt={name} />
-          ) : (
-            <BrandMark name={name} />
-          )}
-          <span>{tagline}</span>
-        </Link>
-        <nav className="desktop-nav" aria-label="Main navigation">
-          {nav.map(([name, url]) => (
-            <Link href={url} key={url}>
-              {name}
-            </Link>
-          ))}
-        </nav>
-        <Link href="/contact" className="nav-inquire">
-          {openForStays ? "Inquire / book" : "Get in touch"} <ArrowRight size={14} />
-        </Link>
-        <button
-          className="menu-toggle"
-          onClick={() => setOpen(!open)}
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-        >
-          {open ? <X /> : <Menu />}
-        </button>
-        {open && (
-          <nav
-            id="mobile-nav"
-            className="mobile-nav"
-            aria-label="Mobile navigation"
-          >
-            {nav.map(([name, url]) => (
-              <Link onClick={() => setOpen(false)} href={url} key={url}>
-                {name}
-              </Link>
-            ))}
+      <Link className="skip estate-skip" href="#main">Skip to content</Link>
+      <header className="estate-mast" onKeyDown={e => {
+        if (e.key === "Escape" && open) {
+          setOpen(false);
+          toggle.current?.focus();
+        }
+      }} onBlur={e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+      }}>
+        <div className="estate-width">
+          <Link href="/" aria-label={name + " home"} className="estate-name">
+            {logo ? <SiteImage src={logo} alt={name} /> : <BrandMark name={name} />}
+          </Link>
+          <button ref={toggle} type="button" aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open} aria-controls="estate-menu" onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+          <nav id="estate-menu" aria-label="Main navigation" data-open={open}>
+            <MenuLinks close={() => setOpen(false)} />
           </nav>
-        )}
+        </div>
       </header>
-      <Link className="mobile-sticky" href="/contact">
-        {openForStays ? "Plan your PARMA by Nibha experience" : "Get in touch"} <ArrowRight size={17} />
-      </Link>
     </>
   );
 }
