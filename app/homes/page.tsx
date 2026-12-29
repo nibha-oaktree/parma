@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { VisitorLink } from "@/components/visitor-link";
-import { published, runtime } from "@/lib/cms-server";
+import { published } from "@/lib/cms-server";
 import { site } from "@/lib/content";
 import { homeSummary } from "@/lib/residence-summary";
 import { homes } from "@/lib/visitor-pages";
@@ -14,21 +14,17 @@ export const metadata: Metadata = {
 
 export default async function Homes() {
   const records = new Map((await published("residences")).map(({ id, data }) => [id, data]));
-  const review = runtime().SEASONS_PREVIEW === "1";
   return (
     <div className="estate-home homes-page">
       <section className="estate-width homes-intro">
         <h1>Five homes</h1>
-        {review ? (
-          <img
-            src="/_review/seasons/house-1200.webp"
-            srcSet="/_review/seasons/house-640.webp 640w, /_review/seasons/house-1200.webp 1200w, /_review/seasons/house-2200.webp 2200w"
-            sizes="(max-width: 1228px) 86vw, 1056px" fetchPriority="high"
-            alt="Snow under the trees beside one of the homes at PARMA"
-          />
-        ) : (
-          <img src="/estate-media/DJI_0236-HDR-2400.jpg" alt="PARMA from above" />
-        )}
+        <img
+          src="/estate-media/DJI_0236-HDR-2400.jpg"
+          alt="Aerial view of the lake, trees and buildings across PARMA"
+          width={2400}
+          height={1798}
+          fetchPriority="high"
+        />
       </section>
       <div className="estate-width homes-list">
         {homes.map(home => {
@@ -36,8 +32,10 @@ export default async function Homes() {
           if (!record) return null;
           const { name, fact } = homeSummary(home, record);
           return (
-            <section key={home.id} id={home.anchor} aria-labelledby={home.anchor + "-title"}>
-              <h2 id={home.anchor + "-title"}>{name}</h2>
+            <section key={home.id} id={home.anchor} tabIndex={-1} aria-labelledby={home.anchor + "-title"}>
+              <h2 id={home.anchor + "-title"}>
+                <a href={"#" + home.anchor}>{name}</a>
+              </h2>
               <p>{fact}</p>
             </section>
           );

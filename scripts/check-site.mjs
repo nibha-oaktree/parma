@@ -15,6 +15,13 @@ for(const path of [...previousRoutes,...[1,2,3,4,5].map(n => "/stay/house-"+n)])
 const sitemap=await (await fetch(origin+'/sitemap.xml')).text();
 assert.equal(sitemap.match(/<loc>/g)?.length,2);
 assert.equal((await fetch(origin+'/unknown-place')).status,404);
+const homesHTML = await (await fetch(origin+'/homes')).text();
+for (const target of anchors) {
+ assert(homesHTML.includes('id="'+target+'"'),target+' fragment');
+ assert(homesHTML.includes('href="#'+target+'"'),target+' link');
+}
+assert(!homesHTML.includes('images.unsplash.com'));
+assert(!homesHTML.includes('href="/stay"'));
 const titles=new Set();
 for(const path of routes){const response=await fetch(origin+path);assert.equal(response.status,200,path);const html=await response.text();assert.match(html,/<h1[ >]/,`${path}: heading`);assert.match(html,/<main[^>]*id="main"/,`${path}: main landmark`);const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,`${path}: title`);assert.ok(!titles.has(title),`${path}: unique title`);titles.add(title);console.log(`PASS ${path}`)}
 for(const path of ['/sitemap.xml','/robots.txt','/favicon.svg','/opengraph-image.svg']){assert.equal((await fetch(origin+path)).status,200,path);console.log(`PASS ${path}`)}
