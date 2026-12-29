@@ -1,5 +1,5 @@
 // Open each destination here only after its replacement has been reviewed.
-export const finishedPages: readonly string[] = ["/", "/homes"];
+export const finishedPages: readonly string[] = ["/", "/homes", "/experiences"];
 
 export function isFinished(path: string) {
   return finishedPages.includes(path);
@@ -7,7 +7,7 @@ export function isFinished(path: string) {
 
 // Existing aliases remain recognizable during the page-by-page review.
 const previousPages = new Set([
-  "/estate", "/stay", "/experiences", "/services", "/activities",
+  "/estate", "/stay", "/services", "/activities",
   "/restore", "/wellness", "/create", "/gather", "/camp-rv",
   "/events", "/gallery", "/journal", "/philosophy", "/meet-the-founder",
   "/healing-earth", "/around-parma", "/contact", "/privacy", "/terms",
@@ -34,4 +34,14 @@ export function previousHome(path: string) {
   if (path === "/stay") return "/homes";
   const home = homes.find(({ id }) => path === "/stay/" + id);
   if (home) return "/homes#" + home.anchor;
+}
+
+const activityAliases = new Set([
+  "/services", "/activities", "/restore", "/create", "/gather", "/camp-rv", "/events",
+]);
+
+export function previousExperience(path: string) {
+  if (isFinished("/experiences") && !isFinished(path) && activityAliases.has(path)) {
+    return "/experiences";
+  }
 }

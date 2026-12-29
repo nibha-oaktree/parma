@@ -1,0 +1,46 @@
+.estate-home .experience-intro h1 {
+  font-size:clamp(40px,5.1vw,76px);
+  overflow-wrap:anywhere;
+}
+.estate-home .experience-intro > p {
+  margin-block:22px 30px;
+  max-width:65ch;
+  text-wrap:pretty;
+}
+.experience-intro figure {margin:0}
+.estate-home .experience-intro img {
+  width:100%;
+  height:auto;
+  aspect-ratio:21/9;
+  object-position:center;
+}
+.experience-intro figcaption {
+  margin-top:10px;
+  font:400 15px/1.5 var(--sans);
+  color:#52564d;
+}
+.experience-groups {border-top:1px solid var(--line)}
+.experience-columns {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
+  gap:clamp(26px,2.5vw,38px);
+  padding-block:clamp(42px,5vw,64px);
+}
+.experience-columns section h2 {font-size:clamp(30px,2.4vw,38px)}
+.experience-columns ul {
+  padding-left:1.15em;
+  margin:20px 0 0;
+  list-style:disc;
+  font:400 17px/1.65 var(--sans);
+  overflow-wrap:anywhere;
+}
+.experience-columns li+li {margin-top:9px}
+.experience-columns li::marker {color:var(--forest);font-size:.83em}
+@media(max-width:1080px) {
+  .experience-columns {grid-template-columns:1fr}
+  .experience-columns section+section {border-top:1px solid var(--line);padding-top:28px}
+  .experience-columns ul {margin-top:14px}
+}
+@media(max-width:700px) {
+  .estate-home .experience-intro img {aspect-ratio:4/3}
+}

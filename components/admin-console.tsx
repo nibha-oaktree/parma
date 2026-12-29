@@ -1,4 +1,5 @@
 "use client";
+import { experienceField } from "@/lib/experience-list";
 import { studioId } from "@/lib/visitor-pages";
 import { BrandMark } from "@/components/brand-mark";
 import Link from "@/components/site-link";
@@ -49,7 +50,7 @@ const sections = [
   ["homepage", "Homepage", Home],
   ["media", "Media library", ImageIcon],
   ["residences", "Residences", House],
-  ["facilities", "Estate facilities", Trees],
+  ["facilities", "Services & Experiences", Trees],
   ["events", "Events & retreats", CalendarDays],
   ["journal", "Journal", BookOpen],
   ["inquiries", "Inquiries", MessagesSquare],
@@ -429,6 +430,7 @@ function ContentEditor({
       setError((e as Error).message);
     }
   }
+  const experience = resource === "facilities" && selected ? experienceField(selected.id) : undefined;
   return (
     <>
       <div className="admin-editor-toolbar">
@@ -498,12 +500,15 @@ function ContentEditor({
                 </div>
                 <div className="admin-form-grid">
                   {fieldSets[resource]
+                    .filter(field => field.key !== "experienceLabel" || experience)
                     .filter(field => field.key !== "studioKitchen" || selected.id === studioId)
                     .map((field) => (
                     <AdminField
                       key={field.key}
-                      field={field}
-                      value={form[field.key]}
+                      field={field.key === "experienceLabel" && experience
+                        ? { ...field, label: experience.label, hint: "Edit this short line, then publish. Clear to restore: " + experience.fallback }
+                        : field}
+                      value={field.key === "experienceLabel" ? form[field.key] ?? experience?.fallback : form[field.key]}
                       change={(v) => change(field.key, v)}
                       pick={(index) =>
                         setPicker(

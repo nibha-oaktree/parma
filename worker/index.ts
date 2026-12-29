@@ -1,4 +1,4 @@
-import { isPreviousPage, isFinished, previousHome } from "../lib/visitor-pages";
+import { isPreviousPage, isFinished, previousHome, previousExperience } from "../lib/visitor-pages";
 import { published } from "../lib/cms-server";
 import { pages } from "../lib/content";
 import { ensureNearbyUpgrade } from '../lib/nearby-upgrade';
@@ -50,12 +50,12 @@ const worker = {
       const path = requested.replace(/\/+$/, "") || "/";
       if (["GET", "HEAD"].includes(request.method)) {
         const address = path.replace(/\/index\.html$/, "");
-        const home = previousHome(address);
-        if (home || await previousDestination(address)) {
+        const destination = previousHome(address) || previousExperience(address);
+        if (destination || await previousDestination(address)) {
           return new Response(null, {
             status: 307,
             headers: {
-              Location: home || "/",
+              Location: destination || "/",
               "Cache-Control": "private, no-store",
               "X-Robots-Tag": "noindex",
             },

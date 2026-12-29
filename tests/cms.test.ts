@@ -1,3 +1,5 @@
+import { publicExperiences, experienceField } from '../lib/experience-list';
+import { previousExperience } from '../lib/visitor-pages';
 import { creativeDefaults } from '../lib/creative-content';
 import { homes, previousHome, isFinished } from '../lib/visitor-pages';
 import { homeSummary } from '../lib/residence-summary';
@@ -64,3 +66,22 @@ const changes = schemas.residences.parse({
 });
 assert.deepEqual(homeSummary(homes[4], changes), {name:"Edited name", fact:"Two bedrooms"});
 console.log("PASS residence display, legacy preservation, published overrides and former residence links");
+
+// A short label is independent of archival service copy and unpublished rows stay hidden.
+const facilities = defaults("facilities");
+const guide = publicExperiences(facilities);
+assert.deepEqual(guide.map(group => group.items.length), [5,4,4]);
+const selected = guide.flatMap(group=>group.items);
+assert.equal(new Set(selected.map(item=>item.id)).size,13);
+assert.equal(selected[0].label, "Horseback riding");
+assert.equal(selected.at(-1)?.label, "Wine tasting and a Gold Rush tour");
+assert(selected.every(item => experienceField(item.id)?.fallback === item.label));
+const garden = facilities.find(row=>row.id==="visit-garden")!;
+const draftGarden = schemas.facilities.parse({...garden.data,experienceLabel:"Garden walks"});
+assert.equal(publicExperiences([{id:garden.id,data:draftGarden}])[0].items[0].label, "Garden walks");
+assert.equal(publicExperiences([]).length,0);
+assert(!schemas.facilities.safeParse({...garden.data,experienceLabel:"One\nTwo"}).success);
+assert(isFinished("/experiences"));
+assert.equal(previousExperience("/services"),"/experiences");
+assert.equal(previousExperience("/contact"),undefined);
+console.log("PASS 13 published Experiences lines, admin copy, field mapping, omission and redirects");

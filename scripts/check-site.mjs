@@ -1,19 +1,19 @@
 // Read-only HTTP smoke checks. No inquiry is stored and no email is sent.
 import assert from 'node:assert/strict';
 const origin=process.env.TEST_ORIGIN||'http://127.0.0.1:5173';
-import { previousRoutes } from "../tests/navigation.browser.mjs";
-const routes=['/', '/homes'];
+import { previousRoutes, activityRoutes, publicRoutes } from "../tests/navigation.browser.mjs";
+const routes=publicRoutes;
 const anchors=['madrone','manzanita','cedar','dogwood','studio'];
 for(const path of [...previousRoutes,...[1,2,3,4,5].map(n => "/stay/house-"+n)]){
  const response=await fetch(origin+path,{redirect:'manual'});
  assert.equal(response.status,307,path);
  const slug=path.startsWith('/stay/house-') ? anchors[Number(path.at(-1))-1] : '';
- const expected=slug ? '/homes#'+slug : path==='/stay' ? '/homes' : '/';
+ const expected=slug ? '/homes#'+slug : path==='/stay' ? '/homes' : activityRoutes.includes(path) ? '/experiences' : '/';
  assert.equal(new URL(response.headers.get('location'),origin).href,origin+expected);
  console.log('PASS temporary redirect',path);
 }
 const sitemap=await (await fetch(origin+'/sitemap.xml')).text();
-assert.equal(sitemap.match(/<loc>/g)?.length,2);
+assert.equal(sitemap.match(/<loc>/g)?.length,publicRoutes.length);
 assert.equal((await fetch(origin+'/unknown-place')).status,404);
 const homesHTML = await (await fetch(origin+'/homes')).text();
 for (const target of anchors) {
@@ -22,6 +22,11 @@ for (const target of anchors) {
 }
 assert(!homesHTML.includes('images.unsplash.com'));
 assert(!homesHTML.includes('href="/stay"'));
+const guide=await (await fetch(origin+'/experiences')).text();
+assert(guide.includes('<h1>Experiences</h1>'));
+assert.equal((guide.match(/<figcaption>Stock photo<\/figcaption>/g)||[]).length,1);
+assert.equal((guide.match(/Everything is by arrangement[.]<\/p>/g)||[]).length,1);
+assert(!guide.includes('href="/contact"'));
 const titles=new Set();
 for(const path of routes){const response=await fetch(origin+path);assert.equal(response.status,200,path);const html=await response.text();assert.match(html,/<h1[ >]/,`${path}: heading`);assert.match(html,/<main[^>]*id="main"/,`${path}: main landmark`);const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,`${path}: title`);assert.ok(!titles.has(title),`${path}: unique title`);titles.add(title);console.log(`PASS ${path}`)}
 for(const path of ['/sitemap.xml','/robots.txt','/favicon.svg','/opengraph-image.svg']){assert.equal((await fetch(origin+path)).status,200,path);console.log(`PASS ${path}`)}

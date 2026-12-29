@@ -19,6 +19,7 @@ export const collections = [
     title: "On the estate",
     intro: "Spend a morning making something by hand, or take the afternoon down to the water.",
     items: [
+      ["riding", "Horseback riding", ""],
       ["heat", "Sauna, steam and cold plunge", "Move at your own pace between warmth, cool water and rest."],
       ["garden", "The vegetable garden", "Walk among the beds and see what’s growing in this season’s soil."],
       ["table", "Farm-to-table meals", "Begin in the vegetable garden and plan a meal with a private chef around what’s in season."],

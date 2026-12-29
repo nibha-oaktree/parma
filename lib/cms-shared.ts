@@ -160,6 +160,7 @@ export const fieldSets: Record<Resource, Field[]> = {
   ],
   facilities: [
     { key: "name", label: "Facility or offering name" },
+    { key: "experienceLabel", label: "Experiences list wording" },
     { key: "position", label: "Order within section (lower numbers appear first)", type: "number" },
     { key: "description", label: "Description", type: "textarea" },
     {
@@ -357,6 +358,8 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
     price: text,
   }),
   facilities: z.object({
+    experienceLabel: text.max(100, "Keep each Experiences item to one short line.")
+      .refine(value => !/[\r\n]/.test(value), "Enter a single list item.").optional(),
     position: num.optional(),
     name: text.min(1),
     description: text,
