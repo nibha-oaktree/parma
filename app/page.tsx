@@ -1,3 +1,4 @@
+import { LakeFilm } from "@/components/lake-film";
 import { VisitorLink } from "@/components/visitor-link";
 import { publishedOne, runtime } from "@/lib/cms-server";
 import { site } from "@/lib/content";
@@ -25,14 +26,7 @@ export default async function Home() {
   return (
     <div className="estate-home">
       <section className="estate-lead">
-        {runtime().SEASONS_PREVIEW === "1" && (
-          <img
-            alt="Evergreens reflected in the lake at PARMA"
-            src={`${reviewPhotos}/estate-2200.webp`}
-            srcSet={`${reviewPhotos}/estate-640.webp 640w, ${reviewPhotos}/estate-1200.webp 1200w, ${reviewPhotos}/estate-2200.webp 2200w`}
-            sizes="100vw" width="2200" height="1650" fetchPriority="high"
-          />
-        )}
+        {runtime().SEASONS_PREVIEW === "1" && <LakeFilm />}
         <div className="estate-width">
           <h1>25 acres, a lake that came back, and five homes in the Sierra foothills</h1>
           <p>{site.location}</p>
@@ -41,13 +35,21 @@ export default async function Home() {
       </section>
       <section className="estate-width estate-lake">
         {runtime().SEASONS_PREVIEW === "1" && (
-          <figure>
-            <img alt={`${dryLakeLabel} of the lake when it was dry`}
-              loading="lazy" src="/_review/lake/before.jpg"
-              srcSet="/_review/lake/before-640.jpg 640w, /_review/lake/before.jpg 1200w"
-              sizes="(max-width: 939px) 86vw, 550px" />
-            <figcaption>{dryLakeLabel}</figcaption>
-          </figure>
+          <div className="estate-comparison">
+            <figure>
+              <img alt={`${dryLakeLabel} of the lake when it was dry`}
+                loading="lazy" src="/_review/lake/before.jpg"
+                srcSet="/_review/lake/before-640.jpg 640w, /_review/lake/before.jpg 1200w"
+                sizes="(max-width: 939px) 86vw, 550px" />
+              <figcaption>{dryLakeLabel}</figcaption>
+            </figure>
+            <img
+              alt="Evergreens reflected in the lake at PARMA"
+              src={`${reviewPhotos}/estate-2200.webp`}
+              srcSet={`${reviewPhotos}/estate-640.webp 640w, ${reviewPhotos}/estate-1200.webp 1200w, ${reviewPhotos}/estate-2200.webp 2200w`}
+              sizes="(max-width: 939px) 86vw, 510px" width="2200" height="1650" loading="lazy"
+            />
+          </div>
         )}
         <div>
           <h2>It began with an empty lake</h2>
