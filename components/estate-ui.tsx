@@ -1,6 +1,5 @@
 "use client";
 import { VisitorLink } from "./visitor-link";
-import { isFinished } from "@/lib/visitor-pages";
 import { BrandMark } from "@/components/brand-mark";
 import { SiteImage } from "@/components/site-image";
 import Link from "@/components/site-link";
@@ -48,7 +47,6 @@ export function Reveal({
 }
 function MenuLinks({ close }: { close?: () => void }) {
   return <>
-    {nav.some(([, href]) => !isFinished(href)) && <span className="estate-next">Coming next</span>}
     {nav.map(([label, href], index) => (
       <VisitorLink key={label} href={href} onClick={close}
         className={index === nav.length - 1 ? "estate-action" : undefined}>

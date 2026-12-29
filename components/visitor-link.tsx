@@ -9,7 +9,7 @@ export function VisitorLink({ href, className, children, onClick }: {
 }) {
   if (!isFinished(href)) {
     return <span className={["estate-pending", className].filter(Boolean).join(" ")}
-      role="group" aria-disabled="true">{children}</span>;
+      role="group" aria-disabled="true">{children}<span className="estate-sr-only"> coming soon</span></span>;
   }
   return <a href={href} className={className} onClick={onClick}>{children}</a>;
 }

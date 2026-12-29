@@ -19,10 +19,12 @@ export default async function Homes() {
       <section className="estate-width homes-intro">
         <h1>Five homes</h1>
         <img
-          src="/estate-media/DJI_0236-HDR-2400.jpg"
-          alt="Aerial view of the lake, trees and buildings across PARMA"
-          width={2400}
-          height={1798}
+          src="/_review/seasons/estate-2200.webp"
+          srcSet="/_review/seasons/estate-640.webp 640w, /_review/seasons/estate-1200.webp 1200w, /_review/seasons/estate-2200.webp 2200w"
+          sizes="(max-width: 1200px) 90vw, 1100px"
+          alt="Evergreens reflected in the lake at PARMA"
+          width={2200}
+          height={1650}
           fetchPriority="high"
         />
       </section>

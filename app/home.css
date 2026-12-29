@@ -113,7 +113,7 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
   body:has(.estate-mast) {padding-bottom:0}
 }
 
-.estate-pending,.estate-next {
+.estate-pending {
   display:inline-flex;
   min-height:44px;
   align-items:center;
@@ -121,7 +121,14 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
   font:500 15px/1.35 var(--sans);
   cursor:default;
 }
-.estate-next {color:var(--forest);font-weight:650}
+.estate-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .estate-pending.estate-action,.estate-pending.estate-outline {
   background:transparent;
   color:#626661;
@@ -129,7 +136,6 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
 }
 .estate-mast nav .estate-pending {font-size:clamp(14px,1.3vw,15px)}
 .estate-mast nav {gap:clamp(13px,1.5vw,22px)}
-.estate-next {white-space:nowrap}
 .estate-mast nav .estate-action {padding-inline:18px}
 .estate-base .estate-pending {color:#575d56}
 .estate-home .estate-pending {font-size:16px}

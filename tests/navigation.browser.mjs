@@ -44,7 +44,7 @@ export async function runPublic(tab, {mobile=false}={}) {
    await tab.click(indexOf(tree, line => line.includes('button') && line.includes('Open menu')));
  }
  const menu = await state(tab);
- if (!menu.includes('Coming next')) throw Error('Missing menu explanation');
+ if (menu.includes('Coming next') || !menu.includes('coming soon')) throw Error('Check pending navigation labels');
  if (menu.split('\n').some(line => line.includes('link ') &&
      previousRoutes.some(path => line.includes('Value: ') && line.split('Value: ')[1].split(/[?#\s]/)[0].endsWith(path)))) {
    throw Error('Hidden page still linked');

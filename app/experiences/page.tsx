@@ -16,14 +16,14 @@ export default async function Experiences() {
     <div className="estate-home experiences-page">
       <section className="estate-width experience-intro">
         <h1>Experiences</h1>
-        <p>Things to do on the land, and days out with local friends. Everything is by arrangement.</p>
+        <p>Everything is by arrangement.</p>
         <figure>
           <img
-            src="/illustrations/1640777.jpg"
-            width={1050}
-            height={700}
+            src="/_review/illustrations/rafting.jpg"
+            width={1800}
+            height={1200}
             fetchPriority="high"
-            alt="A bowl of garden vegetables with carrots, tomatoes and herbs on a kitchen table"
+            alt="Two rafts negotiating white water between boulders, seen from above"
           />
           <figcaption>Stock photo</figcaption>
         </figure>
