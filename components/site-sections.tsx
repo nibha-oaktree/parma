@@ -147,7 +147,7 @@ export async function ContactSection({ form = false, title, description }: { for
           <span className="eyebrow">THE BEGINNING OF SOMETHING DIFFERENT</span>
           <h2>{title || "Bring your curiosity."}</h2>
           <p>
-            {description || "A stay, an idea, a gathering, a collaboration. Tell us what you are imagining. We begin with a conversation."}
+            {settings.stayStatus !== "Open" ? "PARMA is not taking stays at the moment. Tell us about an idea, a gathering or a question about the land." : description || "A stay, an idea, a gathering, a collaboration. Tell us what you are imagining. We begin with a conversation."}
           </p>
           {!form && (
             <Button href="/contact" light>
@@ -162,6 +162,8 @@ export async function ContactSection({ form = false, title, description }: { for
         </Reveal>
         {form && (
           <InquiryForm
+            openForStays={settings.stayStatus === "Open"}
+            publicContact={{ email: String(settings.email || ""), phone: String(settings.phone || "") }}
             compact
             houses={(await publicResidences()).map((h) => h.name)}
           />

@@ -121,6 +121,7 @@ export const fieldSets: Record<Resource, Field[]> = {
     },
   ],
   settings: [
+    { key: "stayStatus", label: "Stays", type: "select", options: ["Not open yet", "Open"] },
     { key: "name", label: "Estate name" },
     { key: "tagline", label: "Tagline" },
     { key: "email", label: "Public contact email", type: "email" },
@@ -309,6 +310,7 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
     sections: z.array(z.string().max(40)).max(20),
   }),
   settings: z.object({
+    stayStatus: z.enum(["Not open yet", "Open"]).default("Not open yet"),
     name: text.min(1),
     tagline: text,
     email: z.union([z.string().email(), z.literal("")]),
@@ -416,6 +418,7 @@ Restore | An invitation to slow down, reconnect, and renew. | /restore | `,
   sections: creativeSections,
 };
 export const settingsDefault: ContentData = {
+  stayStatus: "Not open yet",
   name: "PARMA by Nibha",
   tagline: "A home for curious minds.",
   email: "",

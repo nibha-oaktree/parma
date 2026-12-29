@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 };
 export default async function Contact() {
   const settings = (await publishedOne("settings", "site")) || settingsDefault;
+  const openForStays = settings.stayStatus === "Open";
   const profiles = await published("social");
   const narrative = { ...creativeDefaults, ...((await publishedOne("homepage", "home")) || {}) };
   return (
@@ -23,11 +24,12 @@ export default async function Contact() {
           <span className="eyebrow">
             EVERY EXPERIENCE STARTS WITH A CONVERSATION
           </span>
-          <h1>{String(narrative.invitationTitle)}</h1>
-          <p>{String(narrative.invitationText)}</p>
+          <h1>{openForStays ? String(narrative.invitationTitle) : "Get in touch"}</h1>
+          <p>{openForStays ? String(narrative.invitationText) : "PARMA is not taking stays at the moment. If the land, the lake or an idea has caught your attention, we'd love to hear from you."}</p>
         </div>
         <div className="contact-form-region">
           <InquiryForm
+            openForStays={openForStays}
             houses={(await publicResidences()).map((h) => h.name)}
             publicContact={{
               email: String(settings.email || ""),
@@ -45,13 +47,16 @@ export default async function Contact() {
             <br />
             Exact address and arrival details are confirmed directly.
           </p>
+          {openForStays && <>
           <span className="eyebrow">A NOTE BEFORE YOU INQUIRE</span>
           <p>
             Rates, availability, house specifications, and event arrangements
             are confirmed individually. Sending an inquiry does not reserve a
             stay or event.
           </p>
+          </>}
           <div className="contact-details">
+
             <SocialLinks profiles={profiles} />
           </div>
         </div>

@@ -38,6 +38,8 @@ export default async function Experience({
   if (section === "wellness") permanentRedirect("/restore");
   const p = pages[section];
   if (!p) notFound();
+  const settings = await publishedOne("settings", "site");
+  const openForStays = settings?.stayStatus === "Open";
   const narrative = { ...creativeDefaults, ...((await publishedOne("homepage", "home")) || {}) };
   const community = section === "create" || section === "gather" ? section : null;
   const founder = hasFounderStory(narrative);
@@ -51,7 +53,7 @@ export default async function Experience({
       ) : <PageHero
         eyebrow={p.eyebrow}
         title={p.title}
-        intro={p.intro}
+        intro={!openForStays && section === "camp-rv" ? "A look at the land beneath the Sierra sky. PARMA is not taking stays at the moment." : p.intro}
         image={p.image}
       />}
       <section className="section-pad" id={community ? "spaces" : undefined}>
@@ -70,7 +72,7 @@ export default async function Experience({
           </div>
           <div>
             <p>{p.intro}</p>
-            <Button href={inquiryHref(p.interest)}>{p.cta}</Button>
+            <Button href={inquiryHref(p.interest)}>{openForStays ? p.cta : "Get in touch"}</Button>
           </div>
         </Reveal>
         <FacilityCollection group={section} />
@@ -93,7 +95,7 @@ export default async function Experience({
                 <div>
                   <h3>{title}</h3>
                   <p>{text}</p>
-                  {title === "RV stays" && (
+                  {openForStays && title === "RV stays" && (
                     <Link
                       className="underlined-link"
                       href={inquiryHref("RV Stay / RV Hookup", "RV Site")}
@@ -141,6 +143,8 @@ export default async function Experience({
 
           </div>
           <InquiryForm
+            openForStays={openForStays}
+            publicContact={{ email: String(settings?.email || ""), phone: String(settings?.phone || "") }}
             defaultInterest="Private Event"
             houses={(await publicResidences()).map((h) => h.name)}
           />
@@ -158,9 +162,9 @@ export default async function Experience({
             possible at PARMA by Nibha.
           </p>
           <Button href={inquiryHref(p.interest)} light>
-            {p.cta}
+            {openForStays ? p.cta : "Get in touch"}
           </Button>
-          {section === "camp-rv" && (
+          {openForStays && section === "camp-rv" && (
             <div style={{ marginTop: 18 }}>
               <Button
                 href={inquiryHref("RV Stay / RV Hookup", "RV Site")}

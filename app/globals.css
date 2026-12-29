@@ -1386,6 +1386,22 @@ footer {
   align-self: start;
   padding: clamp(24px, 5vw, 56px);
 }
+.inquiry-availability .contact-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-block: 22px;
+}
+.inquiry-availability .contact-address,
+.footer-contact a {
+  overflow-wrap: anywhere;
+}
+.inquiry-availability .contact-address {
+  font-size: 1rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 .contact-page .inquiry-availability-status {
   margin: 0;
   padding: 0;

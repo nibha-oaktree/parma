@@ -45,10 +45,12 @@ export function Reveal({
   );
 }
 export function Navigation({
+  openForStays = false,
   name = "PARMA by Nibha",
   logo = "",
   tagline = "A LIVING CREATIVE SANCTUARY",
 }: {
+  openForStays?: boolean;
   name?: string;
   logo?: string;
   tagline?: string;
@@ -119,7 +121,7 @@ export function Navigation({
           ))}
         </nav>
         <Link href="/contact" className="nav-inquire">
-          Inquire / book <ArrowRight size={14} />
+          {openForStays ? "Inquire / book" : "Get in touch"} <ArrowRight size={14} />
         </Link>
         <button
           className="menu-toggle"
@@ -145,7 +147,7 @@ export function Navigation({
         )}
       </header>
       <Link className="mobile-sticky" href="/contact">
-        Plan your PARMA by Nibha experience <ArrowRight size={17} />
+        {openForStays ? "Plan your PARMA by Nibha experience" : "Get in touch"} <ArrowRight size={17} />
       </Link>
     </>
   );

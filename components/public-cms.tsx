@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { SiteImage } from "./site-image";
 import { isStock, type ContentData } from "@/lib/cms-shared";
-import { published, publicMedia } from "@/lib/cms-server";
+import { published, publishedOne, publicMedia } from "@/lib/cms-server";
 import { inquiryHref } from "@/lib/content";
 export function SocialLinks({
   profiles,
@@ -142,11 +142,15 @@ function customCondition(value: unknown) {
   return standardConditions.has(line.replace(/\.$/, "")) ? "" : line;
 }
 
-export function FacilityConditions() {
+export async function FacilityConditions() {
+  if ((await publishedOne("settings", "site"))?.stayStatus !== "Open") {
+    return <p className="fineprint facility-conditions">PARMA is not taking stays at the moment. Access depends on safety and permits.</p>;
+  }
   return <p className="fineprint facility-conditions">Everything here is by arrangement and subject to availability, safety and permits.</p>;
 }
 
 export async function FacilityCollection({ group }: { group?: string }) {
+  const openForStays = (await publishedOne("settings", "site"))?.stayStatus === "Open";
   const items = (await published("facilities")).filter(
     (x) => group ? x.data.group === group : !x.id.startsWith("visit-"),
   );
@@ -168,11 +172,11 @@ export async function FacilityCollection({ group }: { group?: string }) {
               />
             )}
             <h3>{String(data.name)}</h3>
-            <p>{id === "private-lake"
+            <p>{!openForStays && id === "rv" ? "RV parking and hookup details are still to be confirmed." : id === "private-lake"
               ? String(data.description).replace("Activities and access permissions are to be confirmed.", "").trim()
               : String(data.description)}</p>
             {data.amenities && <p>{String(data.amenities)}</p>}
-            {[data.availability, data.rules].map(customCondition).filter(Boolean).map((line, index) => (
+            {[openForStays && data.availability, data.rules].map(customCondition).filter(Boolean).map((line, index) => (
               <p key={index} className="fineprint">{line}</p>
             ))}
             {Array.isArray(data.gallery) && data.gallery.length > 0 && (
@@ -191,7 +195,7 @@ export async function FacilityCollection({ group }: { group?: string }) {
               className="underlined-link"
               href={inquiryHref(String(data.interest || "General Inquiry"))}
             >
-              {String(data.inquiryLabel || "Inquire about this experience")}{" "}
+              {openForStays ? String(data.inquiryLabel || "Inquire about this experience") : "Ask about this experience"}{" "}
               <ArrowUpRight size={15} />
             </Link>
           </div>

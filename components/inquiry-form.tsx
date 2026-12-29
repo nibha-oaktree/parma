@@ -5,17 +5,21 @@ import { Check, LoaderCircle } from "lucide-react";
 import { interests } from "@/lib/content";
 import { inquirySchema } from "@/lib/inquiry-validation";
 export function InquiryForm({
+  openForStays = false,
   defaultInterest = "",
   compact = false,
   publicContact,
   houses=["House 1","House 2","House 3","House 4","House 5"],
 }: {
+  openForStays?: boolean;
   defaultInterest?: string;
   compact?: boolean;
   publicContact?: { email?: string; phone?: string };
   houses?: string[];
 }) {
-  const [interest, setInterest] = useState(defaultInterest);
+  const general = "General Inquiry";
+  const choices = openForStays ? interests : [general, ...interests.filter(x => x !== general)];
+  const [interest, setInterest] = useState(openForStays ? defaultInterest : general);
   const [accommodation, setAccommodation] = useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState<
@@ -169,27 +173,42 @@ export function InquiryForm({
         <p className="fineprint">{status === "uncertain" ? "No reservation was confirmed." : "This is an inquiry acknowledgment, not a confirmed reservation."}</p>
       </div>
     );
+  const interestField = (
+        <label>
+          What are you interested in? *
+          <select
+            name="interest"
+            value={interest}
+            onChange={(e) => setInterest(e.target.value)}
+            required
+            aria-invalid={!!errors.interest}
+          >
+            {openForStays && <option value="">Select your experience</option>}
+            {choices.map((x) => (
+              <option key={x} value={x}>{!openForStays && x === general ? "General inquiry" : x}</option>
+            ))}
+          </select>
+          {errors.interest && (
+            <span className="field-error">{errors.interest}</span>
+          )}
+        </label>
+  );
+  const emailLink = hasEmail && (
+    <a className="button" href={`mailto:${publicEmail}?subject=${encodeURIComponent(interest || "General inquiry")}`}>Email us</a>
+  );
   if (publicContact !== undefined && connected !== true)
     return (
       <div className={`inquiry-form inquiry-availability ${compact ? "compact" : ""}`}>
-        <div className="connection-notice inquiry-availability-status" role="status">
-          {interest && <p aria-live="polite">Your interest · <strong>{interest}</strong></p>}
-          <h2>{availabilityError ? "We couldn’t check online inquiries." : connected === false ? "Online inquiries are not open yet." : "Checking online inquiries…"}</h2>
-          {connected === false || availabilityError ? (
-            <>
-              <p>{hasPublicContact
-                ? "You can reach the estate team using the contact details below."
-                : "Thank you for thinking of PARMA. Please check back later."}</p>
-              <p>No inquiry has been saved or sent.</p>
-            </>
-          ) : <p>A moment while we check whether the form is available.</p>}
+        {interestField}
+        <div className="contact-details">
+          {emailLink}
+          {hasEmail && <a className="contact-address" href={`mailto:${publicEmail}`}>{publicEmail}</a>}
+          {hasPhone && <a href={`tel:${phoneTarget}`}>Call PARMA: {publicPhone}</a>}
         </div>
-        {(connected === false || availabilityError) && hasPublicContact && (
-          <div className="contact-details">
-            {hasEmail && <a href={`mailto:${encodeURIComponent(publicEmail)}`}>Email PARMA: {publicEmail}</a>}
-            {hasPhone && <a href={`tel:${phoneTarget}`}>Call PARMA: {publicPhone}</a>}
-          </div>
-        )}
+        <p className="fineprint" role="status">
+          {hasEmail ? "Choose a subject and send your message from your email app." :
+            connected === null ? "Checking the inquiry form…" : hasPhone ? "Please call us with your question." : "The inquiry form is currently offline."}
+        </p>
       </div>
     );
   return (
@@ -220,26 +239,14 @@ export function InquiryForm({
         {field("Full name", "name", "text", true)}
         {field("Email address", "email", "email", true)}
         {field("Phone number", "phone", "tel")}
-        <label>
-          What are you interested in? *
-          <select
-            name="interest"
-            value={interest}
-            onChange={(e) => setInterest(e.target.value)}
-            required
-            aria-invalid={!!errors.interest}
-          >
-            <option value="">Select your experience</option>
-            {interests.map((x) => (
-              <option key={x}>{x}</option>
-            ))}
-          </select>
-          {errors.interest && (
-            <span className="field-error">{errors.interest}</span>
-          )}
-        </label>
-        {field("Preferred arrival", "arrival", "date")}
-        {field("Preferred departure", "departure", "date")}
+        {interestField}
+        {openForStays ? (
+          <>
+            {field("Preferred arrival", "arrival", "date")}
+            {field("Preferred departure", "departure", "date")}
+          </>
+        ) : field("When would you like to come?", "arrival", "date")}
+        {openForStays && <>
         {field("Estimated guests", "guests", "number")}
         <label>
           Which accommodation?
@@ -262,10 +269,11 @@ export function InquiryForm({
             ))}
           </select>
         </label>
+        </>}
         {event && (
           <>
             {field("Event type", "eventType")}
-            {field("Preferred event date", "eventDate", "date")}
+            {openForStays && field("Preferred event date", "eventDate", "date")}
             <label>
               Indoor or outdoor?
               <select name="setting">
@@ -321,6 +329,7 @@ export function InquiryForm({
       {status === "error" && (
         <p className="form-error" role="alert">
           {notice}
+          {emailLink}
         </p>
       )}
       <button

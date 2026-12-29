@@ -74,6 +74,7 @@ export default async function RootLayout({
       <body>
         <PublicChrome>
           <Navigation
+            openForStays={settings.stayStatus === "Open"}
             name={String(settings.name)}
             logo={String(settings.logo)}
             tagline={String(settings.tagline)}

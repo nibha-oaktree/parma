@@ -6,7 +6,12 @@ const date = z
   .string()
   .refine(
     (v) =>
-      !v || (/^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v))),
+      !v || (
+        /^\d{4}-\d{2}-\d{2}$/.test(v) &&
+        !v.startsWith("0000") &&
+        Number.isFinite(Date.parse(v)) &&
+        new Date(v).toISOString().slice(0, 10) === v
+      ),
     "Enter a valid date",
   )
   .optional()

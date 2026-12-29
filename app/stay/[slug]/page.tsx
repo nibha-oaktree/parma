@@ -1,6 +1,7 @@
 import Link from "@/components/site-link";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { publishedOne } from "@/lib/cms-server";
 import { publicResidences } from "@/lib/public-content";
 import { inquiryHref } from "@/lib/content";
 import { isStock } from "@/lib/cms-shared";
@@ -31,6 +32,7 @@ export default async function House({
   const { slug } = await params;
   const h = (await publicResidences()).find((x) => x.slug === slug);
   if (!h) notFound();
+  const openForStays = (await publishedOne("settings", "site"))?.stayStatus === "Open";
   return (
     <>
       <PageHero
@@ -52,11 +54,11 @@ export default async function House({
               to feel at home.
             </h2>
             <p>{h.description}</p>
-            <p>
+            {openForStays && <p>
               {h.availability || "Availability is confirmed individually."}{" "}
               Multiple residences can be discussed for families, retreats, and
               private gatherings.
-            </p>
+            </p>}
             <h3>Amenities</h3>
             <p style={{ whiteSpace: "pre-line" }}>{h.amenities}</p>
             {[h.bedrooms, h.bathrooms, h.capacity].includes(
@@ -91,8 +93,7 @@ export default async function House({
                 ["Bedrooms", h.bedrooms],
                 ["Bathrooms", h.bathrooms],
                 ["Guest capacity", h.capacity],
-                ["Minimum stay", h.minimumStay],
-                ["Pricing", h.price],
+                ...(openForStays ? [["Minimum stay", h.minimumStay], ["Pricing", h.price]] : []),
               ].map(([label, value]) => (
                 <div key={label}>
                   <dt>{label}</dt>
@@ -101,7 +102,7 @@ export default async function House({
               ))}
             </dl>
             <p className="fineprint">
-              {h.availability}. All arrangements are subject to confirmation.
+              {openForStays ? h.availability + ". All arrangements are subject to confirmation." : "PARMA is not taking stays at the moment."}
             </p>
             <Button
               href={inquiryHref(
@@ -113,9 +114,9 @@ export default async function House({
                 h.name,
               )}
             >
-              Inquire about this house
+              {openForStays ? "Inquire about this house" : "Ask about this house"}
             </Button>
-            {h.longTerm && (
+            {openForStays && h.longTerm && (
               <Link
                 className="underlined-link"
                 href={inquiryHref("Long-Term House Rental", h.name)}

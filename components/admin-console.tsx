@@ -992,7 +992,7 @@ function AdminField({
         </div>
       )}
       {field.type === "select" ? (
-        <select aria-label={field.label} aria-describedby={field.hint ? hintId : undefined} value={text} onChange={(e) => change(e.target.value)}>
+        <select aria-label={field.label} aria-describedby={field.hint ? hintId : undefined} value={text || (field.key === "stayStatus" ? "Not open yet" : "")} onChange={(e) => change(e.target.value)}>
           {field.options?.map((x) => (
             <option key={x}>{x}</option>
           ))}

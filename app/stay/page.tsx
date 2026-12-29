@@ -1,3 +1,4 @@
+import { publishedOne } from "@/lib/cms-server";
 import { seasonalReview, SeasonalPlate } from "@/components/seasonal-archive";
 import Link from "@/components/site-link";
 import type { Metadata } from "next";
@@ -36,7 +37,8 @@ const types = [
     "Entire Estate Rental",
   ],
 ];
-export default function Stay() {
+export default async function Stay() {
+  const openForStays = (await publishedOne("settings", "site"))?.stayStatus === "Open";
   return (
     <>
       <PageHero
@@ -52,11 +54,11 @@ export default function Stay() {
             FIVE RESIDENCES. ONE EXTRAORDINARY SETTING.
           </span>
           <h2>A place of your own.</h2>
-          <p>
+          {openForStays ? <p>
             House names, photographs, specifications, and rates are awaiting
             confirmation. Each residence below is clearly numbered until the
             full details are available.
-          </p>
+          </p> : <p>PARMA is not taking stays at the moment. Explore the five houses and get in touch with any questions.</p>}
         </Reveal>
         {seasonalReview() && <SeasonalPlate slot="kitchen" caption="An evening in the kitchen. From the private archive." />}
         <ResidenceCards />
@@ -64,14 +66,14 @@ export default function Stay() {
           <div>
             <span className="eyebrow">A LITTLE CLOSER TO THE WILD</span>
             <h3>Prefer a canvas roof or a home on wheels?</h3>
-            <p>Tent camping and RV hookups are part of the PARMA by Nibha experience.</p>
+            <p>{openForStays ? "Tent camping and RV hookups are part of the PARMA by Nibha experience." : "Read about the camping areas and the land around them."}</p>
           </div>
           <Link className="button" href="/camp-rv">
             Explore camp & RV ↗
           </Link>
         </div>
       </section>
-      <section className="section-pad dark-section">
+      {openForStays && <section className="section-pad dark-section">
         <div className="stay-types">
           {types.map(([title, text, interest], i) => (
             <Reveal key={title}>
@@ -84,7 +86,7 @@ export default function Stay() {
             </Reveal>
           ))}
         </div>
-      </section>
+      </section>}
       <ContactSection />
     </>
   );

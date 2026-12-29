@@ -1,4 +1,4 @@
-import { published } from "@/lib/cms-server";
+import { published, publishedOne } from "@/lib/cms-server";
 import { inquiryHref } from "@/lib/content";
 import { isStock } from "@/lib/cms-shared";
 import { collections, illustrations, offerings } from "@/lib/offerings";
@@ -41,12 +41,13 @@ function Photograph({ item }: {item: Item}) {
   </figure>;
 }
 
-function Offering({item, items}: {item: Item; items: Item[]}) {
+function Offering({item, items, openForStays}: {item: Item; items: Item[]; openForStays: boolean}) {
   const available = (slug: string) => items.some(row => row.id === slug);
+  const showDescription = openForStays || !["services", "sierra"].includes(item.group);
   return <article id={item.id} className="visit-entry">
     <Photograph item={item}/>
     <h3>{item.name}</h3>
-    <p>{item.description}</p>
+    {showDescription && <p>{item.description}</p>}
     <div className="visit-actions">
       {item.group !== "independent" &&
         <Link className="visit-ask" aria-label={`Ask about this · ${item.name}`} href={inquiryHref(item.interest)}>Ask about this</Link>}
@@ -62,6 +63,7 @@ function Offering({item, items}: {item: Item; items: Item[]}) {
 
 export async function VisitGuide({page}: {page: Guide}) {
   const services = page === "services";
+  const openForStays = (await publishedOne("settings", "site"))?.stayStatus === "Open";
   const items = await entries();
   const sections = collections.filter(c => (c.id === "services") === services)
     .map(c => ({
@@ -72,17 +74,19 @@ export async function VisitGuide({page}: {page: Guide}) {
     <header className="visit-opening">
       <span className="creative-kicker">PARMA by Nibha / Sierra Nevada foothills</span>
       <h1>{services ? "Services" : "Experiences"}</h1>
-      <p>{services ? collections[0].intro : "Stay close to the lake, learn a craft or let a local friend lead you into the mountains. We arrange guided experiences on request."}</p>
+      {!openForStays && <p>Not open for stays at the moment. <Link href="/contact">Get in touch to hear more.</Link></p>}
+      <p>{openForStays ? services ? collections[0].intro : "Stay close to the lake, learn a craft or let a local friend lead you into the mountains. We arrange guided experiences on request." : services ? "Around the table, in the garden and in the studio, meet the ideas behind PARMA." : "Follow a thread from the lake to the workshops and out into the Sierra."}</p>
       {!services && <nav aria-label="Explore experiences">{sections.map(c => <Link key={c.id} href={"#"+c.id}>{c.title}</Link>)}</nav>}
     </header>
     {sections.map(c => {
       const rows = c.rows;
       if (!rows.length) return null;
       return <section key={c.id} id={c.id} className="visit-section">
-        {!services && <header><h2>{c.title}</h2><p>{c.intro}</p>
+        {!services && <header><h2>{!openForStays && c.id === "sierra" ? "Out in the Sierra" : c.title}</h2>
+          {(openForStays || c.id === "independent") && <p>{c.intro}</p>}
           {c.id === "on-estate" && <Link className="editorial-link" href="/restore">Explore Restore</Link>}
         </header>}
-        <div className="visit-grid">{rows.map(item => <Offering key={item.id} item={item} items={items}/>)}</div>
+        <div className="visit-grid">{rows.map(item => <Offering openForStays={openForStays} key={item.id} item={item} items={items}/>)}</div>
       </section>;
     })}
     <div className="visit-end"><small>Some photographs are illustrative.</small>
@@ -97,7 +101,7 @@ export async function VisitBand({page}: {page: Guide}) {
   const items = (await entries()).filter(item => picks.includes(item.id.slice(6)) && (item.group === "services") === services);
   if (!items.length) return null;
   return <section className={"visit-band " + page}>
-    <div><span className="creative-kicker">{services ? "By arrangement" : "On the land & beyond"}</span>
+    <div><span className="creative-kicker">{services ? "At PARMA" : "On the land & beyond"}</span>
       <h2>{services ? "Services" : "Experiences"}</h2>
       <Link className="editorial-link" href={"/"+page}>Explore {page}</Link>
     </div>
