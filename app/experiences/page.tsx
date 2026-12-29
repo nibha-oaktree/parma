@@ -1,12 +1,13 @@
 import { published } from "@/lib/cms-server";
 import { site } from "@/lib/content";
 import { publicExperiences } from "@/lib/experience-list";
+import { NearbyGuide } from "./nearby-guide";
 import "./experiences.css";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Experiences",
-  description: `Experiences in ${site.location}.`,
+  description: `Experiences, river access, seasonal walks and local events in ${site.location}.`,
 };
 
 export default async function Experiences() {
@@ -39,6 +40,7 @@ export default async function Experiences() {
           ))}
         </div>
       </div>
+      <NearbyGuide />
     </div>
   );
 }

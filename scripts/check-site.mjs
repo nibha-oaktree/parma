@@ -8,7 +8,7 @@ for(const path of [...previousRoutes,...[1,2,3,4,5].map(n => "/stay/house-"+n)])
  const response=await fetch(origin+path,{redirect:'manual'});
  assert.equal(response.status,307,path);
  const slug=path.startsWith('/stay/house-') ? anchors[Number(path.at(-1))-1] : '';
- const expected=slug ? '/homes#'+slug : path==='/stay' ? '/homes' : activityRoutes.includes(path) ? '/experiences' : '/';
+ const expected=slug ? '/homes#'+slug : path==='/stay' ? '/homes' : path==='/around-parma' ? '/experiences#hidden-gems' : activityRoutes.includes(path) ? '/experiences' : '/';
  assert.equal(new URL(response.headers.get('location'),origin).href,origin+expected);
  console.log('PASS temporary redirect',path);
 }
@@ -27,6 +27,12 @@ assert(guide.includes('<h1>Experiences</h1>'));
 assert.equal((guide.match(/<figcaption>Stock photo<\/figcaption>/g)||[]).length,1);
 assert.equal((guide.match(/Everything is by arrangement[.]<\/p>/g)||[]).length,1);
 assert(!guide.includes('href="/contact"'));
+assert(guide.includes('id="hidden-gems"'));
+const nearbyLinks = [...guide.matchAll(/<a\b[^>]*href="https:[^"]+"[^>]*>/g)]
+ .map(match => match[0]).filter(tag => !tag.includes("instagram.com"));
+assert(nearbyLinks.length>0);
+assert(nearbyLinks.every(tag=>tag.includes('target="_blank"') && tag.includes('rel="noopener noreferrer"')));
+assert.equal((guide.match(/Access checked December 2026<\/p>/g)||[]).length,1);
 const titles=new Set();
 for(const path of routes){const response=await fetch(origin+path);assert.equal(response.status,200,path);const html=await response.text();assert.match(html,/<h1[ >]/,`${path}: heading`);assert.match(html,/<main[^>]*id="main"/,`${path}: main landmark`);const title=html.match(/<title>(.*?)<\/title>/)?.[1];assert.ok(title,`${path}: title`);assert.ok(!titles.has(title),`${path}: unique title`);titles.add(title);console.log(`PASS ${path}`)}
 for(const path of ['/sitemap.xml','/robots.txt','/favicon.svg','/opengraph-image.svg']){assert.equal((await fetch(origin+path)).status,200,path);console.log(`PASS ${path}`)}

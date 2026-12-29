@@ -41,7 +41,9 @@ const activityAliases = new Set([
 ]);
 
 export function previousExperience(path: string) {
-  if (isFinished("/experiences") && !isFinished(path) && activityAliases.has(path)) {
+  if (!isFinished("/experiences") || isFinished(path)) return;
+  if (path === "/around-parma") return "/experiences#hidden-gems";
+  if (activityAliases.has(path)) {
     return "/experiences";
   }
 }

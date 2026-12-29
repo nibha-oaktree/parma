@@ -60,7 +60,7 @@ export async function runPublic(tab, {mobile=false}={}) {
  await tab.goto(new URL('/',await tab.url()).href);
  for (const path of previousRoutes) {
    await tab.goto(new URL(path, await tab.url()).href);
-   const target = path === '/stay' ? '/homes' : activityRoutes.includes(path) ? '/experiences' : '/';
+   const target = path === '/stay' ? '/homes' : (activityRoutes.includes(path) || path === '/around-parma') ? '/experiences' : '/';
    await assertPage(tab, target);
    rows.push({path, result:'returned to ' + target});
  }
