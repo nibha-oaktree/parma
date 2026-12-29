@@ -1,5 +1,5 @@
 // Open each destination here only after its replacement has been reviewed.
-export const finishedPages: readonly string[] = ["/"];
+export const finishedPages: readonly string[] = ["/", "/homes"];
 
 export function isFinished(path: string) {
   return finishedPages.includes(path);
@@ -16,4 +16,22 @@ const previousPages = new Set([
 
 export function isPreviousPage(path: string) {
   return !isFinished(path) && previousPages.has(path);
+}
+
+// Keep anchors stable even when the owner changes a displayed residence name.
+export const homes = [
+  { id: "house-1", anchor: "madrone", name: "Madrone", bedrooms: 2 },
+  { id: "house-2", anchor: "manzanita", name: "Manzanita", bedrooms: 2 },
+  { id: "house-3", anchor: "cedar", name: "Cedar", bedrooms: 2 },
+  { id: "house-4", anchor: "dogwood", name: "Dogwood", bedrooms: 2 },
+  { id: "house-5", anchor: "studio", name: "The Studio", bedrooms: 1 },
+] as const;
+
+export const studioId = homes.find(home => home.anchor === "studio")!.id;
+
+export function previousHome(path: string) {
+  if (!isFinished("/homes")) return;
+  if (path === "/stay") return "/homes";
+  const home = homes.find(({ id }) => path === "/stay/" + id);
+  if (home) return "/homes#" + home.anchor;
 }

@@ -1,5 +1,8 @@
+import { creativeDefaults } from '../lib/creative-content';
+import { homes, previousHome, isFinished } from '../lib/visitor-pages';
+import { homeSummary } from '../lib/residence-summary';
 import assert from 'node:assert/strict';
-import { schemas,homepageDefault,blank,validateForPublish } from '../lib/cms-shared';
+import { schemas,homepageDefault,blank,validateForPublish,defaults } from '../lib/cms-shared';
 import { allowedMedia } from '../lib/media-validation';
 import { roleAllowed,mayPublish } from '../lib/access-policy';
 import { inquirySchema } from '../lib/inquiry-validation';
@@ -30,8 +33,34 @@ const legacyHome={...homepageDefault};
 for(const key of ['philosophyText','healingText','founderText','founderEnabled'])delete legacyHome[key];
 const evolved=schemas.homepage.parse({...legacyHome,headline:'An owner-created headline'});
 assert.equal(evolved.headline,'An owner-created headline');
-assert.equal(evolved.founderEnabled,false);
-assert.equal(evolved.founderText,'');
+// The current editorial defaults include the founder note. An explicit opt-out
+// and cleared copy must still survive a subsequent save.
+assert.equal(evolved.founderEnabled,creativeDefaults.founderEnabled);
+assert.equal(evolved.founderText,creativeDefaults.founderText);
+const hidden = schemas.homepage.parse({...legacyHome, founderEnabled:false, founderText:''});
+assert.equal(hidden.founderEnabled,false);
+assert.equal(hidden.founderText,'');
 assert.match(String(evolved.philosophyText),/permaculture/);
 assert.match(String(evolved.healingText),/future vision/);
 console.log('PASS editorial schema compatibility, owner copy preservation, and optional founder defaults');
+
+// The Homes review reads legacy data without migrating saved records.
+const rows = defaults("residences");
+const originals = JSON.stringify(rows);
+for (const [index, home] of homes.entries()) {
+  const row = rows.find(x => x.id === home.id)!;
+  assert.deepEqual(homeSummary(home, row.data), {
+    name: home.name,
+    fact: index === 4 ? "One bedroom, with its own kitchen" : "Two bedrooms",
+  });
+  assert.equal(previousHome("/stay/" + home.id), "/homes#" + home.anchor);
+}
+assert.equal(JSON.stringify(rows), originals);
+assert.equal(previousHome("/stay"), "/homes");
+assert.equal(previousHome("/stay/unknown"), undefined);
+assert(isFinished("/homes") && !isFinished("/contact"));
+const changes = schemas.residences.parse({
+  ...rows[4].data, name: "Edited name", bedrooms: 2, studioKitchen: "No",
+});
+assert.deepEqual(homeSummary(homes[4], changes), {name:"Edited name", fact:"Two bedrooms"});
+console.log("PASS residence display, legacy preservation, published overrides and former residence links");

@@ -3,7 +3,7 @@
  * Every transition uses a real native click; no DOM click injection or HTTP checks.
  * Only reads production. Local sign-in fixture is explicitly loopback-only.
  */
-export const publicRoutes = ['/'];
+export const publicRoutes = ['/', '/homes'];
 export const previousRoutes = [
   '/estate', '/stay', '/experiences', '/services', '/activities', '/restore', '/wellness',
   '/create', '/gather', '/camp-rv', '/events', '/gallery', '/journal', '/philosophy',
@@ -49,10 +49,13 @@ export async function runPublic(tab, {mobile=false}={}) {
    throw Error('Hidden page still linked');
  }
  const rows=[];
+ await clickPath(tab,'/homes');
+ await tab.goto(new URL('/',await tab.url()).href);
  for (const path of previousRoutes) {
    await tab.goto(new URL(path, await tab.url()).href);
-   await assertPage(tab,'/');
-   rows.push({path,result:'returned to Home'});
+   const target = path === '/stay' ? '/homes' : '/';
+   await assertPage(tab, target);
+   rows.push({path, result:'returned to ' + target});
  }
  return rows;
 }

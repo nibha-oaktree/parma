@@ -9,7 +9,7 @@ export const site = {
 };
 export const nav = [
   ["The Estate", "/estate"],
-  ["Homes", "/stay"],
+  ["Homes", "/homes"],
   ["Experiences", "/experiences"],
   ["Story", "/journal"],
   ["Get in touch", "/contact"],
@@ -109,7 +109,7 @@ export const experiences = [
     title: "A place to call your own.",
     text: "Five private residences. A weekend away, a season of inspiration, or an estate all to yourselves.",
     image: photos.cabin,
-    href: "/stay",
+    href: "/homes",
     link: "Explore the residences",
   },
   {

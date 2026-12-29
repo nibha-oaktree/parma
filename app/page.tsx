@@ -71,7 +71,7 @@ export default async function Home() {
             <article>
               <LandPhoto slot="house" alt="Snow beneath the trees beside a home at PARMA" />
               <h3>Five homes</h3>
-              <VisitorLink className="estate-outline" href="/stay">See the homes</VisitorLink>
+              <VisitorLink className="estate-outline" href="/homes">See the homes</VisitorLink>
             </article>
             <article>
               <LandPhoto slot="spring" alt="Sunlight on a shallow stream between trees" />

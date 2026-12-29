@@ -1,4 +1,5 @@
 "use client";
+import { studioId } from "@/lib/visitor-pages";
 import { BrandMark } from "@/components/brand-mark";
 import Link from "@/components/site-link";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
@@ -496,7 +497,9 @@ function ContentEditor({
                   </span>
                 </div>
                 <div className="admin-form-grid">
-                  {fieldSets[resource].map((field) => (
+                  {fieldSets[resource]
+                    .filter(field => field.key !== "studioKitchen" || selected.id === studioId)
+                    .map((field) => (
                     <AdminField
                       key={field.key}
                       field={field}

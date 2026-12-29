@@ -1,4 +1,4 @@
-import { isPreviousPage, isFinished } from "../lib/visitor-pages";
+import { isPreviousPage, isFinished, previousHome } from "../lib/visitor-pages";
 import { published } from "../lib/cms-server";
 import { pages } from "../lib/content";
 import { ensureNearbyUpgrade } from '../lib/nearby-upgrade';
@@ -48,10 +48,19 @@ const worker = {
       // Keep the CMS, owner previews, files and API endpoints on their normal paths.
       const requested = new URL(request.url).pathname;
       const path = requested.replace(/\/+$/, "") || "/";
-      if (["GET", "HEAD"].includes(request.method) && await previousDestination(path.replace(/\/index\.html$/, ""))) {
-        return new Response(null, { status: 307, headers: {
-          Location: "/", "Cache-Control": "private, no-store", "X-Robots-Tag": "noindex",
-        } });
+      if (["GET", "HEAD"].includes(request.method)) {
+        const address = path.replace(/\/index\.html$/, "");
+        const home = previousHome(address);
+        if (home || await previousDestination(address)) {
+          return new Response(null, {
+            status: 307,
+            headers: {
+              Location: home || "/",
+              "Cache-Control": "private, no-store",
+              "X-Robots-Tag": "noindex",
+            },
+          });
+        }
       }
       await ensureBrandUpgrade((env as unknown as { DB?: D1Database }).DB);
       await ensureCreativeUpgrade((env as unknown as { DB?: D1Database }).DB);

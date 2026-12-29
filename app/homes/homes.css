@@ -1,0 +1,28 @@
+.estate-home .homes-intro h1 {
+  font-size:clamp(44px,5.1vw,76px);
+  margin-bottom:clamp(26px,3vw,40px);
+}
+.estate-home .homes-intro img {
+  aspect-ratio:2.25;
+  object-position:center 56%;
+}
+.homes-list {padding-bottom:clamp(52px,6vw,90px)}
+.homes-list section {
+  border-top:1px solid var(--line);
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:30px;
+  padding-block:clamp(32px,3.4vw,56px);
+  scroll-margin-top:4rem;
+}
+.homes-list section h2 {font-size:clamp(33px,3.1vw,46px);overflow-wrap:anywhere}
+.homes-list section p {text-wrap:pretty}
+.homes-page .estate-hello .estate-action.estate-pending {
+  border-color:#84877e;
+  color:#52564e;
+}
+@media(max-width:760px) {
+  .estate-home .homes-intro img {aspect-ratio:4/3}
+  .homes-list section {grid-template-columns:1fr;gap:10px}
+}
