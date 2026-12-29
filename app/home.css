@@ -53,14 +53,14 @@
 .estate-home h1 {max-width:900px;font-size:clamp(41px,5.1vw,74px)}
 .estate-home h3 {font-size:clamp(32px,3vw,40px)}
 .estate-home p {font:400 18px/1.55 var(--sans);max-width:55ch;color:var(--ink)}
-.estate-lead,.estate-lake>div,.estate-pair article,.estate-hello {
+.estate-lead .estate-width,.estate-lake>div,.estate-pair article,.estate-hello {
   display:flex;
   flex-direction:column;
   align-items:flex-start;
   gap:21px;
 }
 .estate-home img {display:block;width:100%;object-fit:cover;aspect-ratio:4/3}
-.estate-lead img {aspect-ratio:21/9;margin-top:10px}
+
 .estate-wash,.estate-explore,.estate-lake {border-top:1px solid var(--line)}
 .estate-wash {background:#e7e6d9}
 .estate-facts {display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
@@ -68,24 +68,27 @@
 .estate-facts dd {margin:0;font-size:clamp(36px,3.6vw,54px)}
 .estate-facts dt {font:400 17px/1.45 var(--sans)}
 .estate-lake,.estate-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
-.estate-lake {align-items:center;gap:6%}
+.estate-lake {align-items:center;grid-template-columns:1.18fr 1fr;gap:6%}
 .estate-lake>div:only-child {grid-column:1/-1}
 .estate-pair {margin-top:32px}
 .estate-pair article {gap:14px}
 .estate-pair img {margin-bottom:9px}
-.estate-pair a {margin-top:auto}
+.estate-pair :is(a,span) {margin-top:auto}
 footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15px}
 .estate-base .estate-width {flex-wrap:wrap}
 .estate-base p {margin:0;font:inherit;color:inherit}
 .estate-base nav {flex-wrap:wrap;gap:0 22px}
 .estate-base nav[aria-label="Footer navigation"] {flex:1 1 500px}
 .estate-base .estate-social,.estate-rail {display:flex;gap:10px}
-.estate-social a {width:46px;height:46px;display:grid;place-items:center;border-radius:50%}
+.estate-social a {width:46px;height:46px;display:grid;place-items:center;padding:0;border-radius:50%}
+.estate-base .estate-social a {justify-content:center}
+.estate-social svg {display:block;margin:0}
 .estate-social a:focus-visible,.estate-action:focus-visible {outline:3px solid var(--bronze);outline-offset:3px}
 .estate-rail {display:none}
 @media(min-width:1160px) {
   .estate-rail {display:flex;position:fixed;right:12px;top:28vh;z-index:35;flex-direction:column}
-  body:has(.estate-rail) main {padding-right:64px;padding-left:64px}
+  body:has(.estate-rail) main:not(:has(.estate-home)) {padding-inline:64px}
+  .estate-home .estate-width {width:min(1056px,86%,100% - 152px)}
 }
 @media(max-width:939px) {
   .estate-mast .estate-width {min-height:78px;flex-wrap:wrap;gap:0}
@@ -104,7 +107,7 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
 }
 @media(max-width:700px) {
   .estate-facts {grid-template-columns:1fr 1fr}
-  .estate-lead img {aspect-ratio:4/3}
+
   .estate-home p {font-size:17px}
   .estate-home h1 {font-size:clamp(36px,10.7vw,54px)}
   body:has(.estate-mast) {padding-bottom:0}
@@ -132,4 +135,48 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
 .estate-home .estate-pending {font-size:16px}
 @media (max-width:939px) {
   .estate-mast nav .estate-pending {font-size:17px}
+}
+
+.estate-lead {
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:flex-end;
+  min-height:80svh;
+  background:var(--deep);
+}
+.estate-home .estate-lead img {
+  position:absolute;
+  inset:0;
+  height:100%;
+  object-position:50% 54%;
+  z-index:-2;
+}
+.estate-lead::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:radial-gradient(ellipse 79% 93% at 22% 72%,rgba(10,25,16,.83),rgba(10,25,16,.55) 47%,transparent 88%);
+}
+.estate-lead .estate-width {padding-block:clamp(44px,6vw,96px);gap:22px}
+.estate-home .estate-lead h1 {
+  font-size:clamp(44px,5.35vw,84px);
+  max-width:21ch;
+  color:var(--paper);
+  text-shadow:0 2px 18px #14251d55;
+}
+.estate-home .estate-lead p {color:var(--paper);font-size:20px}
+.estate-lead .estate-action {background:#edeade;color:#4e524b;border-color:transparent}
+.estate-lake figure {margin:0}
+.estate-lake figcaption {margin-top:10px;color:#52564d;font:400 15px/1.5 var(--sans)}
+.estate-land {border-top:1px solid var(--line)}
+.estate-home .estate-land img {aspect-ratio:21/9;margin-top:30px}
+@media(max-width:939px) {
+  .estate-lead {min-height:62svh}
+  .estate-lead::before {background:linear-gradient(to top,#0e2118e8,rgba(12,29,20,.56) 58%,transparent)}
+  .estate-lead .estate-width {padding-block:50px;gap:18px}
+  .estate-home .estate-lead h1 {font-size:clamp(35px,9.8vw,57px)}
+  .estate-home .estate-lead p {font-size:17px}
+  .estate-home .estate-land img {aspect-ratio:4/3}
 }

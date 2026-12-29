@@ -24,7 +24,7 @@ export async function generateMetadata(): Promise<Metadata> {
     icons: { icon: String(settings.favicon || "/favicon.svg") },
     openGraph: {
       type: "website", locale: "en_US", siteName: name, title, description,
-      images: [{ url: "/opengraph-image.svg", width: 1200, height: 630, alt: name }],
+      images: [{ url: "/estate-media/DJI_0236-HDR-2400.jpg", width: 2400, height: 1798, alt: name }],
     },
     twitter: { card: "summary_large_image", title, description },
   };
