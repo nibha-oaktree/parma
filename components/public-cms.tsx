@@ -132,15 +132,28 @@ export function LifeSection({
     </section>
   );
 }
+const standardConditions = new Set([
+  "By inquiry, subject to confirmation",
+  "Subject to availability, appropriate supervision, safety requirements, and applicable permissions",
+]);
+
+function customCondition(value: unknown) {
+  const line = String(value || "").trim().replace(/\s+/g, " ");
+  return standardConditions.has(line.replace(/\.$/, "")) ? "" : line;
+}
+
+export function FacilityConditions() {
+  return <p className="fineprint facility-conditions">Everything here is by arrangement and subject to availability, safety and permits.</p>;
+}
+
 export async function FacilityCollection({ group }: { group?: string }) {
   const items = (await published("facilities")).filter(
     (x) => group ? x.data.group === group : !x.id.startsWith("visit-"),
   );
   return (
     <div className="feature-list">
-      {items.map(({ id, data }, i) => (
+      {items.map(({ id, data }) => (
         <article className="feature-item" key={id}>
-          <span>{String(i + 1).padStart(2, "0")}</span>
           <div>
             {data.image && (
               <SiteImage
@@ -155,12 +168,13 @@ export async function FacilityCollection({ group }: { group?: string }) {
               />
             )}
             <h3>{String(data.name)}</h3>
-            <p>{String(data.description)}</p>
+            <p>{id === "private-lake"
+              ? String(data.description).replace("Activities and access permissions are to be confirmed.", "").trim()
+              : String(data.description)}</p>
             {data.amenities && <p>{String(data.amenities)}</p>}
-            {data.availability && (
-              <p className="fineprint">{String(data.availability)}</p>
-            )}
-            {data.rules && <p className="fineprint">{String(data.rules)}</p>}
+            {[data.availability, data.rules].map(customCondition).filter(Boolean).map((line, index) => (
+              <p key={index} className="fineprint">{line}</p>
+            ))}
             {Array.isArray(data.gallery) && data.gallery.length > 0 && (
               <div className="facility-gallery">
                 {data.gallery.map((src, i) => (

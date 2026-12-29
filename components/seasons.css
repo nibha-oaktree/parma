@@ -43,8 +43,8 @@ body:has(.snow-cover) .nav-inquire {border-radius:0}
 .winter-letter,.winter-company,.folio {padding:clamp(70px,8vw,148px) 7vw;background:var(--paper);color:var(--ink);scroll-margin-top:68px}
 .winter-letter,.winter-company {display:grid;grid-template-columns:.9fr 1.1fr;align-items:center;gap:7vw}
 .winter-letter .season-print {aspect-ratio:5/6}
-.winter-company {grid-template-columns:1.1fr 1fr .75fr;gap:4vw;background:var(--deep);color:var(--paper)}
-.winter-company .season-print {aspect-ratio:4/5}
+.winter-company {grid-template-columns:minmax(0,1.1fr) minmax(260px,1fr) minmax(0,.75fr);gap:4vw;background:var(--deep);color:var(--paper)}
+.winter-company .season-print {min-width:0;height:auto;aspect-ratio:4/5}
 .winter-company .season-print:last-child {align-self:end;aspect-ratio:1;margin-bottom:-12vw}
 .winter-letter h2,.winter-company h2,.folio h2,.folio h1 {font:400 clamp(48px,5.7vw,94px)/1.05 var(--serif);letter-spacing:-.035em;color:inherit;margin:24px 0}
 .winter-letter p,.winter-company p {color:inherit;font-size:1.1rem;max-width:40ch;margin:0 0 20px}

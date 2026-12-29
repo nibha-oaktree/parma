@@ -3,7 +3,7 @@ import { publishedOne, runtime } from "@/lib/cms-server";
 import { creativeDefaults } from "@/lib/creative-content";
 import { PhilosophySection, HealingSection } from "@/components/creative-sections";
 import { GardenEntry } from "@/components/visit-guide";
-import { FacilityCollection } from "@/components/public-cms";
+import { FacilityCollection, FacilityConditions } from "@/components/public-cms";
 import type { Metadata } from "next";
 import { photos } from "@/lib/content";
 import { PageHero, ContactSection } from "@/components/site-sections";
@@ -38,12 +38,13 @@ export default async function Estate() {
           <p>
             Five private residences, a five-acre lake, wellness
             experiences, creative workshops, camping, RV stays, and
-            spaces to gather and create. Existing facilities, access, and any proposed experiences are confirmed individually.
+            spaces to gather and create.
           </p>
         </Reveal>
         {seasonalReview() && <SeasonalPlate slot="water" caption="December at the water’s edge." />}
         <GardenEntry />
         <FacilityCollection />
+        <FacilityConditions />
         <p className="fineprint">
           25 private acres, five residences, concrete roads throughout the
           property, and 24-hour backup generator capability during outages.

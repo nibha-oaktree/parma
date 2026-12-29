@@ -4,7 +4,7 @@ import { publishedOne } from "@/lib/cms-server";
 import { creativeDefaults } from "@/lib/creative-content";
 import { ConceptSection, WellnessVision } from "@/components/creative-sections";
 import { publicResidences } from "@/lib/public-content";
-import { FacilityCollection, EventCalendar } from "@/components/public-cms";
+import { FacilityConditions, FacilityCollection, EventCalendar } from "@/components/public-cms";
 import { permanentRedirect } from "next/navigation";
 import Link from "@/components/site-link";
 import type { Metadata } from "next";
@@ -88,9 +88,8 @@ export default async function Experience({
                   } as Record<string, RegExp>
                 )[section]?.test(title),
             )
-            .map(([title, text], i) => (
+            .map(([title, text]) => (
               <Reveal key={title} className="feature-item">
-                <span>{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3>{title}</h3>
                   <p>{text}</p>
@@ -122,11 +121,7 @@ export default async function Experience({
               </Reveal>
             ))}
         </div>
-        <p className="fineprint">
-          All activities, facilities, and access are subject to availability,
-          applicable permits, safety requirements, and confirmation by the
-          property team.
-        </p>
+        <FacilityConditions />
       </section>
       {section === "restore" && <WellnessVision data={narrative} />}
       {section === "create" && <ConceptSection data={narrative} />}

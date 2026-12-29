@@ -455,7 +455,7 @@ export function defaults(
       [
         "private-lake",
         "Private lake",
-        "A five-acre private lake. Activities and access permissions are to be confirmed.",
+        "A five-acre private lake.",
         "estate",
       ],
       [
