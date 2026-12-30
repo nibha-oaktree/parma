@@ -116,7 +116,8 @@ export default function Estate() {
         {photos && (
           <div className="land-views">
             <View file="hills" alt="The wooded hills beyond the water" />
-            <View file="driveway" alt="The concrete driveway curving between trees" />
+            <img src="/_review/estate/driveway-gates-clean.jpg" width={1472} height={828}
+              loading="lazy" alt="The concrete driveway passing through open iron gates and curving up into the trees" />
           </div>
         )}
         <div className="land-grid">

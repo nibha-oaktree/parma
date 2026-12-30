@@ -14,7 +14,7 @@
   margin-top:clamp(25px,3vw,42px);
 }
 .land-shores,.land-views {grid-template-columns:repeat(2,minmax(0,1fr))}
-.land-page .land-views img {aspect-ratio:1.7}
+.land-page .land-views img {aspect-ratio:16/9;height:auto;object-fit:cover}
 .land-grid article {border-top:1px solid var(--line);padding-top:24px}
 .land-page .estate-hello {align-items:center;text-align:center}
 .land-page .estate-hello h2 {margin:0}
@@ -56,7 +56,7 @@
   .land-page .land-systems p {max-width:64ch}
 }
 @media(max-width:720px) {
-  .estate-home .land-flow img,.estate-home .land-opening img,.land-page .land-views img {aspect-ratio:4/3}
+  .estate-home .land-flow img,.estate-home .land-opening img {aspect-ratio:4/3}
   .land-wild ul,.land-places .land-grid,.land-shores,.land-views {grid-template-columns:1fr}
 }
 
