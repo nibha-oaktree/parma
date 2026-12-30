@@ -10,6 +10,8 @@ export default function Privacy() {
       <h1>Privacy</h1>
       <h2>What you share</h2>
       <p>Get in touch asks for your name, email and message. Say hello needs only your email and message. Please leave out payment details, medical information and identity documents.</p>
+      <h2>Requests to stay</h2>
+      <p>We ask for your preferred home, dates, guest count, first and last name, email and phone with country code. Comments are optional. We use this information to check nights, keep a record of the request and reply. Your comments go only to PARMA. A reference identifies the request. Nothing is charged.</p>
       <h2>How we use your message</h2>
       <p>We use your details to respond. When delivery is connected, the site stores your inquiry and sends a notification and a confirmation. If the email fails, the saved message and reference can still be used to follow up. These messages do not subscribe you to marketing.</p>
       <h2>Access and storage</h2>

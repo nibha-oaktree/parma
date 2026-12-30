@@ -13,7 +13,7 @@ export const nav = [
   ["Experiences", "/experiences"],
   ["Story", "/story"],
   ["Get in touch", "/contact"],
-  ["Reservations", "/contact"],
+  ["Reservations", "#reservations"],
 ] as const;
 export const photos = {
   lake: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2400&q=85",

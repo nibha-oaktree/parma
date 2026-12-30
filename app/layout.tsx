@@ -1,3 +1,4 @@
+import { Reservations } from "@/components/reservations";
 import type { Metadata } from "next";
 import "./globals.css";
 import "./creative.css";
@@ -47,7 +48,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Navigation name={name} logo={String(settings.logo || "")} />
         </PublicChrome>
         <main id="main">{children}</main>
-        <PublicChrome><Footer settings={settings} /></PublicChrome>
+        <PublicChrome><Footer settings={settings} /><Reservations /></PublicChrome>
         <script type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(place).replace(/</g, "\\u003c") }} />
       </body>

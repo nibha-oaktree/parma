@@ -1,3 +1,4 @@
+import { inquiryLimit } from "@/lib/inquiry-limit";
 import { env } from "cloudflare:workers";
 import { inquirySchema } from "@/lib/inquiry-validation";
 type InquiryEnv = {
@@ -78,35 +79,8 @@ export async function POST(request: Request) {
   let saved = false;
   let emailAccepted = false;
   try {
-    const address = request.headers.get("cf-connecting-ip") || "local-preview";
-    const hash = await crypto.subtle.digest(
-      "SHA-256",
-      new TextEncoder().encode(
-        `${e.RATE_LIMIT_SALT}:${address}:${Math.floor(now / 3600000)}`,
-      ),
-    );
-    const key = Array.from(new Uint8Array(hash), (b) =>
-      b.toString(16).padStart(2, "0"),
-    ).join("");
-    await e
-      .DB!.prepare("DELETE FROM inquiry_rate_limits WHERE expires_at < ?")
-      .bind(now)
-      .run();
-    const limit = await e
-      .DB!.prepare(
-        "INSERT INTO inquiry_rate_limits (key,count,expires_at) VALUES (?,1,?) ON CONFLICT(key) DO UPDATE SET count = count + 1 RETURNING count",
-      )
-      .bind(key, now + 3600000)
-      .first<{ count: number }>();
-    if (!limit || limit.count > 5)
-      return Response.json(
-        {
-          saved: false,
-          error:
-            "You have sent several inquiries recently. Please try again in one hour.",
-        },
-        { status: 429, headers: { ...headers, "Retry-After": "3600" } },
-      );
+    const limited = await inquiryLimit(request, e.DB!, e.RATE_LIMIT_SALT!, now);
+    if (limited) return limited;
     const id = crypto.randomUUID();
     const details = {
       name: data.name,
