@@ -1,3 +1,4 @@
+import { CottagePhoto } from "@/components/cottage-photo";
 import { LakeFilm } from "@/components/lake-film";
 import { VisitorLink } from "@/components/visitor-link";
 import { publishedOne, runtime } from "@/lib/cms-server";
@@ -67,7 +68,7 @@ export default async function Home() {
           <h2>Look around</h2>
           <div className="estate-pair">
             <article>
-              <LandPhoto slot="house" alt="Snow beneath the trees beside a home at PARMA" />
+              <CottagePhoto />
               <h3>Five sanctuaries</h3>
               <VisitorLink className="estate-outline" href="/sanctuaries">See the sanctuaries</VisitorLink>
             </article>
