@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type Connection = EventTarget & { saveData?: boolean };
 
 const portraitPhone = "(max-width: 720px) and (orientation: portrait)";
-const filmRoot = "/_review/film/";
+const filmRoot = "/_review/film/v2/";
 
 export function LakeFilm() {
   const player = useRef<HTMLVideoElement>(null);
@@ -58,8 +58,8 @@ export function LakeFilm() {
   return (
     <div className="estate-film">
       <picture>
-        <source media={portraitPhone} srcSet="/_review/film/phone.jpg" />
-        <img src="/_review/film/desktop.jpg" alt="The lake and wooded hills at PARMA seen from above" fetchPriority="high" />
+        <source media={portraitPhone} srcSet="/_review/film/v2/phone.jpg" />
+        <img src="/_review/film/v2/desktop.jpg" alt="The lake and wooded hills at PARMA seen from above" fetchPriority="high" />
       </picture>
       <video ref={player} muted loop playsInline preload="none" aria-hidden="true"
         onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
