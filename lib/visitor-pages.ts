@@ -1,5 +1,5 @@
 // Open each destination here only after its replacement has been reviewed.
-export const finishedPages: readonly string[] = ["/", "/estate", "/sanctuaries", "/experiences", "/story"];
+export const finishedPages: readonly string[] = ["/", "/estate", "/sanctuaries", "/experiences", "/story", "/contact", "/privacy", "/terms", "/accessibility"];
 
 export function isFinished(path: string) {
   return finishedPages.includes(path);

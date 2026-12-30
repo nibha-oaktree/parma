@@ -1,6 +1,7 @@
 import type { ContentData } from "@/lib/cms-shared";
 import { nav } from "@/lib/content";
 
+import { SayHello } from "./visitor-message";
 import { VisitorLink } from "./visitor-link";
 import { isFinished } from "@/lib/visitor-pages";
 
@@ -40,9 +41,13 @@ export function Footer({ settings }: { settings: ContentData }) {
   return (
     <>
       <SocialButtons links={links} rail />
+      <SayHello email={String(settings.email || "")} whatsapp={links.find(([label])=>label==="WhatsApp")?.[1]} />
       <footer className="estate-base">
         <div className="estate-width">
-          <p>{String(settings.location)}</p>
+          <div className="guest-address">
+            <p>{String(settings.location)}</p>
+            {settings.email && <a href={"mailto:"+settings.email}>{String(settings.email)}</a>}
+          </div>
           <nav aria-label="Footer navigation">
             {[...nav, ...legal.filter(([, path]) => isFinished(path))].map(([label, href]) => (
               <VisitorLink href={href} key={label}>{label}</VisitorLink>

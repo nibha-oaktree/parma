@@ -35,7 +35,7 @@ const guide=await (await fetch(origin+'/experiences')).text();
 assert(guide.includes('<h1>Experiences</h1>'));
 assert.equal((guide.match(/<figcaption>Stock photo<\/figcaption>/g)||[]).length,1);
 assert.equal((guide.match(/Everything is by arrangement[.]<\/p>/g)||[]).length,1);
-assert(!guide.includes('href="/contact"'));
+assert(guide.includes('href="/contact"'));
 assert(guide.includes('id="hidden-gems"'));
 const nearbyLinks = [...guide.matchAll(/<a\b[^>]*href="https:[^"]+"[^>]*>/g)]
  .map(match => match[0]).filter(tag => !tag.includes("instagram.com"));

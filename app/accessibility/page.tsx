@@ -2,45 +2,21 @@ import Link from "@/components/site-link";
 import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Accessibility",
-  description:
-    "Accessibility information for the PARMA by Nibha website and property inquiries.",
+  description: "Accessibility information for PARMA by Nibha in Nevada City, California.",
 };
 export default function Accessibility() {
   return (
     <article className="legal">
-      <div className="legal-banner" />
-      <span className="eyebrow">PARMA by Nibha / ACCESSIBILITY</span>
-      <h1>Room for everyone.</h1>
-      <p>
-        We want this website to be easy to explore. It includes semantic page
-        structure, keyboard-operable navigation, labeled form fields, visible
-        focus indicators, reduced-motion support, and descriptive image text.
-      </p>
-      <h2>Using the website</h2>
-      <p>
-        Use the “Skip to content” link to move past navigation. Gallery images
-        can be opened with a keyboard; use left and right arrows to browse and
-        Escape to close. The estate map can also be explored using its labeled
-        buttons. Your device’s reduced-motion setting disables decorative
-        animation.
-      </p>
-      <h2>Physical accessibility</h2>
-      <p>
-        Property and residence accessibility details have not yet been verified.
-        Concrete estate roads do not establish step-free access to houses or
-        facilities. Please include your access requirements in your inquiry so
-        the team can discuss the specific spaces and arrangements.
-      </p>
+      <h1>Accessibility</h1>
+      <h2>Using this site</h2>
+      <p>Use Skip to content to move past the navigation. Tab moves between links and controls. Press Enter to activate a button. Escape closes the phone menu and the Say hello window.</p>
+      <h2>Motion and pictures</h2>
+      <p>Use the pause button on Home to stop the opening film. With reduced motion selected, the opening shows a still. The lake comparison uses two separate images with descriptions for screen readers.</p>
+      <h2>Planning a visit</h2>
+      <p>Step-free routes and individual building access are still being checked. Tell us what you need so we can discuss the specific spaces before you travel.</p>
       <h2>Feedback</h2>
-      <p>
-        If you encounter a barrier, please describe the page and issue in your
-        inquiry or use the contact details provided in your property
-        correspondence. A direct accessibility contact will be added once
-        supplied by the owner.
-      </p>
-      <Link className="underlined-link" href="/contact">
-        Share your access needs ↗
-      </Link>
+      <p>If something is hard to read or use, please tell us the page and where you got stuck. You can email us directly from the footer.</p>
+      <Link href="/contact">Get in touch</Link>
     </article>
   );
 }

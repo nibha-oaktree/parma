@@ -18,7 +18,8 @@ const date = z
   .default("");
 export const inquirySchema = z
   .object({
-    name: z.string().trim().min(2, "Please enter your full name.").max(120),
+    channel: z.enum(["contact","hello"]).optional(),
+    name: z.string().trim().max(120).optional().default(""),
     email: z
       .string()
       .trim()
@@ -42,7 +43,7 @@ export const inquirySchema = z
     message: z
       .string()
       .trim()
-      .min(20, "Please share at least 20 characters about your plans.")
+      .min(1, "Please write a message.")
       .max(6000),
     source: optionalText(),
     consent: z.literal(true, {
@@ -55,7 +56,14 @@ export const inquirySchema = z
     website: z.string().max(0, "Unable to submit.").optional().default(""),
     startedAt: z.number(),
   })
+  .superRefine((v, ctx) => {
+    if (v.channel !== "hello" && v.name.length < 2)
+      ctx.addIssue({code:"custom",path:["name"],message:"Please enter your full name."});
+    if (!v.channel && v.message.length < 20)
+      ctx.addIssue({code:"custom",path:["message"],message:"Please share at least 20 characters about your plans."});
+  })
   .refine((v) => !v.arrival || !v.departure || v.departure >= v.arrival, {
     path: ["departure"],
     message: "Departure must be on or after arrival.",
-  });
+  })
+  .transform(v => ({ ...v, name: v.channel === "hello" ? "Visitor" : v.name }));

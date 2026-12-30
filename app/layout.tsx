@@ -7,6 +7,7 @@ import { publishedOne } from "@/lib/cms-server";
 import { settingsDefault } from "@/lib/cms-shared";
 import { Footer } from "@/components/estate-footer";
 import "./home.css";
+import "./messages.css";
 
 async function siteSettings() {
   return (await publishedOne("settings", "site")) || settingsDefault;

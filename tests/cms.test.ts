@@ -64,7 +64,7 @@ assert(isFinished("/estate"));
 assert.equal(previousHome("/gallery"), "/estate");
 assert.equal(previousHome("/stay"), "/sanctuaries");
 assert.equal(previousHome("/stay/unknown"), undefined);
-assert(isFinished("/sanctuaries") && !isFinished("/contact"));
+assert(isFinished("/sanctuaries") && isFinished("/contact"));
 const changes = schemas.residences.parse({
   ...rows[4].data, name: "Edited name", bedrooms: 2, studioKitchen: "No",
 });

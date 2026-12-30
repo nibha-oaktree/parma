@@ -3,12 +3,12 @@
  * Every transition uses a real native click; no DOM click injection or HTTP checks.
  * Only reads production. Local sign-in fixture is explicitly loopback-only.
  */
-export const publicRoutes = ['/', '/estate', '/sanctuaries', '/experiences', '/story'];
+export const publicRoutes = ['/', '/estate', '/sanctuaries', '/experiences', '/story', '/contact', '/privacy', '/terms', '/accessibility'];
 export const activityRoutes = ['/services', '/activities', '/restore', '/create', '/gather', '/camp-rv', '/events'];
 export const previousRoutes = [
   '/homes', '/stay', ...activityRoutes, '/wellness',
   '/gallery', '/journal', '/philosophy',
-  '/meet-the-founder', '/healing-earth', '/around-parma', '/contact', '/privacy', '/terms', '/accessibility',
+  '/meet-the-founder', '/healing-earth', '/around-parma',
 ];
 export const adminRoutes = ['/admin', ...['homepage','media','residences','facilities','events','journal','social','inquiries','settings','users'].map(x=>`/admin/${x}`)];
 const state = tab => tab.getAXState({emit:false,disableDiffing:true});
@@ -44,7 +44,7 @@ export async function runPublic(tab, {mobile=false}={}) {
    await tab.click(indexOf(tree, line => line.includes('button') && line.includes('Open menu')));
  }
  const menu = await state(tab);
- if (menu.includes('Coming next') || !menu.includes('coming soon')) throw Error('Check pending navigation labels');
+ if (menu.includes("Coming next") || !menu.includes("Get in touch")) throw Error('Contact menu is unavailable');
  if (menu.split('\n').some(line => line.includes('link ') &&
      previousRoutes.some(path => line.includes('Value: ') && line.split('Value: ')[1].split(/[?#\s]/)[0].endsWith(path)))) {
    throw Error('Hidden page still linked');
