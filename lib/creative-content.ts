@@ -16,6 +16,7 @@ export const creativeDefaults = {
   wellnessText: 'Rest can be simple: a quieter morning, time beside the water, an afternoon without a screen. There is room here for solitude, creative expression, and the kind of conversation that helps you feel connected.\n\nSauna, steam, and cold plunge are part of the estate’s infrastructure. Operation, access, and suitability must be confirmed with the property team before making plans.',
   wellnessFuture: 'Digital quiet. Meditation. Movement. Sound and music. Tea rituals, nourishing meals, and creative exploration. These are possibilities for future gatherings, not a currently scheduled program.',
   founderEnabled: true,
+  ownerNoteApproved: false,
   founderTitle: 'A note from the founder',
   founderText: 'Restoring a century-old lake taught me more about interconnectedness than any philosophy could have in theory.\n\nRather than imposing our ideas on nature, what if we worked with the intelligence that already exists within it?\n\nThis question continues to shape PARMA — not only in how we approach the land, but also in how we create, collaborate, and coexist.\n\nI see PARMA as an evolving space for people who share that curiosity.',
   founderStoryEnabled: false,

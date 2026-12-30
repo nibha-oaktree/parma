@@ -1,3 +1,4 @@
+import { reviewMode } from "@/lib/launch";
 import { database, published, publishedOne, runtime } from "@/lib/cms-server";
 import { homes } from "@/lib/visitor-pages";
 import { homeSummary } from "@/lib/residence-summary";
@@ -29,11 +30,13 @@ async function calendar():Promise<Availability> {
 }
 
 export async function GET(){
+  if (!reviewMode()) return reply({error:"Stays are closed."}, 403);
   try{return reply(await calendar())}
   catch{return reply({error:"Calendar unavailable."},503)}
 }
 
 export async function POST(request:Request){
+  if (!reviewMode()) return reply({error:"Stays are closed."}, 403);
   if(request.headers.get("Origin")!==new URL(request.url).origin || !request.headers.get("content-type")?.startsWith("application/json"))
     return reply({error:"Use the form on this site."},403);
   const input=await request.text();

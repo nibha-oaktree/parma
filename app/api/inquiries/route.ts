@@ -1,3 +1,4 @@
+import { inquiryEnabled } from "@/lib/launch";
 import { inquiryLimit } from "@/lib/inquiry-limit";
 import { env } from "cloudflare:workers";
 import { inquirySchema } from "@/lib/inquiry-validation";
@@ -13,7 +14,7 @@ function config() {
 }
 function connected(e: InquiryEnv) {
   return !!(
-    e.DB &&
+    inquiryEnabled() && e.DB &&
     e.RESEND_API_KEY &&
     e.INQUIRY_TO_EMAIL &&
     e.INQUIRY_FROM_EMAIL &&
@@ -31,6 +32,7 @@ export async function GET() {
   return reply({ connected: connected(config()) });
 }
 export async function POST(request: Request) {
+  if (!inquiryEnabled()) return reply({saved:false,error:"Please contact us by email."},503);
   const e = config();
   const origin = request.headers.get("origin");
   if (!origin || origin !== new URL(request.url).origin)

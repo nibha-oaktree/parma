@@ -122,7 +122,7 @@ export function MessageForm({ email, small = false }: { email: string; small?: b
   );
 }
 
-export function SayHello({ email, whatsapp }: { email: string; whatsapp?: string }) {
+export function SayHello({ email, whatsapp, forms }: { email: string; whatsapp?: string; forms: boolean }) {
   const path = usePathname();
   const dialog = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
@@ -140,14 +140,16 @@ export function SayHello({ email, whatsapp }: { email: string; whatsapp?: string
         <button className="guest-close" type="button" aria-label="Close Say hello"
           onClick={()=>dialog.current?.close()}><X aria-hidden="true" /></button>
         <h2 id="hello-heading">Say hello</h2>
-        <p>We&apos;ll reply as soon as we can.</p>
-        {whatsapp && (
+        {forms ? <p>We&apos;ll reply as soon as we can.</p> : (
+          <p><a href={"mailto:" + email}>{email}</a></p>
+        )}
+        {forms && whatsapp && (
           <div className="guest-methods">
             <button type="button" className="estate-outline" onClick={()=>dialog.current?.querySelector<HTMLInputElement>("input[name=email]")?.focus()}>Message</button>
             <a className="estate-outline" href={whatsapp} rel="noopener noreferrer" target="_blank">WhatsApp</a>
           </div>
         )}
-        {open && <MessageForm email={email} small />}
+        {forms && open && <MessageForm email={email} small />}
       </dialog>
     </>
   );

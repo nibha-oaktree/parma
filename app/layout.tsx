@@ -1,3 +1,4 @@
+import { reviewMode, inquiryEnabled, visitorOrigin } from "@/lib/launch";
 import { Reservations } from "@/components/reservations";
 import type { Metadata } from "next";
 import "./globals.css";
@@ -20,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = String(settings.location);
   const title = name + " — " + description;
   return {
-    metadataBase: new URL(String(settings.webAddress)),
+    metadataBase: new URL(visitorOrigin(settings.webAddress)),
     title: { default: title, template: "%s | " + name },
     description,
     icons: { icon: String(settings.favicon || "/favicon.svg") },
@@ -38,17 +39,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const name = String(settings.name);
   const place = {
     "@context": "https://schema.org", "@type": "Place", name,
-    description: settings.location, url: settings.webAddress,
+    description: settings.location, url: visitorOrigin(settings.webAddress),
     address: { "@type": "PostalAddress", addressLocality: "Nevada City", addressRegion: "CA", addressCountry: "US" },
   };
   return (
     <html lang="en">
       <body>
         <PublicChrome>
-          <Navigation name={name} logo={String(settings.logo || "")} />
+          <Navigation review={reviewMode()} name={name} logo={String(settings.logo || "")} />
         </PublicChrome>
         <main id="main">{children}</main>
-        <PublicChrome><Footer settings={settings} /><Reservations /></PublicChrome>
+        <PublicChrome><Footer settings={settings} review={reviewMode()} forms={reviewMode() || inquiryEnabled()} />
+          {reviewMode() && <Reservations />}</PublicChrome>
         <script type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(place).replace(/</g, "\\u003c") }} />
       </body>

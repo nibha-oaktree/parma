@@ -1,3 +1,4 @@
+import { reviewMode } from "@/lib/launch";
 import type { Metadata } from "next";
 import Link from "@/components/site-link";
 import { SiteImage } from "@/components/site-image";
@@ -17,7 +18,7 @@ export default async function Story() {
   const [home, events, posts] = await Promise.all([
     publishedOne("homepage", "home"), published("events"), published("journal"),
   ]);
-  const note = home?.founderEnabled && home.founderText !== creativeDefaults.founderText
+  const note = home?.founderEnabled && (reviewMode() || home.ownerNoteApproved === true) && home.founderText !== creativeDefaults.founderText
     ? String(home.founderText || "").trim() : "";
   const paragraphs = note.split(/\r?\n\s*\r?\n/).map(line => line.trim()).filter(Boolean);
   const gatherings = events

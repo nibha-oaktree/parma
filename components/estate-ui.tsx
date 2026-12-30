@@ -45,18 +45,18 @@ export function Reveal({
     </motion.div>
   );
 }
-function MenuLinks({ close }: { close?: () => void }) {
+function MenuLinks({ close, review }: { close?: () => void; review: boolean }) {
   return <>
-    {nav.map(([label, href], index) => (
+    {nav.filter(([, href]) => review || href !== "#reservations").map(([label, href]) => (
       <VisitorLink key={label} href={href} onClick={close}
-        className={index === nav.length - 1 ? "estate-action" : undefined}>
+        className={href === (review ? "#reservations" : "/contact") ? "estate-action" : undefined}>
         {label}
       </VisitorLink>
     ))}
   </>;
 }
 
-export function Navigation({ name, logo }: { name: string; logo: string }) {
+export function Navigation({ name, logo, review }: { name: string; logo: string; review: boolean }) {
   const [open, setOpen] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -85,7 +85,7 @@ export function Navigation({ name, logo }: { name: string; logo: string }) {
             {open ? <X /> : <Menu />}
           </button>
           <nav id="estate-menu" aria-label="Main navigation" data-open={open}>
-            <MenuLinks close={() => setOpen(false)} />
+            <MenuLinks review={review} close={() => setOpen(false)} />
           </nav>
         </div>
       </header>

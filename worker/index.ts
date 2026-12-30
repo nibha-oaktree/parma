@@ -1,5 +1,6 @@
-import { isPreviousPage, isFinished, previousHome, previousExperience, previousStory } from "../lib/visitor-pages";
-import { published } from "../lib/cms-server";
+import { finishedPages, isPreviousPage, isFinished, previousHome, previousExperience, previousStory } from "../lib/visitor-pages";
+import { visitorOrigin } from "../lib/launch";
+import { published, publishedOne } from "../lib/cms-server";
 import { pages } from "../lib/content";
 import { ensureNearbyUpgrade } from '../lib/nearby-upgrade';
 import handler from "vinext/server/fetch-handler";
@@ -49,6 +50,34 @@ const worker = {
       // Keep the CMS, owner previews, files and API endpoints on their normal paths.
       const requested = new URL(request.url).pathname;
       const path = requested.replace(/\/+$/, "") || "/";
+      const mode = (env as unknown as { SITE_MODE?: string }).SITE_MODE;
+      const dashboard = /^\/(?:api\/)?admin(?:\/|$)/i.test(path);
+      const hidden = { "X-Robots-Tag": "noindex, nofollow", "Cache-Control": "private, no-store" };
+      if (dashboard && mode !== "review") {
+        // Only trust identity headers from the Sites edge, with no alternate origin.
+        const visitor = request.headers.get("oai-authenticated-user-id");
+        const email = request.headers.get("oai-authenticated-user-email")?.toLowerCase();
+        const owner = (env as unknown as { ADMIN_OWNER_EMAIL?: string }).ADMIN_OWNER_EMAIL;
+        if (!visitor || !email || !owner || email !== owner.trim().toLowerCase()) {
+          return new Response("Forbidden", {status:403, headers:hidden});
+        }
+      }
+      if (mode !== "review" && path === "/api/reservations") {
+        return new Response(null, {status:403, headers:hidden});
+      }
+      const live = mode === "launch";
+      if (path === "/robots.txt") {
+        const rules = live ? "Allow: /\nDisallow: /admin\nDisallow: /api/\n" : "Disallow: /\n";
+        const address = live ? visitorOrigin((await publishedOne("settings","site"))?.webAddress) : "";
+        return new Response("User-agent: *\n" + rules + (live ? "Sitemap: " + address + "/sitemap.xml\n" : ""),
+          {headers:{"Content-Type":"text/plain; charset=utf-8","Cache-Control":"no-store"}});
+      }
+      if (path === "/sitemap.xml") {
+        const base = visitorOrigin((await publishedOne("settings","site"))?.webAddress);
+        const urls = finishedPages.map(page => "<url><loc>" + base + page + "</loc></url>");
+        return new Response('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls.join("") + "</urlset>",
+          { headers: {"Content-Type":"application/xml", "Cache-Control":"no-store"} });
+      }
       if (["GET", "HEAD"].includes(request.method)) {
         const address = path.replace(/\/index\.html$/, "");
         const destination = previousHome(address) || previousExperience(address) || previousStory(address);
@@ -74,6 +103,21 @@ const worker = {
         secured.headers.set('X-Robots-Tag','noindex, nofollow');
         secured.headers.append('Vary','Cookie');
         return secured;
+      }
+      if (response.headers.get("Content-Type")?.includes("text/html")) {
+        const result = new Response(response.body, response);
+        result.headers.set("Cache-Control","private, no-store");
+        if (!live || !isFinished(path) || response.status !== 200) {
+          result.headers.set("X-Robots-Tag","noindex, nofollow");
+          return result;
+        }
+        const base = visitorOrigin((await publishedOne("settings","site"))?.webAddress);
+        const link = base + path;
+        return new HTMLRewriter().on("head", {
+          element(head) {
+            head.append(`<link rel="canonical" href="${link}"><meta property="og:url" content="${link}">`, {html:true});
+          }
+        }).transform(result);
       }
       return response;
     });

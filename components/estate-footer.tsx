@@ -31,7 +31,7 @@ function SocialButtons({ links, rail = false }: { links: string[][]; rail?: bool
   );
 }
 
-export function Footer({ settings }: { settings: ContentData }) {
+export function Footer({ settings, review, forms }: { settings: ContentData; review: boolean; forms: boolean }) {
   const phone = String(settings.whatsappNumber || "").replace(/[ ().+-]/g, "");
   const links = [
     ["WhatsApp", /^[1-9]\d{6,14}$/.test(phone) ? "https://wa.me/" + phone : ""],
@@ -41,7 +41,7 @@ export function Footer({ settings }: { settings: ContentData }) {
   return (
     <>
       <SocialButtons links={links} rail />
-      <SayHello email={String(settings.email || "")} whatsapp={links.find(([label])=>label==="WhatsApp")?.[1]} />
+      <SayHello forms={forms} email={String(settings.email || "")} whatsapp={links.find(([label])=>label==="WhatsApp")?.[1]} />
       <footer className="estate-base">
         <div className="estate-width">
           <div className="guest-address">
@@ -49,7 +49,7 @@ export function Footer({ settings }: { settings: ContentData }) {
             {settings.email && <a href={"mailto:"+settings.email}>{String(settings.email)}</a>}
           </div>
           <nav aria-label="Footer navigation">
-            {[...nav, ...legal.filter(([, path]) => isFinished(path))].map(([label, href]) => (
+            {[...nav.filter(([, href]) => review || href !== "#reservations"), ...legal.filter(([, path]) => isFinished(path))].map(([label, href]) => (
               <VisitorLink href={href} key={label} className={href === "#reservations" ? "footer-reservations" : undefined}>{label}</VisitorLink>
             ))}
           </nav>

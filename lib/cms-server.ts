@@ -8,6 +8,8 @@ import {
   type ContentData,
 } from "./cms-shared";
 export type CmsEnv = {
+  SITE_MODE?: string;
+  VERIFIED_SENDER?: string;
   DB?: D1Database;
   BUCKET?: R2Bucket;
   ADMIN_OWNER_EMAIL?: string;
