@@ -12,6 +12,13 @@ export const metadata: Metadata = {
 };
 
 const facts = [["25", "acres"], ["5 acres", "of lake"], ["1 acre", "of koi pond"], ["5", "homes"]];
+const climb = [
+  ["The foothills.", "Private land. Deep forest. The mountain road begins."],
+  ["Downieville.", "An old Gold Rush town with its mountain soul intact."],
+  ["Sierra City.", "A single street along Highway 49. Motorcycles, mountain air and the North Yuba River."],
+  ["Sierra Buttes.", "A rough 4x4 track, steep metal stairs and endless views from the old fire lookout."],
+];
+
 const wildlife = [
   "Two resident bears",
   "Mountain lions",
@@ -62,7 +69,7 @@ export default function Estate() {
       <section className="estate-wash land-wild">
         <div className="estate-width">
           <h2>Then the wild came back</h2>
-          <p>PARMA is private land inside Tahoe National Forest, in the foothills of the Sierra. We set out to bring back a lake. Much more came back with it. The turtles returned, and so did the butterflies. Canada geese stop here as they migrate, and some very unusual ducks come to breed.</p>
+          <p>We set out to bring back a lake. Much more came back with it. The turtles returned, and so did the butterflies. Canada geese stop here as they migrate, and some very unusual ducks come to breed.</p>
           {photos && (
             <div className="land-shores">
               <View file="lake-shore" alt="Trees and grass along the water’s edge" />
@@ -77,6 +84,23 @@ export default function Estate() {
             <h3 id="coexistence">Living alongside them</h3>
             <p>These animals live here. Watch from a distance and never feed them. Keep food and trash shut away, dogs on a leash, and children close, above all at dawn and dusk.</p>
           </aside>
+        </div>
+      </section>
+      <section className="land-climb" aria-labelledby="wild-side">
+        <div className="estate-width">
+          <h2 id="wild-side">Enter the wild side</h2>
+          <p className="climb-lead">The road only gets wilder from here.</p>
+          <p>PARMA lies on private land inside Tahoe National Forest, in the Sierra foothills, Nevada City, California. Follow the mountain road into old Gold Rush country, through towns with grit and character, alongside the North Yuba River and towards jagged peaks where the road finally gives way to rock and steel.</p>
+          <ol role="list">
+            {climb.map(([place, detail]) => (
+              <li key={place}>
+                <h3>{place}</h3>
+                <p>{detail}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="climb-close">Dangerously beautiful.</p>
+          <p className="climb-note">Snow can close the high roads. Check conditions with Tahoe National Forest before you go.</p>
         </div>
       </section>
       <section className="estate-width land-places">
