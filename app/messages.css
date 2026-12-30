@@ -78,3 +78,11 @@ body:has(.guest-bubble) footer.estate-base {padding-bottom:90px}
   body:has(.guest-bubble) main :is(.estate-hello,.estate-lake>div,.story-copy,.legal,.estate-home section.estate-width) {scroll-margin-bottom:74px}
 }
 .guest-methods {display:flex;gap:14px;flex-wrap:wrap;margin-top:16px}
+
+/* Keep a clear lane for the fixed greeting while reading narrow pages. */
+@media (max-width: 1029px) {
+  body:has(.guest-bubble) main .estate-width {
+    width:calc(93% - 68px);
+    margin-inline:7% auto;
+  }
+}

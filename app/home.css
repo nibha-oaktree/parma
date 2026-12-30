@@ -158,7 +158,7 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
 .estate-film button {
   position:absolute;
   bottom:22px;
-  right:5%;
+  right:max(5%, 76px);
   border-radius:50%;
   background:var(--paper);
   color:var(--forest);

@@ -35,7 +35,6 @@ export default function Estate() {
     <div className="estate-home land-page">
       <section className="estate-width land-opening">
         <h1>The Estate</h1>
-        <p>Water, woodland, gardens and workshops on 25 acres.</p>
         <img src="/estate-media/DJI_0236-HDR-2400.jpg" width={2400} height={1798}
           alt="An aerial view of the lake, woodland and buildings at PARMA" fetchPriority="high" />
       </section>

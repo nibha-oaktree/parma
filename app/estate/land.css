@@ -1,8 +1,5 @@
-.estate-home .land-opening p {
-  margin:18px 0 clamp(24px,3vw,40px);
-  text-wrap:pretty;
-}
 .estate-home .land-opening img {
+  margin-top:clamp(24px,3vw,40px);
   aspect-ratio:2.15;
   object-position:center 50%;
 }
