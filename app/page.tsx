@@ -68,8 +68,8 @@ export default async function Home() {
           <div className="estate-pair">
             <article>
               <LandPhoto slot="house" alt="Snow beneath the trees beside a home at PARMA" />
-              <h3>Five homes</h3>
-              <VisitorLink className="estate-outline" href="/homes">See the homes</VisitorLink>
+              <h3>Five sanctuaries</h3>
+              <VisitorLink className="estate-outline" href="/sanctuaries">See the sanctuaries</VisitorLink>
             </article>
             <article>
               <LandPhoto slot="spring" alt="Sunlight on a shallow stream between trees" />

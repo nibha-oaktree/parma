@@ -3,10 +3,10 @@
  * Every transition uses a real native click; no DOM click injection or HTTP checks.
  * Only reads production. Local sign-in fixture is explicitly loopback-only.
  */
-export const publicRoutes = ['/', '/homes', '/experiences'];
+export const publicRoutes = ['/', '/sanctuaries', '/experiences'];
 export const activityRoutes = ['/services', '/activities', '/restore', '/create', '/gather', '/camp-rv', '/events'];
 export const previousRoutes = [
-  '/estate', '/stay', ...activityRoutes, '/wellness',
+  '/estate', '/homes', '/stay', ...activityRoutes, '/wellness',
   '/gallery', '/journal', '/philosophy',
   '/meet-the-founder', '/healing-earth', '/around-parma', '/contact', '/privacy', '/terms', '/accessibility',
 ];
@@ -56,11 +56,11 @@ export async function runPublic(tab, {mobile=false}={}) {
    const top = await state(tab);
    await tab.click(indexOf(top, line => line.includes('button') && line.includes('Open menu')));
  }
- await clickPath(tab,'/homes');
+ await clickPath(tab,'/sanctuaries');
  await tab.goto(new URL('/',await tab.url()).href);
  for (const path of previousRoutes) {
    await tab.goto(new URL(path, await tab.url()).href);
-   const target = path === '/stay' ? '/homes' : (activityRoutes.includes(path) || path === '/around-parma') ? '/experiences' : '/';
+   const target = ['/homes','/stay'].includes(path) ? '/sanctuaries' : (activityRoutes.includes(path) || path === '/around-parma') ? '/experiences' : '/';
    await assertPage(tab, target);
    rows.push({path, result:'returned to ' + target});
  }

@@ -8,14 +8,17 @@ for(const path of [...previousRoutes,...[1,2,3,4,5].map(n => "/stay/house-"+n)])
  const response=await fetch(origin+path,{redirect:'manual'});
  assert.equal(response.status,307,path);
  const slug=path.startsWith('/stay/house-') ? anchors[Number(path.at(-1))-1] : '';
- const expected=slug ? '/homes#'+slug : path==='/stay' ? '/homes' : path==='/around-parma' ? '/experiences#hidden-gems' : activityRoutes.includes(path) ? '/experiences' : '/';
+ const expected=slug ? '/sanctuaries#'+slug : ['/homes','/stay'].includes(path) ? '/sanctuaries' : path==='/around-parma' ? '/experiences#hidden-gems' : activityRoutes.includes(path) ? '/experiences' : '/';
  assert.equal(new URL(response.headers.get('location'),origin).href,origin+expected);
  console.log('PASS temporary redirect',path);
 }
 const sitemap=await (await fetch(origin+'/sitemap.xml')).text();
 assert.equal(sitemap.match(/<loc>/g)?.length,publicRoutes.length);
 assert.equal((await fetch(origin+'/unknown-place')).status,404);
-const homesHTML = await (await fetch(origin+'/homes')).text();
+assert(sitemap.includes('/sanctuaries</loc>') && !sitemap.includes('/homes</loc>'));
+const homesHTML = await (await fetch(origin+'/sanctuaries')).text();
+assert(homesHTML.includes('<h1>Five sanctuaries</h1>'));
+assert(!homesHTML.includes('href="/homes"'));
 for (const target of anchors) {
  assert(homesHTML.includes('id="'+target+'"'),target+' fragment');
  assert(homesHTML.includes('href="#'+target+'"'),target+' link');

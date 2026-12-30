@@ -8,8 +8,8 @@ import "./homes.css";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Five homes",
-  description: `Five homes in ${site.location}.`,
+  title: "Five sanctuaries",
+  description: `Five sanctuaries in ${site.location}.`,
 };
 
 export default async function Homes() {
@@ -17,7 +17,7 @@ export default async function Homes() {
   return (
     <div className="estate-home homes-page">
       <section className="estate-width homes-intro">
-        <h1>Five homes</h1>
+        <h1>Five sanctuaries</h1>
         <img
           src="/_review/seasons/estate-2200.webp"
           srcSet="/_review/seasons/estate-640.webp 640w, /_review/seasons/estate-1200.webp 1200w, /_review/seasons/estate-2200.webp 2200w"

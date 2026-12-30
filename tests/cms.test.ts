@@ -55,12 +55,14 @@ for (const [index, home] of homes.entries()) {
     name: home.name,
     fact: index === 4 ? "One bedroom, with its own kitchen" : "Two bedrooms",
   });
-  assert.equal(previousHome("/stay/" + home.id), "/homes#" + home.anchor);
+  assert.equal(previousHome("/stay/" + home.id), "/sanctuaries#" + home.anchor);
 }
 assert.equal(JSON.stringify(rows), originals);
-assert.equal(previousHome("/stay"), "/homes");
+assert.equal(previousHome("/homes"), "/sanctuaries");
+assert(!isFinished("/homes"));
+assert.equal(previousHome("/stay"), "/sanctuaries");
 assert.equal(previousHome("/stay/unknown"), undefined);
-assert(isFinished("/homes") && !isFinished("/contact"));
+assert(isFinished("/sanctuaries") && !isFinished("/contact"));
 const changes = schemas.residences.parse({
   ...rows[4].data, name: "Edited name", bedrooms: 2, studioKitchen: "No",
 });
