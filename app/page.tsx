@@ -50,7 +50,7 @@ export default async function Home() {
         <div>
           <h2>It began with an empty lake</h2>
           <p>When we got this land in 2020, this lake was completely dry. We found the holes, filled them and waited for the rain. The water came back.</p>
-          <VisitorLink className="estate-outline" href="/journal">Read the story</VisitorLink>
+          <VisitorLink className="estate-outline" href="/story">Read the story</VisitorLink>
         </div>
       </section>
       <section className="estate-width estate-land">

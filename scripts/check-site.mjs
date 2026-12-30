@@ -8,7 +8,7 @@ for(const path of [...previousRoutes,...[1,2,3,4,5].map(n => "/stay/house-"+n)])
  const response=await fetch(origin+path,{redirect:'manual'});
  assert.equal(response.status,307,path);
  const slug=path.startsWith('/stay/house-') ? anchors[Number(path.at(-1))-1] : '';
- const expected=path==='/gallery' ? '/estate' : slug ? '/sanctuaries#'+slug : ['/homes','/stay'].includes(path) ? '/sanctuaries' : path==='/around-parma' ? '/experiences#hidden-gems' : activityRoutes.includes(path) ? '/experiences' : '/';
+ const expected=['/journal','/philosophy','/meet-the-founder','/healing-earth'].includes(path) ? '/story' : path==='/gallery' ? '/estate' : slug ? '/sanctuaries#'+slug : ['/homes','/stay'].includes(path) ? '/sanctuaries' : path==='/around-parma' ? '/experiences#hidden-gems' : activityRoutes.includes(path) ? '/experiences' : '/';
  assert.equal(new URL(response.headers.get('location'),origin).href,origin+expected);
  console.log('PASS temporary redirect',path);
 }

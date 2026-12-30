@@ -1,4 +1,4 @@
-import { isPreviousPage, isFinished, previousHome, previousExperience } from "../lib/visitor-pages";
+import { isPreviousPage, isFinished, previousHome, previousExperience, previousStory } from "../lib/visitor-pages";
 import { published } from "../lib/cms-server";
 import { pages } from "../lib/content";
 import { ensureNearbyUpgrade } from '../lib/nearby-upgrade';
@@ -18,6 +18,7 @@ async function previousDestination(path: string) {
   if (section === "stay") {
     return (await published("residences")).some(row => row.id === slug);
   }
+  if (isFinished("/story")) return false;
   return (await published(section === "events" ? "events" : "journal")).some(({ data }) =>
     data.slug === slug && (section !== "journal" || String(data.date) <= new Date().toISOString().slice(0, 10))
   );
@@ -50,7 +51,7 @@ const worker = {
       const path = requested.replace(/\/+$/, "") || "/";
       if (["GET", "HEAD"].includes(request.method)) {
         const address = path.replace(/\/index\.html$/, "");
-        const destination = previousHome(address) || previousExperience(address);
+        const destination = previousHome(address) || previousExperience(address) || previousStory(address);
         if (destination || await previousDestination(address)) {
           return new Response(null, {
             status: 307,

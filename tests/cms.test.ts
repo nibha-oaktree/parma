@@ -89,3 +89,24 @@ assert(isFinished("/experiences"));
 assert.equal(previousExperience("/services"),"/experiences");
 assert.equal(previousExperience("/contact"),undefined);
 console.log("PASS 13 published Experiences lines, admin copy, field mapping, omission and redirects");
+
+// Story can display a year without inventing a month and day for past gatherings.
+import { previousStory } from '../lib/visitor-pages';
+import { gatheringYear } from '../lib/story';
+for (const path of ['/philosophy','/meet-the-founder','/healing-earth','/journal'])
+  assert.equal(previousStory(path), '/story');
+assert(!previousStory('/journal/a-single-entry'));
+assert(isFinished('/story'));
+assert.equal(gatheringYear({completed:true,date:"2019-11-12"}),"2019");
+assert.equal(gatheringYear({completed:false,date:"2019-11-12"}),"");
+assert.equal(gatheringYear({completed:true,date:"2999-10-11"}),"");
+const past = {...blank('events'), title:'Local sample', slug:'local-sample', date:'', completed:true,
+  gatheringYear:'2019', description:'Fixture memory', lawfulConfirmed:true};
+const historical = schemas.events.parse(past);
+assert.equal(gatheringYear(historical),'2019');
+assert.throws(()=>validateForPublish('events',historical));
+assert(!schemas.events.safeParse({...past,completed:false}).success);
+assert(!schemas.events.safeParse({...past,gatheringYear:'2999'}).success);
+assert(!schemas.events.safeParse({...past,date:'2019-01-01'}).success);
+assert(!schemas.events.safeParse({...past,gatheringYear:''}).success);
+console.log("PASS Story aliases, year-only archive entries and past-only visibility");

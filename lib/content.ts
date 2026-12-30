@@ -11,7 +11,7 @@ export const nav = [
   ["The Estate", "/estate"],
   ["Sanctuaries", "/sanctuaries"],
   ["Experiences", "/experiences"],
-  ["Story", "/journal"],
+  ["Story", "/story"],
   ["Get in touch", "/contact"],
   ["Reservations", "/contact"],
 ] as const;

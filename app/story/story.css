@@ -1,0 +1,28 @@
+.story-page .story-opening h1 {margin-bottom:clamp(28px,3vw,44px)}
+.story-lakes {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:clamp(16px,2.2vw,32px);
+}
+.story-lakes figure {margin:0}
+.story-lakes figcaption {margin-top:10px;font:400 15px/1.5 var(--sans)}
+.story-page .story-copy {
+  max-width:650px;
+  margin:clamp(30px,4vw,56px) auto 0;
+  white-space:pre-line;
+}
+.story-page .story-copy p {max-width:none;font-size:clamp(18px,1.5vw,22px);line-height:1.6}
+.story-page .story-copy p + p {margin-top:1em}
+.story-section {border-top:1px solid var(--line)}
+.story-list {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:36px;margin-top:32px}
+.story-list article {max-width:680px}
+.story-page .story-list h3 {font-size:clamp(29px,3vw,37px);overflow-wrap:anywhere}
+.story-list h3 a {text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.story-list img {margin-bottom:18px}
+.story-list time {display:block;margin-top:10px;color:var(--forest)}
+.story-page .story-list p {margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:760px){
+  .story-lakes {grid-template-columns:1fr}
+  .story-list {grid-template-columns:1fr}
+}

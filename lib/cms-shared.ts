@@ -85,7 +85,7 @@ export const fieldSets: Record<Resource, Field[]> = {
       key,
       label: founderChapters.find(chapter => chapter.key === key)?.title ?? ({aroundTitle:"Beyond PARMA heading",aroundText:"Beyond PARMA introduction",philosophyTitle:"Philosophy heading",philosophyText:"Brand philosophy",earthCare:"Earth Care",peopleCare:"People Care",fairShare:"Fair Share",healingTitle:"Healing Earth heading",healingText:"Healing Earth future vision",healingPossibilities:"Future Healing Earth possibilities",conceptTitle:"Future concept heading",conceptText:"Greenhouse tea sanctuary concept",wellnessTitle:"Wellness heading",wellnessText:"Wellness philosophy & verified access information",wellnessFuture:"Future wellness possibilities",founderEnabled:"Show Founder's Note",founderTitle:"Founder's Note heading",founderText:"Founder's Note (optional)",founderStoryEnabled:"Show the full Founder page",invitationTitle:"Invitation heading",invitationText:"Contact & collaboration invitation"} as Record<string,string>)[key],
       type: key === "founderEnabled" || key === "founderStoryEnabled" ? "checkbox" : "textarea",
-      hint: key === "founderText" ? "Write in your own voice. Leave blank to keep this section hidden." : key === "founderStoryEnabled" ? "Enable after approving all five chapters, then publish the homepage record." : key.startsWith("concept") || key.startsWith("healing") || key === "wellnessFuture" ? "Future vision only. Do not describe an unconfirmed experience as operational or bookable." : undefined,
+      hint: key === "founderText" ? "Story → Meet Nibha. Replace the starter text with your own words. The original starter text and an empty note stay hidden." : key === "founderStoryEnabled" ? "Enable after approving all five chapters, then publish the homepage record." : key.startsWith("concept") || key.startsWith("healing") || key === "wellnessFuture" ? "Future vision only. Do not describe an unconfirmed experience as operational or bookable." : undefined,
     })),
 
     { key: "subtitle", label: "Subtitle" },
@@ -190,10 +190,14 @@ export const fieldSets: Record<Resource, Field[]> = {
       type: "select",
       options: eventCategories,
     },
+    {
+      key: "gatheringYear", label: "Past gathering year",
+      hint: "For Story, mark the event completed and enter its year instead of dates. Use the description for two or three lines and choose a cleared photograph.",
+    },
     { key: "date", label: "Start date", type: "date" },
     { key: "endDate", label: "End date", type: "date" },
     { key: "description", label: "Description", type: "textarea" },
-    { key: "image", label: "Event poster", type: "media" },
+    { key: "image", label: "Event poster or gathering photo", type: "media" },
     { key: "organizer", label: "Organizer information" },
     { key: "capacity", label: "Verified attendance limit", type: "number" },
     {
@@ -206,7 +210,7 @@ export const fieldSets: Record<Resource, Field[]> = {
       label: "External registration link",
       type: "url",
     },
-    { key: "completed", label: "Mark as completed", type: "checkbox" },
+    { key: "completed", label: "Mark as completed and include in Past gatherings", type: "checkbox" },
     {
       key: "lawfulConfirmed",
       label:
@@ -378,7 +382,8 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
       .string()
       .regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use a lowercase URL slug."),
     category: z.enum(eventCategories as [string, ...string[]]),
-    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date."),
+    gatheringYear: z.string().trim().regex(/^(?:[0-9]{4})?$/, "Enter a four-digit year.").default(""),
+    date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Choose a date.").or(z.literal("")),
     endDate: z.string(),
     description: text,
     image,
@@ -388,7 +393,12 @@ export const schemas: Record<Resource, z.ZodType<ContentData>> = {
     registrationUrl: url,
     completed: z.boolean(),
     lawfulConfirmed: z.boolean(),
-  }),
+  }).refine(d => d.gatheringYear
+    ? d.completed && !d.date && !d.endDate && Number(d.gatheringYear) > 0 && Number(d.gatheringYear) <= new Date().getUTCFullYear()
+    : Boolean(d.date), {
+      path: ["gatheringYear"],
+      message: "Choose a start date, or mark a gathering completed and enter its past year without dates.",
+    }),
   journal: z.object({
     title: text.min(1),
     slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
@@ -605,6 +615,8 @@ export const labelFor = (record: ContentRecord) =>
 export const isStock = (src: string) => src.includes("images.unsplash.com") || src.startsWith("/illustrations/");
 export function validateForPublish(resource: Resource, data: ContentData) {
   if (resource === "events") {
+    if (data.gatheringYear && (!data.completed || !data.image || !String(data.description).trim()))
+      throw new Error("Add a photograph and a short memory before publishing a past gathering.");
     if (!data.lawfulConfirmed)
       throw new Error("Confirm this is a lawful event before publishing.");
     if (data.capacity !== "" && !data.capacityVerified)

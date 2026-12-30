@@ -1,8 +1,14 @@
 // Open each destination here only after its replacement has been reviewed.
-export const finishedPages: readonly string[] = ["/", "/estate", "/sanctuaries", "/experiences"];
+export const finishedPages: readonly string[] = ["/", "/estate", "/sanctuaries", "/experiences", "/story"];
 
 export function isFinished(path: string) {
   return finishedPages.includes(path);
+}
+
+const storyAliases = new Set(["/philosophy", "/meet-the-founder", "/healing-earth", "/journal"]);
+
+export function previousStory(path: string) {
+  if (isFinished("/story") && storyAliases.has(path)) return "/story";
 }
 
 // Existing aliases remain recognizable during the page-by-page review.

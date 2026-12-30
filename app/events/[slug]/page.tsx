@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/site-link";
+import { gatheringYear } from "@/lib/story";
+import { SiteImage } from "@/components/site-image";
 import { notFound } from "next/navigation";
 import { published } from "@/lib/cms-server";
 import { photos, inquiryHref } from "@/lib/content";
@@ -26,6 +28,21 @@ export default async function Event({
 }) {
   const e = await event((await params).slug);
   if (!e) notFound();
+  if (e.completed) {
+    const year = gatheringYear(e);
+    if (!year) notFound();
+    return (
+      <article className="estate-home">
+        <section className="estate-width">
+          <Link href="/story">← Story</Link>
+          <h1>{String(e.title)}</h1>
+          <p><time>{year}</time></p>
+          {e.image && <SiteImage src={String(e.image)} alt="" />}
+          <p style={{whiteSpace:"pre-line"}}>{String(e.description)}</p>
+        </section>
+      </article>
+    );
+  }
   return (
     <>
       <PageHero

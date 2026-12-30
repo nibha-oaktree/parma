@@ -41,7 +41,7 @@ export default async function Story({
       />
       <article className="journal-article">
         <div className="journal-meta">
-          <Link href="/journal">← All stories</Link>
+          <Link href="/story">← All stories</Link>
           <time dateTime={String(p.date)}>{String(p.date)}</time>
         </div>
         <Markdown text={String(p.body)} />
