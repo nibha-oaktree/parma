@@ -19,6 +19,7 @@ export default async function Story() {
   ]);
   const note = home?.founderEnabled && home.founderText !== creativeDefaults.founderText
     ? String(home.founderText || "").trim() : "";
+  const paragraphs = note.split(/\r?\n\s*\r?\n/).map(line => line.trim()).filter(Boolean);
   const gatherings = events
     .filter(({ data }) => gatheringYear(data))
     .sort((a, b) => gatheringYear(b.data).localeCompare(gatheringYear(a.data)));
@@ -46,10 +47,16 @@ export default async function Story() {
           <p>We found the holes where it was leaking. Peters Drilling filled them, neighbors helped, and we waited for the rain. The water came back. So did the turtles, the geese and the ducks.</p>
         </div>
       </section>
-      {note && (
-        <section className="estate-width story-section">
-          <h2>Meet Nibha</h2>
-          <p className="story-copy">{note}</p>
+      {paragraphs.length > 0 && (
+        <section className="estate-width story-section story-owner" aria-labelledby="owner-note">
+          <h2 id="owner-note">Owner&apos;s note</h2>
+          <div className="story-copy">
+            {paragraphs.map((paragraph, index) => (
+              <p key={index} className={paragraph.endsWith("?") ? "story-question" : undefined}>
+                {paragraph}
+              </p>
+            ))}
+          </div>
         </section>
       )}
       {gatherings.length > 0 && (

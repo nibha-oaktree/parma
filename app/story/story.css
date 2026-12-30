@@ -26,3 +26,11 @@
   .story-lakes {grid-template-columns:1fr}
   .story-list {grid-template-columns:1fr}
 }
+.story-owner .story-copy {overflow-wrap:anywhere}
+.story-owner .story-copy .story-question {
+  font:400 clamp(31px,3.1vw,46px)/1.18 var(--serif);
+  letter-spacing:-.02em;
+  text-wrap:balance;
+  margin-block:clamp(32px,4vw,56px);
+  color:var(--forest);
+}
