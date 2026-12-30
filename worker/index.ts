@@ -113,9 +113,14 @@ const worker = {
         }
         const base = visitorOrigin((await publishedOne("settings","site"))?.webAddress);
         const link = base + path;
-        return new HTMLRewriter().on("head", {
+        const photo = base + "/estate-media/DJI_0236-HDR-2400.jpg";
+        return new HTMLRewriter()
+          .on('meta[property="og:image"],meta[name="twitter:image"]', {
+            element(tag) { tag.remove(); }
+          })
+          .on("head", {
           element(head) {
-            head.append(`<link rel="canonical" href="${link}"><meta property="og:url" content="${link}">`, {html:true});
+            head.append(`<link rel="canonical" href="${link}"><meta property="og:url" content="${link}"><meta property="og:image" content="${photo}"><meta name="twitter:image" content="${photo}">`, {html:true});
           }
         }).transform(result);
       }
