@@ -50,7 +50,7 @@ export function Footer({ settings }: { settings: ContentData }) {
           </div>
           <nav aria-label="Footer navigation">
             {[...nav, ...legal.filter(([, path]) => isFinished(path))].map(([label, href]) => (
-              <VisitorLink href={href} key={label}>{label}</VisitorLink>
+              <VisitorLink href={href} key={label} className={href === "#reservations" ? "footer-reservations" : undefined}>{label}</VisitorLink>
             ))}
           </nav>
           <SocialButtons links={links} />

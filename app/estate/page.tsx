@@ -1,16 +1,26 @@
 import type { Metadata } from "next";
 import { VisitorLink } from "@/components/visitor-link";
 import { runtime } from "@/lib/cms-server";
-import { site } from "@/lib/content";
 import "./land.css";
+
+const opening = "A private lake, sauna and steam, gardens and workshops on 25 acres of living forest, where the wild still comes to drink.";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "The Estate",
-  description: `Explore PARMA’s 25 acres of water, woodland, gardens and workshops in ${site.location}.`,
+  description: opening,
 };
 
 const facts = [["25", "acres"], ["5 acres", "of lake"], ["1 acre", "of koi pond"], ["5", "homes"]];
+const wildlife = [
+  "Two resident bears",
+  "Mountain lions",
+  "Deer",
+  "Foxes and coyotes",
+  "Turtles, geese and ducks",
+  "Snakes, gophers and many skunks",
+];
+
 const places = [
   ["The koi pond", "One acre of quiet water."],
   ["The garden", "A large vegetable garden."],
@@ -25,7 +35,7 @@ function View({ file, alt }: { file: string; alt: string }) {
   return (
     <img loading="lazy" alt={alt} src={path + "-1200.webp"}
       srcSet={`${path}-640.webp 640w, ${path}-1200.webp 1200w, ${path}-1920.webp 1920w`}
-      sizes="(max-width: 720px) 86vw, (max-width: 1260px) 42vw, 520px" />
+      sizes={file === "lake-wide" ? "(max-width: 1230px) 86vw, 1056px" : "(max-width: 720px) 86vw, (max-width: 1260px) 42vw, 520px"} />
   );
 }
 
@@ -35,6 +45,7 @@ export default function Estate() {
     <div className="estate-home land-page">
       <section className="estate-width land-opening">
         <h1>The Estate</h1>
+        <p>{opening}</p>
         <img src="/estate-media/DJI_0236-HDR-2400.jpg" width={2400} height={1798}
           alt="An aerial view of the lake, woodland and buildings at PARMA" fetchPriority="high" />
       </section>
@@ -43,19 +54,33 @@ export default function Estate() {
           {facts.map(([value, label]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
         </dl>
       </div>
-      <section className="estate-width land-places">
-        <h2>On the land</h2>
-        <article>
-          <h3>The lake</h3>
-          <p>Rain feeds the five-acre lake. Turtles, geese and ducks share the water.</p>
+      <section className="estate-width land-flow">
+        <h2>The water is all connected</h2>
+        <p>Rain is caught high on the land. From there it moves downhill, above the ground and beneath it, through small streams, little waterfalls and ponds, into the lakes below. In time it joins the streams that feed the Yuba River.</p>
+        {photos && <View file="lake-wide" alt="The lake between wooded slopes under a blue sky" />}
+      </section>
+      <section className="estate-wash land-wild">
+        <div className="estate-width">
+          <h2>Then the wild came back</h2>
+          <p>PARMA is private land inside Tahoe National Forest, in the foothills of the Sierra. We set out to bring back a lake. Much more came back with it. The turtles returned, and so did the butterflies. Canada geese stop here as they migrate, and some very unusual ducks come to breed.</p>
           {photos && (
-            <div className="land-water">
-              <View file="lake-wide" alt="The lake between wooded slopes under a blue sky" />
+            <div className="land-shores">
               <View file="lake-shore" alt="Trees and grass along the water’s edge" />
               <View file="lily-pads" alt="Lily pads beside the wooden dock" />
             </div>
           )}
-        </article>
+          <h3 id="wildlife">Who you might meet</h3>
+          <ul aria-labelledby="wildlife" role="list">
+            {wildlife.map(animal => <li key={animal}>{animal}</li>)}
+          </ul>
+          <aside aria-labelledby="coexistence">
+            <h3 id="coexistence">Living alongside them</h3>
+            <p>These animals live here. Watch from a distance and never feed them. Keep food and trash shut away, dogs on a leash, and children close, above all at dawn and dusk.</p>
+          </aside>
+        </div>
+      </section>
+      <section className="estate-width land-places">
+        <h2>On the land</h2>
         <div className="land-grid">
           {places.map(([title, body]) => (
             <article key={title}><h3>{title}</h3><p>{body}</p></article>

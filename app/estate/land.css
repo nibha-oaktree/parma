@@ -7,24 +7,55 @@
 .land-page h2 {margin-bottom:clamp(28px,3vw,42px)}
 .land-page h3 {font-size:clamp(29px,2.4vw,36px)}
 .land-page h3 + p {margin-top:12px;text-wrap:pretty}
-.land-page .land-places > article p {max-width:68ch}
-.land-grid,.land-water,.land-views {
+.land-grid,.land-shores,.land-views {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   gap:clamp(18px,2.5vw,36px);
   margin-top:clamp(25px,3vw,42px);
 }
-.land-views {grid-template-columns:repeat(2,minmax(0,1fr))}
+.land-shores,.land-views {grid-template-columns:repeat(2,minmax(0,1fr))}
 .land-page .land-views img {aspect-ratio:1.7}
 .land-grid article {border-top:1px solid var(--line);padding-top:24px}
 .land-page .estate-hello {align-items:center;text-align:center}
 .land-page .estate-hello h2 {margin:0}
+.estate-home .land-opening p {
+  margin-top:20px;
+  max-width:44ch;
+  font:400 clamp(24px,2.25vw,34px)/1.32 var(--serif);
+  text-wrap:pretty;
+}
+.land-page .land-flow p,.land-page .land-wild p {max-width:66ch;text-wrap:pretty}
+.estate-home .land-flow img {margin-top:32px;aspect-ratio:2}
+.land-page .land-wild {padding-block:clamp(64px,8vw,116px)}
+.land-page .land-wild h2 {font-size:clamp(40px,4.6vw,68px);margin-bottom:24px}
+.land-page .land-wild > div > p {font-size:clamp(18px,1.55vw,22px)}
+.land-wild #wildlife {margin-block:clamp(40px,5vw,72px) 22px}
+.land-wild ul {
+  margin:0;
+  padding:0;
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  column-gap:4%;
+}
+.land-wild li {
+  padding-block:18px;
+  border-top:1px solid var(--line);
+  font:400 clamp(25px,2.3vw,36px)/1.2 var(--serif);
+  text-wrap:balance;
+}
+.land-wild aside {
+  margin-top:clamp(30px,4vw,58px);
+  background:var(--paper);
+  padding:clamp(24px,3.5vw,48px);
+}
+.land-wild aside p {max-width:68ch}
 @media(max-width:920px) {
   .land-places .land-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .land-systems .land-grid {grid-template-columns:1fr}
   .land-page .land-systems p {max-width:64ch}
 }
 @media(max-width:720px) {
-  .estate-home .land-opening img,.land-page .land-views img {aspect-ratio:4/3}
-  .land-places .land-grid,.land-water,.land-views {grid-template-columns:1fr}
+  .estate-home .land-flow img,.estate-home .land-opening img,.land-page .land-views img {aspect-ratio:4/3}
+  .land-wild ul,.land-places .land-grid,.land-shores,.land-views {grid-template-columns:1fr}
 }

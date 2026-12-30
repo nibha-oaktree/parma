@@ -53,7 +53,19 @@ body:has(.stay-window[open]) :is(.guest-bubble,.estate-rail) {visibility:hidden}
 .stay-recap {background:#e5e4d9;margin:16px 0 0;padding:18px}
 .stay-recap p {margin:4px 0}
 .stay-number {overflow-wrap:anywhere}
-.estate-mast nav button.estate-action,.estate-base button.estate-action {
+.estate-base .footer-reservations {
+  background:transparent;
+  border:0;
+  padding:0;
+  min-height:44px;
+  text-align:start;
+  color:inherit;
+  font:500 15px/1.35 var(--sans);
+  cursor:pointer;
+}
+.estate-base .footer-reservations:hover {text-decoration:underline;text-underline-offset:5px}
+.estate-base .footer-reservations:focus-visible {outline:3px solid var(--bronze);outline-offset:3px}
+.estate-mast nav button.estate-action {
   display:inline-flex;width:auto;height:auto;min-height:44px;background:var(--forest);color:var(--paper);
   border-radius:0;padding:12px 18px;font:500 15px/1.35 var(--sans);align-items:center;justify-content:center;
 }
