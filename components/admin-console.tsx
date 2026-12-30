@@ -51,6 +51,7 @@ const sections = [
   ["media", "Media library", ImageIcon],
   ["residences", "Residences", House],
   ["facilities", "Services & Experiences", Trees],
+  ["calendar", "Owner calendar", CalendarDays],
   ["events", "Events & retreats", CalendarDays],
   ["journal", "Journal", BookOpen],
   ["inquiries", "Inquiries", MessagesSquare],
@@ -99,7 +100,7 @@ export function AdminConsole({ section }: { section: string }) {
           {sections
             .filter(
               ([id]) =>
-                !(
+                (id !== "calendar" || admin?.role === "owner") && !(
                   admin?.role === "editor" &&
                   ["inquiries", "users"].includes(id)
                 ) && !(admin?.role === "admin" && id === "users"),

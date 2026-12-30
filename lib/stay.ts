@@ -65,11 +65,12 @@ export function quoteStay(calendar:Availability,stay:Stay):{errors:Issue;quote?:
   return {errors,quote:{home,arrival,departure,guests,label,nights,charges,total}};
 }
 export function reservationMail(guest:Guest,q:Quote,reference:string){
+  const escaped = (value:string)=>value.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
   const summary=[ "Reference: "+reference,q.label, "Check-in: "+q.arrival,"Check-out: "+q.departure,
     "Nights: "+q.nights,"Guests: "+q.guests,...q.charges,q.total?"Estimated total: "+q.total:flexible,
     disclaimer,"PARMA will reply to your request."].join("\n");
   return {
-    owner:[summary,"",guest.first+" "+guest.last,guest.email,guest.phone,guest.comments].join("\n"),
+    owner:[summary,"",...[guest.first+" "+guest.last,guest.email,guest.phone,guest.comments].map(escaped)].join("\n"),
     guest:summary,
   };
 }

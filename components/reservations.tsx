@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { mockDiary, simulateRequest } from "@/lib/review-diary";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
 import { disclaimer, flexible, freeHomes, guestIssues, night, quoteStay, type Availability, type Guest, type Issue, type Quote, type Stay } from "@/lib/stay";
 import "./reservations.css";
@@ -89,6 +90,7 @@ export function Reservations() {
       if(!r.ok)throw Error();
       const current=await r.json() as Availability;
       if(!current.homes?.length)throw Error();
+      if(current.mock)current.unavailable=mockDiary().nights.map(({home,night})=>({home,date:night}));
       setData(current);
     }).catch(()=>{if(!controller.signal.aborted)setNotice("The calendar is unavailable. Please get in touch.")});
     return ()=>controller.abort();
@@ -125,6 +127,11 @@ export function Reservations() {
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),18000);
     try {
+      if(data.mock){
+        const fresh={...data,unavailable:mockDiary().nights.map(({home,night})=>({home,date:night}))};
+        const test=quoteStay(fresh,stay);
+        if(!test.quote){setData(fresh);setQuote(undefined);showIssues(test.errors);return}
+      }
       const action=quote?"request":"quote";
       const response=await fetch("/api/reservations",{
         method:"POST",headers:{"Content-Type":"application/json"},
@@ -142,6 +149,7 @@ export function Reservations() {
         setQuote(r.quote);
       }else if(r.reference){
         setQuote(r.quote);
+        if(data.mock)simulateRequest(r.quote,r.reference);
         setReference(r.reference);
         setNotice(r.notice||"PARMA will reply to your request.");
         setGuest(empty);
@@ -182,6 +190,7 @@ export function Reservations() {
       {reference && quote ? <>
         <p className="stay-number">Reference: <strong>{reference}</strong></p>
         <Summary quote={quote} />
+        {data?.mock && <p><a href="/admin/calendar">Review this test request in Calendar</a></p>}
         <button type="button" className="estate-action" onClick={close}>Done</button>
       </> : !data ? !notice && <p role="status">Checking the calendar…</p> :
       <form onSubmit={submit} noValidate>

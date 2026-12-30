@@ -1,0 +1,55 @@
+.owner-diary {
+  width:min(100% - 40px, 890px);
+  margin:0 auto;
+  padding:38px 0 72px;
+  font:400 16px/1.55 var(--sans);
+  color:var(--ink);
+  overflow-wrap:anywhere;
+}
+.owner-diary :is(h1,h2,h3) {font:400 clamp(27px,3.7vw,42px)/1.15 var(--serif);margin:28px 0 12px}
+.owner-diary h1 {font-size:clamp(36px,5.5vw,60px)}
+.owner-diary :is(p,span,small) {font:inherit;color:inherit;margin:4px 0}
+.owner-diary :is(small,article>span,.diary-test) {font:500 14px/1.45 var(--sans)}
+.owner-diary a {padding-block:10px;text-decoration:underline;text-underline-offset:5px}
+.owner-diary :is(header,.diary-month,.diary-tools,.diary-actions) {
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+}
+.owner-diary .diary-month {margin:16px 0}
+.owner-diary .diary-month h2 {margin:0;font-size:clamp(24px,4vw,35px)}
+.owner-diary :is(button,input,select) {font:500 16px/1.25 var(--sans);min-height:44px;color:inherit}
+.owner-diary :is(select,input:not([type=checkbox],[type=radio])) {
+  background:white;
+  border-radius:3px;
+  display:block;
+  width:100%;
+  padding:11px;
+  margin-top:6px;
+  border:1px solid var(--line);
+}
+.owner-diary :is(label,fieldset) {margin-top:14px;display:block}
+.owner-diary fieldset {padding:12px}
+.owner-diary fieldset label {display:flex;align-items:center;gap:9px;margin:0}
+.owner-diary :is(.diary-actions,.diary-tools) {justify-content:flex-start;margin-top:18px}
+.owner-diary .diary-tools {align-items:flex-end}
+.owner-diary .diary-tools label {flex:1}
+.owner-diary button {padding:10px 14px;border:1px solid var(--forest);background:var(--paper)}
+.owner-diary button:disabled {opacity:.5;cursor:default}
+.owner-diary .diary-actions button:first-child,.owner-diary button[aria-pressed=true] {background:var(--forest);color:var(--paper)}
+.owner-diary .diary-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;gap:4px;user-select:none;margin-bottom:12px}
+.owner-diary .diary-grid button {padding:7px 0;min-width:0;min-height:59px;border:1px solid #afafa0}
+.diary-grid button[data-busy=true] {background:repeating-linear-gradient(135deg,#ded8c6,#ded8c6 4px,#ece8da 4px,#ece8da 9px)}
+.diary-grid button[aria-pressed=true] {outline:2px solid #546947;outline-offset:-2px}
+.owner-diary .diary-grid span {display:block;font-size:12px}
+.owner-diary article {border-top:1px solid var(--line);margin-top:22px;padding:22px 0}
+.owner-diary article h3 {margin-top:12px}
+.owner-diary .diary-test,.owner-diary [role=status]:not(:empty) {margin-top:16px;background:#e6e3d4;padding:12px}
+.owner-diary :focus-visible {outline:3px solid var(--bronze);outline-offset:1px}
+@media(max-width:620px){
+  .owner-diary .diary-grid {gap:3px}
+  .owner-diary .diary-grid span {font-size:10px;line-height:1.1}
+  .owner-diary .diary-actions button {width:100%}
+}

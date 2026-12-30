@@ -48,7 +48,8 @@ export async function POST(request:Request){
   if(!isRequest&&raw.action!=="quote")return reply({error:"Choose your dates first."},400);
   if(isRequest && !/^[a-f0-9-]{36}$/.test(requestKey))return reply({error:"Please review your dates again."},400);
   try {
-    const {errors,quote}=quoteStay(await calendar(),stay);
+    const inventory=await calendar();
+    const {errors,quote}=quoteStay(inventory,stay);
     if(!quote)return reply({errors},400);
     if(!isRequest)return reply({quote});
     const visitor:Guest={first:text("first"),last:text("last"),phone:text("phone"),email:text("email"),comments:text("comments")};
@@ -62,21 +63,49 @@ export async function POST(request:Request){
       interest:"Reservation request",arrival:stay.arrival,departure:stay.departure,guests:stay.guests,
       accommodation:quote.label,message:visitor.comments,source:"Plan your stay"};
     // Guard both writes with the same token. D1 batches commit as one transaction.
+    const availableIds=inventory.homes
+      .filter(h=>stay.home==="any"||stay.home==="many"||h.id===stay.home)
+      .filter(h=>(!h.minimum||quote.nights>=h.minimum)&&(!h.maximum||stay.home==="many"||Number(stay.guests)<=h.maximum))
+      .map(h=>h.id);
+    // The availability read and the new inquiry share a single atomic statement.
     const result=await db.batch([
-      db.prepare("INSERT INTO inquiries (id,created_at,name,email,interest,details,status,consent_at,privacy_version) SELECT ?,?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM reservation_requests WHERE request_key=?)")
-        .bind(id,now,details.name,visitor.email,details.interest,JSON.stringify(details),"saved",now,"2026-12-30",requestKey),
+      db.prepare(`INSERT INTO inquiries (id,created_at,name,email,interest,details,status,consent_at,privacy_version)
+        SELECT ?,?,?,?,?,?,?,?,? WHERE NOT EXISTS (SELECT 1 FROM reservation_requests WHERE request_key=?)
+        AND (SELECT COUNT(*) FROM json_each(?) AS h WHERE NOT EXISTS
+          (SELECT 1 FROM reservation_nights WHERE home IN (h.value,'*') AND night>=? AND night<?))>=?`)
+        .bind(id,now,details.name,visitor.email,details.interest,JSON.stringify(details),"saved",now,"2026-12-30",requestKey,
+          JSON.stringify(availableIds),stay.arrival,stay.departure,stay.home==="many"?2:1),
       db.prepare("INSERT INTO reservation_requests (inquiry_id,request_key,home,arrival,departure,guests,snapshot) SELECT ?,?,?,?,?,?,? WHERE EXISTS (SELECT 1 FROM inquiries WHERE id=?)")
         .bind(id,requestKey,stay.home,stay.arrival,stay.departure,Number(stay.guests),JSON.stringify(quote),id),
     ]);
     if(!result[1].meta.changes){
       const row=await db.prepare("SELECT inquiry_id,snapshot,delivery FROM reservation_requests WHERE request_key=?").bind(requestKey).first<{inquiry_id:string;snapshot:string;delivery:string}>();
-      if(!row)return reply({error:"Please contact us to check your request."},409);
+      if(!row)return reply({errors:{arrival:"Those nights have just become unavailable. Choose new dates."}},409);
       return reply({quote:JSON.parse(row.snapshot),reference:row.inquiry_id,notice:"This request is already saved. Please keep your reference."});
     }
     const emails=reservationMail(visitor,quote,id);
-    // Preview has no live mail capability. Only the isolated mail test accepts deliveries.
-    const mock=runtime() as unknown as {RESERVATION_TEST_MAIL?:string};
-    const delivery=mock.RESERVATION_TEST_MAIL==="accept" && emails.owner && emails.guest ? "mock_accepted" : "email_failed";
+    // There is deliberately no live transport for reservations until approved.
+    const channel = runtime() as unknown as {RESERVATION_TEST_MAIL?:string};
+    const batch = [
+      {to:runtime().INQUIRY_TO_EMAIL,reply_to:visitor.email,subject:"Reservation request "+id,text:emails.owner},
+      {to:visitor.email,subject:"Your reservation request "+id,text:emails.guest},
+    ];
+    let delivery="email_failed";
+    if(channel.RESERVATION_TEST_MAIL==="accept" && batch.every(item=>item.to&&item.text)) {
+      delivery="mock_accepted";
+    }
+    if(channel.RESERVATION_TEST_MAIL==="intercept" && runtime().RESEND_API_KEY==="MOCK"
+      && new URL(request.url).hostname==="127.0.0.1" && visitor.email.endsWith("@example.test")
+      && runtime().INQUIRY_TO_EMAIL?.endsWith("@example.test")) {
+      try {
+        const response=await fetch("https://api.resend.com/emails/batch",{
+          method:"POST",headers:{"Content-Type":"application/json","Idempotency-Key":"parma-"+id},
+          body:JSON.stringify(batch.map(item=>({...item,to:[item.to],from:runtime().INQUIRY_FROM_EMAIL}))),
+          signal:AbortSignal.timeout(5000)
+        });
+        if(response.ok) delivery="mock_accepted";
+      }catch{ /* The saved inquiry remains visible to its owner. */ }
+    }
     await db.batch([
       db.prepare("UPDATE reservation_requests SET delivery=? WHERE inquiry_id=?").bind(delivery,id),
       db.prepare("UPDATE inquiries SET status=? WHERE id=?").bind(delivery==="email_failed"?delivery:"saved",id),
