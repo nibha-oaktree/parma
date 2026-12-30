@@ -60,6 +60,8 @@ for (const [index, home] of homes.entries()) {
 assert.equal(JSON.stringify(rows), originals);
 assert.equal(previousHome("/homes"), "/sanctuaries");
 assert(!isFinished("/homes"));
+assert(isFinished("/estate"));
+assert.equal(previousHome("/gallery"), "/estate");
 assert.equal(previousHome("/stay"), "/sanctuaries");
 assert.equal(previousHome("/stay/unknown"), undefined);
 assert(isFinished("/sanctuaries") && !isFinished("/contact"));
