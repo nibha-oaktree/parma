@@ -17,16 +17,6 @@ export default async function Experiences() {
       <section className="estate-width experience-intro">
         <h1>Experiences</h1>
         <p>Everything is by arrangement.</p>
-        <figure>
-          <img
-            src="/_review/illustrations/rafting.jpg"
-            width={1800}
-            height={1200}
-            fetchPriority="high"
-            alt="Two rafts negotiating white water between boulders, seen from above"
-          />
-          <figcaption>Stock photo</figcaption>
-        </figure>
       </section>
       <div className="experience-groups">
         <div className="estate-width experience-columns">

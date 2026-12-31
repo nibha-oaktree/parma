@@ -8,7 +8,7 @@ const stage = resolve(process.argv[2] || ".");
 assert(!existsSync(stage), "Use a fresh directory outside the repository");
 assert(!stage.startsWith(root + "/"));
 mkdirSync(stage);
-for (const entry of ["app","components","hooks","lib","drizzle","worker","scripts","tests","public",
+for (const entry of ["app","components","hooks","lib","worker","scripts","tests","public",
   "package.json","tsconfig.json","next-env.d.ts","vite.config.ts","postcss.config.mjs","drizzle.config.ts",".openai/hosting.json"]) {
   if (existsSync(entry)) cpSync(entry,join(stage,entry), {
     recursive:true,
@@ -31,7 +31,7 @@ function omit(file) {
   rmSync(target,{recursive:true});
 }
 
-for(const name of ["api/reservations","api/inquiries","api/admin","admin"]) omit("app/"+name);
+for(const name of ["api/reservations","api/inquiries","api/admin","admin","media"]) omit("app/"+name);
 change("app/layout.tsx",s=>s.replace('import { Reservations } from "@/components/reservations";','')
   .replace("{reviewMode() && <Reservations />}",""));
 change("components/visitor-message.tsx",s=>{
@@ -46,6 +46,15 @@ change("components/visitor-message.tsx",s=>{
 change("components/visitor-link.tsx",s=>s.slice(0,s.indexOf('  if (href === "#reservations")'))+s.slice(s.indexOf('  if (!isFinished(href))')));
 change("lib/launch.ts",s=>'export function reviewMode() { return false; }\nexport function inquiryEnabled() { return false; }\n\n'+s.slice(s.indexOf("export function visitorOrigin")));
 change("worker/index.ts",s=>{
+  // Visitor requests must never trigger legacy data upgrades on the live database.
+  for (const name of ["Brand","Creative","Nearby"]) {
+    const lines = s.split("\n");
+    const keep = lines.filter(line => !line.startsWith("import { ensure"+name+"Upgrade }") &&
+      !line.trimStart().startsWith("await ensure"+name+"Upgrade("));
+    assert.equal(lines.length - keep.length, 2, "Check upgrade guard: "+name);
+    s = keep.join("\n");
+  }
+  assert(!s.includes("Upgrade("));
   const start=s.indexOf('      const dashboard =');
   const end=s.indexOf('      if (path === "/robots.txt")');
   assert(start>0 && end>start);

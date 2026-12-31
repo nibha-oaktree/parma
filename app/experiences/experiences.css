@@ -7,18 +7,6 @@
   max-width:65ch;
   text-wrap:pretty;
 }
-.experience-intro figure {margin:0}
-.estate-home .experience-intro img {
-  width:100%;
-  height:auto;
-  aspect-ratio:9/5;
-  object-position:center 70%;
-}
-.experience-intro figcaption {
-  margin-top:10px;
-  font:400 15px/1.5 var(--sans);
-  color:var(--secondary);
-}
 .experience-groups {border-top:1px solid var(--line)}
 .experience-columns {
   display:grid;
@@ -40,9 +28,6 @@
   .experience-columns {grid-template-columns:1fr}
   .experience-columns section+section {border-top:1px solid var(--line);padding-top:28px}
   .experience-columns ul {margin-top:14px}
-}
-@media(max-width:700px) {
-  .estate-home .experience-intro img {aspect-ratio:4/3}
 }
 
 .nearby-guide {
