@@ -31,6 +31,10 @@
   font:400 clamp(31px,3.1vw,46px)/1.18 var(--serif);
   letter-spacing:-.02em;
   text-wrap:balance;
-  margin-block:clamp(32px,4vw,56px);
-  color:var(--forest);
+  margin-block:calc(clamp(32px,4vw,56px) - var(--question-space));
+  padding-block:var(--question-space);
+  background:var(--question);
+  box-shadow:0 0 0 100vmax var(--question);
+  clip-path:inset(0 -100vmax);
+  color:var(--question-type);
 }

@@ -62,10 +62,10 @@
 
 .land-page .land-climb {
   background:var(--forest);
-  color:var(--paper);
+  color:var(--on-forest);
   padding-block:clamp(52px,6vw,92px);
 }
-.land-page .land-climb :is(h2,h3,p) {color:inherit}
+.estate-home.land-page .land-climb :is(h2,h3,p) {color:inherit}
 .land-page .land-climb h2 {margin-bottom:14px}
 .land-climb .climb-lead {
   font:400 clamp(25px,2vw,32px)/1.25 var(--serif);

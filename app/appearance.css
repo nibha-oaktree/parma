@@ -1,0 +1,149 @@
+/* Visitor settings. Switch the Stone block from @media all to @media not all
+   to restore the previous palette, dividers, fonts and untreated images. */
+:root {
+  --serif:"Libre Caslon Display", Georgia, serif;
+  --sans:"DM Sans", Arial, sans-serif;
+  --ink:#292b25;
+  --forest:#252c25;
+  --deep:#191d19;
+  --paper:#ebe6da;
+  --muted:#666b60;
+  --bronze:#9d7757;
+  --line:#d0c9bc;
+  --media-look:none;
+  --hover-type:white;
+  --guest-disabled:.64;
+  --wash:#e7e6d9;
+  --lake:var(--paper);
+  --lake-ink:var(--ink);
+  --lake-link:var(--forest);
+  --invitation:var(--wash);
+  --invitation-ink:var(--ink);
+  --footer:var(--paper);
+  --footer-type:var(--ink);
+  --button-fill:var(--forest);
+  --button-type:var(--paper);
+  --on-forest:var(--paper);
+  --question:transparent;
+  --question-type:var(--forest);
+  --question-space:0px;
+  --field:#faf9f3;
+  --stay-field:#fbfaf6;
+  --field-outline:#777d74;
+  --stay-outline:#898b80;
+  --error:#833521;
+  --invalid:#873926;
+  --stay-error:#833b28;
+  --notice:#e4e2d4;
+  --summary:#e5e4d9;
+  --range:#dcdfce;
+  --secondary:#52564d;
+  --home-note:#52564e;
+  --guide-note:#565e50;
+  --guide:#e5e5d7;
+  --underlining:#868a78;
+  --pending:#626661;
+  --pending-border:#a9aca4;
+  --footer-pending:#575d56;
+  --home-border:#84877e;
+  --guest-shadow:#14211433;
+  --window-shadow:#17271f4d;
+  --guest-veil:#18221e36;
+  --stay-veil:rgb(21 33 24 / 45%);
+  --highlight:#b7c1a3;
+  --focus:#b99055;
+  --unavailable:.55;
+}
+
+/* Stone. Use only solid surfaces behind type and controls. */
+@media all {
+  :root {
+    --paper:#DCD6C8;
+    --ink:#2B2620;
+    --forest:#2C372D;
+    --deep:#1E261F;
+    --earth:#4A3A2E;
+    --on-forest:#E6DFD2;
+    --media-look:saturate(.80) brightness(.94);
+    --line:transparent;
+    --bronze:var(--ink);
+    --muted:var(--ink);
+    --hover-type:var(--on-forest);
+    --button-type:var(--on-forest);
+    --guest-disabled:1;
+    --wash:var(--paper);
+    --lake:var(--forest);
+    --lake-ink:var(--on-forest);
+    --lake-link:var(--on-forest);
+    --invitation:var(--earth);
+    --invitation-ink:var(--on-forest);
+    --footer:var(--earth);
+    --footer-type:var(--on-forest);
+    --question:var(--forest);
+    --question-type:var(--on-forest);
+    --question-space:clamp(24px,3.5vw,48px);
+    --field:var(--on-forest);
+    --stay-field:var(--field);
+    --field-outline:var(--ink);
+    --stay-outline:var(--ink);
+    --error:#6B2832;
+    --stay-error:var(--error);
+    --invalid:var(--error);
+    --notice:#D0CBBB;
+    --summary:var(--notice);
+    --range:#C0C9BA;
+    --secondary:var(--ink);
+    --guide:var(--paper);
+    --underlining:var(--ink);
+    --home-note:var(--ink);
+    --guide-note:var(--ink);
+    --pending:var(--ink);
+    --pending-border:var(--ink);
+    --footer-pending:var(--on-forest);
+    --home-border:var(--ink);
+    --guest-shadow:rgb(43 38 32 / 18%);
+    --window-shadow:rgb(43 38 32 / 28%);
+    --guest-veil:rgb(43 38 32 / 28%);
+    --stay-veil:rgb(43 38 32 / 45%);
+    --highlight:var(--range);
+    --focus:var(--ink);
+    --unavailable:1;
+  }
+  footer.estate-base,.estate-home > section.estate-wash:has(.estate-hello) {
+    --button-fill:var(--on-forest);
+    --button-type:var(--ink);
+    --bronze:var(--on-forest);
+    --focus:var(--on-forest);
+    --deep:var(--paper);
+    --hover-type:var(--ink);
+  }
+  .estate-lake,.land-climb {
+    --focus:var(--on-forest);
+    --bronze:var(--on-forest);
+  }
+  :is(.estate-home,.guest-window,.stay-window) :is(input,textarea)::placeholder {
+    color:var(--ink);
+    opacity:1;
+  }
+  .estate-home :is(.estate-lake,.land-climb) ::selection,
+  .estate-base ::selection {color:var(--ink);background:var(--on-forest)}
+  .estate-rail a,.estate-film button {box-shadow:0 0 0 1px var(--on-forest),0 0 0 2px var(--ink)}
+  .estate-home .land-climb a:focus-visible,
+  .estate-base a:focus-visible,
+  .estate-home .estate-lake .estate-outline:focus-visible {
+    outline:3px solid var(--on-forest);
+    outline-offset:3px;
+  }
+  .estate-home :is(input,textarea,select),.guest-window,.stay-window {
+    accent-color:var(--forest);
+    caret-color:var(--ink);
+  }
+  .estate-home :is(input,textarea),.guest-window :is(input,textarea),.stay-window :is(input,textarea) {
+    color-scheme:light;
+  }
+  :is(.estate-rail a,.guest-bubble,.estate-film button):focus-visible {
+    outline:3px solid var(--on-forest);
+    outline-offset:0;
+    box-shadow:0 0 0 6px var(--ink);
+  }
+}

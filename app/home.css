@@ -36,9 +36,9 @@
   font:500 16px/1.35 var(--sans);
   border:1px solid var(--forest);
 }
-.estate-action,.estate-social a {background:var(--forest);color:var(--paper)}
+.estate-action,.estate-social a {background:var(--button-fill);color:var(--button-type)}
 .estate-mast nav a:not(.estate-action):hover,.estate-base nav a:hover {text-decoration:underline;text-underline-offset:5px}
-.estate-action:hover,.estate-outline:hover,.estate-social a:hover {background:var(--deep);color:white}
+.estate-action:hover,.estate-outline:hover,.estate-social a:hover {background:var(--deep);color:var(--hover-type)}
 .estate-home section.estate-width,.estate-explore,.estate-facts,.estate-hello {
   padding-block:clamp(42px,5vw,64px);
 }
@@ -62,7 +62,7 @@
 .estate-home img {display:block;width:100%;object-fit:cover;aspect-ratio:4/3}
 
 .estate-wash,.estate-explore,.estate-lake {border-top:1px solid var(--line)}
-.estate-wash {background:#e7e6d9}
+.estate-wash {background:var(--wash)}
 .estate-facts {display:grid;grid-template-columns:repeat(4,1fr);gap:32px}
 .estate-facts div {display:flex;flex-direction:column-reverse;gap:6px}
 .estate-facts dd {margin:0;font-size:clamp(36px,3.6vw,54px)}
@@ -74,7 +74,7 @@
 .estate-pair article {gap:14px}
 .estate-pair img {margin-bottom:9px}
 .estate-pair :is(a,span) {margin-top:auto}
-footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15px}
+footer.estate-base {background:var(--footer);color:var(--footer-type);padding:36px 0;border-top:1px solid var(--line);font-size:15px}
 .estate-base .estate-width {flex-wrap:wrap}
 .estate-base p {margin:0;font:inherit;color:inherit}
 .estate-base nav {flex-wrap:wrap;gap:0 22px}
@@ -117,7 +117,7 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
   display:inline-flex;
   min-height:44px;
   align-items:center;
-  color:#626661;
+  color:var(--pending);
   font:500 15px/1.35 var(--sans);
   cursor:default;
 }
@@ -131,13 +131,13 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
 }
 .estate-pending.estate-action,.estate-pending.estate-outline {
   background:transparent;
-  color:#626661;
-  border:1px solid #a9aca4;
+  color:var(--pending);
+  border:1px solid var(--pending-border);
 }
 .estate-mast nav .estate-pending {font-size:clamp(14px,1.3vw,15px)}
 .estate-mast nav {gap:clamp(13px,1.5vw,22px)}
 .estate-mast nav .estate-action {padding-inline:18px}
-.estate-base .estate-pending {color:#575d56}
+.estate-base .estate-pending {color:var(--footer-pending)}
 .estate-home .estate-pending {font-size:16px}
 @media (max-width:939px) {
   .estate-mast nav .estate-pending {font-size:17px}
@@ -167,7 +167,7 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
   display:grid;
   place-items:center;
 }
-.estate-film button:focus-visible {outline:3px solid white;box-shadow:0 0 0 6px var(--forest)}
+.estate-film button:focus-visible {outline:3px solid var(--hover-type);box-shadow:0 0 0 6px var(--forest)}
 .estate-lead .estate-width {
   align-items:center;
   text-align:center;
@@ -184,3 +184,17 @@ footer.estate-base {padding:36px 0;border-top:1px solid var(--line);font-size:15
   .estate-lake>.estate-comparison {grid-template-columns:1fr;gap:24px}
   .estate-home .estate-land img {aspect-ratio:4/3}
 }
+
+/* Paint the band out to the page edges without widening the reading column. */
+.estate-home :is(img,video) {filter:var(--media-look)}
+.estate-lake {
+  background:var(--lake);
+  box-shadow:0 0 0 100vmax var(--lake);
+  clip-path:inset(0 -100vmax);
+  color:var(--lake-ink);
+}
+.estate-home .estate-lake :is(h2,p) {color:inherit}
+.estate-lake .estate-outline {border-color:var(--lake-link);color:var(--lake-link)}
+.estate-lake .estate-outline:hover {color:var(--hover-type)}
+.estate-home > section.estate-wash:has(.estate-hello) {background:var(--invitation)}
+.estate-home > section.estate-wash .estate-hello h2 {color:var(--invitation-ink)}

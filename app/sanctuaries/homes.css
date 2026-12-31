@@ -39,8 +39,8 @@
 }
 .homes-list section p {text-wrap:pretty}
 .homes-page .estate-hello .estate-action.estate-pending {
-  border-color:#84877e;
-  color:#52564e;
+  border-color:var(--home-border);
+  color:var(--home-note);
 }
 @media(max-width:760px) {
   .homes-list section {grid-template-columns:1fr;gap:10px}

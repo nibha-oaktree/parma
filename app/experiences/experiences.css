@@ -17,7 +17,7 @@
 .experience-intro figcaption {
   margin-top:10px;
   font:400 15px/1.5 var(--sans);
-  color:#52564d;
+  color:var(--secondary);
 }
 .experience-groups {border-top:1px solid var(--line)}
 .experience-columns {
@@ -82,7 +82,7 @@
   line-height:1.6;
   padding:18px;
   margin-bottom:24px;
-  background:#e5e5d7;
+  background:var(--guide);
 }
 .nearby-guide a {
   display:inline;
@@ -90,7 +90,7 @@
   text-decoration:underline;
   text-underline-offset:4px;
   text-decoration-thickness:1px;
-  text-decoration-color:#868a78;
+  text-decoration-color:var(--underlining);
   color:var(--forest);
   font:inherit;
   transition:none;
@@ -98,9 +98,9 @@
 .nearby-guide a svg {display:inline-block;vertical-align:baseline;margin-left:.18em}
 .nearby-guide a:hover {text-decoration-color:currentColor;color:var(--deep)}
 .nearby-guide a:focus-visible {outline:2px solid var(--forest);outline-offset:3px}
-.estate-home .guide-check {margin-top:32px;color:#565e50;font-size:15px}
+.estate-home .guide-check {margin-top:32px;color:var(--guide-note);font-size:15px}
 .guide-calendar {margin-top:36px;font-size:18px}
-.local-guide {background:#e7e6d9}
+.local-guide {background:var(--wash)}
 @media(max-width:1099px) {
   .local-guide .guide-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:25px}
   .local-guide .guide-grid li {font-size:16px}

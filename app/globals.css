@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Italiana&family=Libre+Caslon+Display&display=swap");
 @import "tailwindcss";
+@import "./appearance.css";
 h2 {
   white-space: pre-line;
 }
@@ -11,17 +12,6 @@ h2 {
 .lightbox figure > video {
   max-width: 100%;
   max-height: 78svh;
-}
-:root {
-  --ink: #273b31;
-  --forest: #24382e;
-  --deep: #14251d;
-  --paper: #f4f1e9;
-  --muted: #72766a;
-  --bronze: #a58d68;
-  --line: #d8d9cd;
-  --serif: "Libre Caslon Display", Georgia, serif;
-  --sans: "DM Sans", Arial, sans-serif;
 }
 * {
   box-sizing: border-box;
@@ -107,11 +97,11 @@ button {
   color: inherit;
 }
 ::selection {
-  background: #b7c1a3;
+  background: var(--highlight);
   color: var(--deep);
 }
 :focus-visible {
-  outline: 2px solid #b99055;
+  outline: 2px solid var(--focus);
   outline-offset: 6px;
 }
 .skip {
