@@ -24,6 +24,8 @@ const wildlife = [
   "Mountain lions",
   "Deer",
   "Foxes and coyotes",
+  "Herons and kingfishers",
+  "Peregrine falcons",
   "Turtles, geese and ducks",
   "Snakes, gophers and many skunks",
 ];
@@ -69,7 +71,7 @@ export default function Estate() {
       <section className="estate-wash land-wild">
         <div className="estate-width">
           <h2>Then the wild came back</h2>
-          <p>We set out to bring back a lake. Much more came back with it. The turtles returned, and so did the butterflies. Canada geese stop here as they migrate, and some very unusual ducks come to breed.</p>
+          <p>We set out to bring back a lake. Much more came back with it. The turtles returned, and so did the butterflies, monarchs among them. Canada geese and wild ducks stop here as they migrate, and some very unusual ducks come to breed.</p>
           {photos && (
             <div className="land-shores">
               <View file="lake-shore" alt="Trees and grass along the water’s edge" />
